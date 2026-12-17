@@ -69,6 +69,8 @@ function renderNode(node: EditionNode | string, key: number, id?: string): React
   const news = classes.split(" ").includes("news");
   let story = 0;
   const content = children.map((n, k) => {
+    // In the source the Try label and example are separate blocks.
+    if (classes === "you" && k === 1 && typeof n === "string") return " " + n.trimStart();
     // Existing links on the front page target the story numbers in Top news.
     const anchor = news && typeof n !== "string" && n[0] === "article" ? "story-" + ++story : undefined;
     return renderNode(n, k, anchor);
@@ -134,6 +136,9 @@ function BriefIssue({ e }: { e: Edition }) {
 }
 
 export default async function EditionPage({ params }: PageProps<"/editions/[date]">) {
+  if (!styles.issue || !styles.headline || !styles.contents || !styles.cols) {
+    throw new Error("The issue CSS module did not load.");
+  }
   const { date } = await params;
   const e = getEdition(date);
   if (!e) notFound();

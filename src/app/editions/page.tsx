@@ -12,6 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArchivePage() {
+  // Fail prerendering if the CSS loader stops exporting the module's classes.
+  if (!styles.head || !styles.filters || !styles.issue) {
+    throw new Error("The archive CSS module did not load.");
+  }
   const issues = editions.map(e => ({
     date: e.date,
     label: formatDate(e.date),
