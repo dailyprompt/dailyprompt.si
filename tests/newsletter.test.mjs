@@ -1,0 +1,217 @@
+// All delivery requests are synthetic. Run with node --test tests/newsletter.test.mjs.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import { deliver } from "../scripts/newsletter.mjs";
+import { digest, origin } from "../scripts/newsletter-email.mjs";
+
+const day = "2026-12-16",
+  time = "2026-12-16T15:05:00Z";
+const id = "88888888-8888-4888-8888-888888888888";
+const segment = "11111111-1111-4111-8111-111111111111";
+const env = {
+  GITHUB_ACTIONS: "true",
+  GITHUB_EVENT_NAME: "schedule",
+  GITHUB_REF: "refs/heads/main",
+  GITHUB_REPOSITORY: "dailyprompt/dailyprompt.si",
+  GITHUB_SHA: "b".repeat(40),
+  GITHUB_TOKEN: "fake-gh",
+  RESEND_API_KEY: "fake-resend",
+  RESEND_SEGMENT_ID: segment,
+  NEWSLETTER_ENABLED: "true",
+  NEWSLETTER_FROM: "The Daily Prompt <daily@send.dailyprompt.si>",
+  NEWSLETTER_POSTAL_ADDRESS: "Example sender address",
+};
+const issue = {
+  edition: 58,
+  date: day,
+  headline: "A test <headline> & a story",
+  dek: "News of the day",
+  brief: ["Item one", "Item two"],
+  top_news: [{ title: "Story", summary: "Summary", url: "https://example.org", for_you: "Personal notes" }],
+};
+const page = `<link rel="canonical" href="${origin}/editions/${day}"/><article data-edition="${day}:58">`;
+
+function simulation(settings = {}) {
+  const calls = [];
+  let saved,
+    claims = 0;
+  const args = {
+    env: { ...env, ...settings.env },
+    clock: () => new Date(settings.time ?? time),
+    load: async (date) => {
+      assert.equal(date, settings.expectedDate ?? day);
+      return settings.missing ? null : (settings.issue ?? issue);
+    },
+    fetcher: async (url, opts) => {
+      const { hostname, pathname, search } = new URL(url);
+      const body = opts.body ? JSON.parse(opts.body) : undefined;
+      calls.push({ hostname, pathname, body, auth: opts.headers.Authorization });
+      if (hostname === "dailyprompt.si")
+        return new Response(settings.page ?? page, {
+          status: settings.siteStatus ?? 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      if (hostname === "api.github.com") {
+        claims++;
+        return Response.json({ ref: body.ref }, { status: claims === 1 && !settings.claimed ? 201 : 422 });
+      }
+      if (hostname !== "api.resend.com") throw Error("Unexpected host");
+      if (pathname === "/broadcasts" && !body) {
+        if (settings.paged && !search.includes("after=")) {
+          return Response.json({ data: [{ id, name: "Unrelated" }], has_more: true });
+        }
+        return Response.json({
+          data: settings.prior
+            ? [{ name: "The Daily Prompt · " + day, segment_id: segment, status: settings.prior }]
+            : [],
+          has_more: false,
+        });
+      }
+      if (pathname === `/segments/${segment}/contacts`)
+        return Response.json({
+          has_more: false,
+          data: settings.empty ? [] : [{ unsubscribed: !!settings.optedOut }],
+        });
+      if (pathname === "/broadcasts" && body) {
+        saved = { ...body, id, status: "draft", ...settings.draft };
+        return Response.json({ id });
+      }
+      if (pathname === `/broadcasts/${id}`) return Response.json(saved);
+      if (pathname === `/broadcasts/${id}/send`) {
+        if (settings.timeout) throw Error("Lost reply");
+        return Response.json({ id });
+      }
+      return new Response("", { status: 404 });
+    },
+  };
+  return {
+    run: () => deliver(args),
+    calls,
+    posts: () => calls.filter((c) => c.body),
+    sends: () => calls.filter((c) => c.pathname.endsWith("/send")),
+  };
+}
+
+test("disabled delivery exits before any request, even without configuration", async () => {
+  const s = simulation({ env: { NEWSLETTER_ENABLED: "false", RESEND_API_KEY: "" } });
+  assert.equal(await s.run(), "Disabled");
+  assert.equal(s.calls.length, 0);
+});
+test("no secrets, foreign repos, manual events, branches, weekends or late deliveries", async () => {
+  for (const change of [
+    { env: { RESEND_API_KEY: "" } },
+    { env: { RESEND_SEGMENT_ID: "all" } },
+    { env: { NEWSLETTER_POSTAL_ADDRESS: "" } },
+    { env: { NEWSLETTER_FROM: "bad@example.com" } },
+    { env: { GITHUB_REF: "refs/heads/test" } },
+    { env: { GITHUB_EVENT_NAME: "pull_request" } },
+    { env: { GITHUB_REPOSITORY: "someone/fork" } },
+    { time: "2026-12-19T15:00:00Z" },
+    { time: "2026-12-16T18:00:00Z" },
+    { time: "2026-12-16T14:59:00Z" },
+  ]) {
+    const s = simulation(change);
+    await assert.rejects(s.run());
+    assert.equal(s.calls.length, 0);
+  }
+});
+test("missing, stale, incorrect or unpublished issues are held until the final failure", async () => {
+  for (const change of [
+    { missing: true },
+    { issue: { ...issue, date: "2026-12-15" } },
+    { page: page.replace(":58", ":57") },
+    { page: page.slice(page.indexOf("<article")) },
+    { siteStatus: 404 },
+  ]) {
+    const a = simulation(change);
+    assert.match(await a.run(), /Waiting/);
+    const b = simulation({ ...change, env: { LAST_CHECK: "true" } });
+    await assert.rejects(b.run(), /last check/);
+    assert.equal(a.posts().length + b.posts().length, 0);
+  }
+  const summer = simulation({ time: "2026-06-15T14:05:00Z", expectedDate: "2026-06-15", missing: true });
+  assert.match(await summer.run(), /Waiting/);
+});
+test("confirmed segment only, draft checked before atomic date claim, then one send", async () => {
+  const s = simulation();
+  assert.match(await s.run(), /accepted/);
+  const [draft, lock, send] = s.posts();
+  assert.equal(s.posts().length, 3);
+  assert.equal(draft.body.send, false);
+  assert.equal(draft.body.segment_id, segment);
+  assert.deepEqual(lock.body, { ref: "refs/tags/newsletter/" + day, sha: env.GITHUB_SHA });
+  assert.equal(send.pathname, `/broadcasts/${id}/send`);
+  assert.equal(s.calls[0].pathname, "/editions/" + day);
+  for (const c of s.calls)
+    assert.equal(
+      c.auth,
+      { "api.github.com": "Bearer fake-gh", "api.resend.com": "Bearer fake-resend" }[c.hostname],
+    );
+});
+test("empty segments and Broadcasts from earlier runs never trigger a second delivery", async () => {
+  for (const change of [
+    { empty: true },
+    { optedOut: true },
+    { prior: "sent", paged: true },
+    { prior: "queued" },
+    { prior: "scheduled" },
+  ]) {
+    const s = simulation(change);
+    await s.run();
+    assert.equal(s.posts().length, 0);
+  }
+  for (const change of [
+    { prior: "draft" },
+    { prior: "canceled" },
+    { draft: { status: "sent" } },
+    { draft: { segment_id: null } },
+    { draft: { segment_id: id } },
+    { draft: { html: "Edited" } },
+    { claimed: true },
+  ]) {
+    const s = simulation(change);
+    await assert.rejects(s.run());
+    assert.equal(s.sends().length, 0);
+  }
+});
+test("a lost send response or simultaneous run cannot trigger a duplicate", async () => {
+  const lost = simulation({ timeout: true });
+  await assert.rejects(lost.run());
+  await assert.rejects(lost.run());
+  assert.equal(lost.sends().length, 1);
+  const concurrent = simulation();
+  const results = await Promise.allSettled([concurrent.run(), concurrent.run()]);
+  assert.equal(results.filter((x) => x.status === "fulfilled").length, 1);
+  assert.equal(concurrent.sends().length, 1);
+});
+test("the digest escapes content, omits private fields and includes the managed unsubscribe link", () => {
+  const msg = digest(issue, day, env.NEWSLETTER_POSTAL_ADDRESS);
+  assert.ok(msg.html.includes("&lt;headline&gt; &amp;"));
+  for (const output of [msg.html, msg.text]) {
+    assert.ok(output.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"));
+    assert.ok(output.includes(env.NEWSLETTER_POSTAL_ADDRESS));
+    assert.ok(output.includes("Item two"));
+    assert.ok(!output.includes("Personal notes"));
+  }
+  for (const bad of [
+    { edition: 0 },
+    { for_you: "data" },
+    { top_news: [] },
+    { brief: ["{{{contact.email}}}"] },
+  ]) {
+    assert.throws(() => digest({ ...issue, ...bad }, day, env.NEWSLETTER_POSTAL_ADDRESS));
+  }
+});
+test("every stored public issue renders offline with an exact dated link", async () => {
+  const root = new URL("../data/editions/", import.meta.url);
+  const files = (await readdir(root)).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f));
+  assert.ok(files.length > 0);
+  await Promise.all(
+    files.map(async (f) => {
+      const data = JSON.parse(await readFile(new URL(f, root), "utf8"));
+      const msg = digest(data, f.slice(0, 10), "Preview address");
+      assert.ok(msg.html.includes(`${origin}/editions/${data.date}`));
+    }),
+  );
+});

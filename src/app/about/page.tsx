@@ -48,6 +48,18 @@ export default function AboutPage() {
         same standard as everyone else&apos;s.
       </p>
 
+      <H2 id="newsletter">The weekday email</H2>
+      <p className="mt-4 leading-relaxed">
+        The Daily Prompt covers AI news and tools on weekday mornings, with a Friday review.
+        You can also <Link href="/editions" className="link">browse the archive</Link> without subscribing.
+      </p>
+      <p className="mt-4 leading-relaxed">
+        When you subscribe, we use your email address to send a confirmation link and,
+        once you confirm, deliver the newsletter. Resend processes the address and delivery
+        status for us. Each issue includes an unsubscribe link. We keep opt-out records
+        so we can honor your choice.
+      </p>
+
       <H2 id="sponsorship">How sponsorship works</H2>
       <p className="mt-4 leading-relaxed">
         The site is paid for by two things, both always labeled
@@ -59,8 +71,8 @@ export default function AboutPage() {
           at the top of a category for a set time.
         </li>
         <li>
-          <strong>Newsletter sponsor.</strong> Each weekly issue has one
-          labeled sponsor slot.
+          <strong>Newsletter sponsor.</strong> A weekday issue may include one
+          clearly labeled sponsor.
         </li>
       </ul>
       <p className="mt-4 leading-relaxed">

@@ -8,6 +8,8 @@ export function GET() {
   const lines = [
     "# The Daily Prompt",
     "",
+    `[Edition archive](${abs("/editions")}) · Weekday AI news, tools, and Friday reviews.`,
+    "",
     "> An independent directory of AI tools sorted by the task you want to get done, with a short, honest verdict for each tool. Updated every weekday. Rankings and verdicts are never for sale; sponsored listings are always labeled.",
     "",
     `The directory covers ${tools.length} tools in ${categories.length} categories. Each tool page has what the tool does, who it is best for, pricing checked against the official site, a one-sentence verdict, and the date it was last checked. Facts come only from official sites; when a price can't be confirmed it is listed as "Unknown".`,

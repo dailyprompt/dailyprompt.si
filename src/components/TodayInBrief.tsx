@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Edition } from "@/lib/data";
+import { editions, formatDate, type Edition } from "@/lib/data";
 
 // The latest edition of The Daily Prompt in brief: the headline (the lead
 // story, top_news[0]) plus stories 2-5, each linking to the edition. Prompt
@@ -11,9 +11,9 @@ export function TodayInBrief({ edition }: { edition: Edition }) {
     <section aria-labelledby="brief-h">
       <div className="rule-double" />
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="brief-h" className="label">Today in brief</h2>
+        <h2 id="brief-h" className="label">Latest briefing</h2>
         <p className="label text-muted !font-normal">
-          The Daily Prompt &middot; No. {edition.edition}
+          {formatDate(edition.date)} &middot; No. {edition.edition}
         </p>
       </div>
       <p className="mt-2 font-display text-2xl font-bold leading-tight sm:text-3xl">
@@ -28,8 +28,9 @@ export function TodayInBrief({ edition }: { edition: Edition }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-sm">
-        <Link href={href} className="link italic">Read today&apos;s edition</Link>
+      <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-sm">
+        <Link href={href} className="link italic">Read the full edition</Link>
+        <Link href="/editions" className="link italic">Browse all {editions.length} editions</Link>
       </p>
     </section>
   );

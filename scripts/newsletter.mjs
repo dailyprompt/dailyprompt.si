@@ -1,0 +1,215 @@
+// Preview offline: node scripts/newsletter.mjs --preview 2026-12-16 > sample.html
+// Delivery requires the scheduled Actions job, main, the enable switch and all secrets.
+// An existing draft or tag without a sent/queued Broadcast needs manual review in
+// Resend. Never delete a claim or retry an ambiguous send automatically.
+import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+import { setTimeout as wait } from "node:timers/promises";
+import { digest, origin } from "./newsletter-email.mjs";
+
+const repo = "dailyprompt/dailyprompt.si";
+const api = "https://api.resend.com";
+const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Los_Angeles",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  weekday: "short",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+function pacific(now) {
+  const { year, month, day, weekday, hour } = Object.fromEntries(
+    dateFormat.formatToParts(now).map((p) => [p.type, p.value]),
+  );
+  return {
+    date: `${year}-${month}-${day}`,
+    inWindow: !["Sat", "Sun"].includes(weekday) && Number(hour) >= 7 && Number(hour) < 10,
+  };
+}
+
+function requireOk(ok, why) {
+  if (!ok) throw new Error(why);
+}
+
+async function loadIssue(date) {
+  requireOk(/^\d{4}-\d{2}-\d{2}$/.test(date), "Use a YYYY-MM-DD issue date.");
+  try {
+    const raw = await readFile(new URL(`../data/editions/${date}.json`, import.meta.url), "utf8");
+    return JSON.parse(raw);
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw new Error("Unreadable local edition.");
+  }
+}
+
+async function request(fetcher, url, options = {}) {
+  try {
+    return await fetcher(url, { redirect: "error", signal: AbortSignal.timeout(15_000), ...options });
+  } catch {
+    throw new Error(
+      "Request failed. Check the live edition, delivery tag and Resend before any manual send.",
+    );
+  }
+}
+
+async function published(fetcher, date, number) {
+  const url = `${origin}/editions/${date}`;
+  const res = await request(fetcher, url, { headers: { "Cache-Control": "no-cache" } });
+  if (!res.ok || !res.headers.get("content-type")?.includes("text/html")) return false;
+  const page = await res.text();
+  return (
+    page.includes(` data-edition="${date}:${number}"`) && page.includes(`<link rel="canonical" href="${url}"`)
+  );
+}
+
+function resendClient(fetcher, token) {
+  return async (path, data) => {
+    const response = await request(fetcher, api + path, {
+      method: data ? "POST" : "GET",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: data ? JSON.stringify(data) : undefined,
+    });
+    requireOk(response.ok, `Resend returned HTTP ${response.status}. Review the Broadcasts dashboard.`);
+    return response.json();
+  };
+}
+
+async function findRecord(resend, path, match) {
+  let after = "";
+  do {
+    const page = await resend(path + "?limit=100" + (after ? "&after=" + after : ""));
+    requireOk(
+      Array.isArray(page.data) && typeof page.has_more === "boolean",
+      "Invalid Resend list response.",
+    );
+    const item = page.data.find(match);
+    if (item) return item;
+    if (!page.has_more) return null;
+    const next = page.data.at(-1)?.id;
+    requireOk(uuid.test(next) && next !== after, "Invalid Resend pagination cursor.");
+    after = next;
+    await wait(200);
+  } while (after);
+}
+
+async function claimDate(fetcher, env, date) {
+  // GitHub creates a ref only if it doesn't already exist. No forced updates.
+  // Resend Broadcasts do not document the transactional API's idempotency header.
+  const ref = "refs/tags/newsletter/" + date;
+  const response = await request(fetcher, `https://api.github.com/repos/${repo}/git/refs`, {
+    method: "POST",
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: "Bearer " + env.GITHUB_TOKEN,
+      "Content-Type": "application/json",
+      "X-GitHub-Api-Version": "2026-03-10",
+    },
+    body: JSON.stringify({ ref, sha: env.GITHUB_SHA }),
+  });
+  requireOk(
+    response.status === 201 && (await response.json()).ref === ref,
+    "Delivery already claimed or GitHub refused the date tag. Inspect Resend before intervening.",
+  );
+}
+
+export async function deliver({
+  env = process.env,
+  clock = () => new Date(),
+  load = loadIssue,
+  fetcher = fetch,
+} = {}) {
+  if (env.NEWSLETTER_ENABLED !== "true") return "Disabled";
+  requireOk(
+    env.GITHUB_ACTIONS === "true" &&
+      env.GITHUB_EVENT_NAME === "schedule" &&
+      env.GITHUB_REF === "refs/heads/main" &&
+      env.GITHUB_REPOSITORY === repo &&
+      /^[a-f0-9]{40}$/.test(env.GITHUB_SHA),
+    "Delivery is restricted to the scheduled main workflow.",
+  );
+  const { date, inWindow } = pacific(clock());
+  requireOk(inWindow, "Outside the Pacific weekday delivery window. No send attempted.");
+  const segment = env.RESEND_SEGMENT_ID?.trim();
+  const from = env.NEWSLETTER_FROM?.trim();
+  const email = from?.match(/^[^<>\r\n]+ <([^<>\r\n]+)>$/)?.[1] ?? from;
+  requireOk(
+    uuid.test(segment) &&
+      env.RESEND_API_KEY?.trim() &&
+      env.GITHUB_TOKEN?.trim() &&
+      env.NEWSLETTER_POSTAL_ADDRESS?.trim() &&
+      /^[a-z0-9._+-]+@(?:[a-z0-9-]+\.)?dailyprompt\.si$/i.test(email),
+    "Check the mailing secrets, verified sender and dedicated Resend segment.",
+  );
+  const issue = await load(date);
+  if (issue?.date !== date) return pending(env);
+  const message = digest(issue, date, env.NEWSLETTER_POSTAL_ADDRESS);
+  if (!(await published(fetcher, date, issue.edition))) return pending(env);
+
+  const resend = resendClient(fetcher, env.RESEND_API_KEY.trim());
+  const prior = await findRecord(resend, "/broadcasts", (x) => x.name === message.name);
+  if (prior) {
+    requireOk(
+      prior.segment_id === segment && ["queued", "scheduled", "sent"].includes(prior.status),
+      "An earlier Broadcast needs manual review. No automatic resend.",
+    );
+    return "Already scheduled or sent";
+  }
+  const active = await findRecord(resend, `/segments/${segment}/contacts`, (x) => x.unsubscribed === false);
+  if (!active) return "No subscribed contacts in the newsletter segment";
+
+  // Create without sending and verify the provider's actual segment before dispatch.
+  const draft = await resend("/broadcasts", { ...message, from, segment_id: segment, send: false });
+  requireOk(uuid.test(draft.id), "Unexpected draft response.");
+  const route = "/broadcasts/" + draft.id;
+  const saved = await resend(route);
+  requireOk(
+    saved.id === draft.id &&
+      saved.segment_id === segment &&
+      saved.status === "draft" &&
+      !saved.scheduled_at &&
+      !saved.sent_at &&
+      saved.name === message.name &&
+      saved.subject === message.subject &&
+      saved.html?.includes(`${origin}/editions/${date}`) &&
+      saved.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"),
+    "Could not verify the saved newsletter draft and recipient segment.",
+  );
+
+  const latest = pacific(clock());
+  requireOk(latest.date === date && latest.inWindow, "Delivery window closed before dispatch.");
+  await claimDate(fetcher, env, date);
+  const result = await resend(route + "/send", {});
+  requireOk(result.id === draft.id, "Check the delivery status in Resend before proceeding.");
+  return "Resend accepted the morning broadcast";
+}
+
+function pending(env) {
+  requireOk(
+    env.LAST_CHECK !== "true",
+    "Morning issue missing or not live at the last check. Inspect the import and production deployment.",
+  );
+  return "Waiting for today's publication";
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const [, , command, date] = process.argv;
+    if (command === "--preview") {
+      const local = await loadIssue(date);
+      console.log(digest(local, date, "Preview only · address added on delivery").html);
+    } else if (command === "--send" && !date) {
+      console.log(await deliver());
+    } else {
+      throw new Error("Use --preview YYYY-MM-DD for an offline draft.");
+    }
+  } catch (error) {
+    console.error(
+      error.constructor === Error
+        ? error.message
+        : "Invalid response or malformed edition. Check the workflow.",
+    );
+    process.exitCode = 1;
+  }
+}

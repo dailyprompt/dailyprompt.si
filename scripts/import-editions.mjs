@@ -39,6 +39,10 @@ for (const file of fs.readdirSync(src).filter((f) => f.endsWith(".json")).sort()
   const raw = JSON.parse(fs.readFileSync(path.join(src, file), "utf8"));
   const e = raw.data ?? raw; // tolerate a {data: {...}} wrapper
   if (!e.date || e.date < FIRST_PUBLIC_DATE) continue;
+  if (typeof e.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw Error("Invalid date");
+  const existingFile = path.join(outDir, e.date + ".json");
+  // A summary export should never replace a complete published issue.
+  if (fs.existsSync(existingFile) && JSON.parse(fs.readFileSync(existingFile, "utf8")).sections) continue;
   const out = {
     date: e.date,
     edition: e.edition,
@@ -51,9 +55,7 @@ for (const file of fs.readdirSync(src).filter((f) => f.endsWith(".json")).sort()
       name, category, url, ...lookup(name),
     })),
   };
-  // Reserved for later: shown on the site when the newsroom starts sending them.
-  if (e.prompt_codes) out.prompt_codes = e.prompt_codes;
-  if (e.poll) out.poll = e.poll;
+  // Complete public sections, including polls, are handled by import-archive.mjs.
   fs.writeFileSync(path.join(outDir, `${e.date}.json`), JSON.stringify(out, null, 2) + "\n");
   n++;
 }

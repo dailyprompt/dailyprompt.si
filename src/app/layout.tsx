@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Libre_Baskerville, Playfair_Display, UnifrakturMaguntia } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { latestEdition, paperDate } from "@/lib/data";
+import { Subscribe } from "@/components/Subscribe";
+import { subscriptionsReady } from "@/lib/subscriptions";
 import "./globals.css";
 
 const unifraktur = UnifrakturMaguntia({
@@ -47,6 +49,7 @@ const SECTIONS = [
   ["Video", "/categories/video"],
   ["Agents", "/categories/agents"],
   ["All tools", "/tools"],
+  ["Archive", "/editions"],
 ] as const;
 
 // The paper's date and number come from the latest edition of The Daily
@@ -64,6 +67,7 @@ function formatPaperDate(d: string | undefined) {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const date = formatPaperDate(paperDate);
+  const ready = subscriptionsReady();
   return (
     <html
       lang="en"
@@ -97,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <nav aria-label="Sections" className="mt-4 border-t border-ink">
             <ul className="flex flex-wrap justify-center gap-x-1 py-1 sm:justify-between">
-              {SECTIONS.map(([name, href]) => (
+              {(ready ? [...SECTIONS, ["Subscribe", "#subscribe"]] : SECTIONS).map(([name, href]) => (
                 <li key={href}>
                   <Link
                     href={href}
@@ -115,11 +119,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6">
+          {ready && <Subscribe />}
           <div className="rule-thick" />
           <div className="flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; The Daily Prompt</p>
             <p className="italic">Rankings are never for sale. Sponsored notices are always labeled.</p>
             <nav aria-label="Footer" className="label flex gap-4">
+              <Link href="/editions" className="hover:text-hover">Archive</Link>
               <Link href="/about" className="hover:text-hover">About</Link>
               <Link href="/submit" className="hover:text-hover">Submit a tool</Link>
             </nav>

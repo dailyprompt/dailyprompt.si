@@ -55,6 +55,9 @@ export function toolsInCategory(slug: string) {
     );
 }
 
+// Public, structured text only. Never render user-supplied markup or attributes.
+export type EditionNode = [string, string, (string | EditionNode)[], string?];
+
 export interface Edition {
   date: string;
   edition: number;
@@ -64,6 +67,9 @@ export interface Edition {
   new_tools: { name: string; category: string; url: string; slug: string | null; update?: string }[];
   prompt_codes?: unknown;
   poll?: unknown;
+  brief?: string[];
+  sections?: EditionNode[];
+  review?: boolean;
 }
 
 // Editions of The Daily Prompt, imported by scripts/import-editions.mjs.
