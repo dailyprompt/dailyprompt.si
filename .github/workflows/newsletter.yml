@@ -1,5 +1,7 @@
 name: Weekday morning edition
 on:
+  # Manual runs only verify a saved, unsent Resend preview.
+  workflow_dispatch:
   schedule:
     # The source is a weekday publication. GitHub handles daylight saving changes.
     - cron: '5,35 7 * * 1-5'
@@ -14,7 +16,7 @@ concurrency:
 
 jobs:
   deliver:
-    if: github.repository == 'dailyprompt/dailyprompt.si' && github.ref == 'refs/heads/main' && vars.NEWSLETTER_ENABLED == 'true'
+    if: github.repository == 'dailyprompt/dailyprompt.si' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSLETTER_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -24,8 +26,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check publication and request one broadcast for this morning
-        run: node scripts/newsletter.mjs --send
+      - name: Verify an unsent preview or deliver a scheduled morning edition
+        run: node scripts/newsletter.mjs ${{ github.event_name == 'workflow_dispatch' && '--check' || '--send' }}
         env:
           NEWSLETTER_ENABLED: ${{ vars.NEWSLETTER_ENABLED }}
           LAST_CHECK: ${{ github.event.schedule == '35 8 * * 1-5' }}
