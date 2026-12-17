@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { deliver } from "../scripts/newsletter.mjs";
+import { checkConnection, deliver } from "../scripts/newsletter.mjs";
 import { digest, origin } from "../scripts/newsletter-email.mjs";
 
 const day = "2026-12-16",
@@ -87,11 +87,28 @@ function simulation(settings = {}) {
   };
   return {
     run: () => deliver(args),
+    check: () => checkConnection(args),
     calls,
     posts: () => calls.filter((c) => c.body),
     sends: () => calls.filter((c) => c.pathname.endsWith("/send")),
   };
 }
+
+test("manual checks can only create an unsent preview and cannot claim a delivery", async () => {
+  const files = await readdir(new URL("../data/editions/", import.meta.url));
+  const name = files.filter(x => /^\d{4}-\d\d-\d\d\.json$/.test(x)).sort().at(-1);
+  const record = JSON.parse(await readFile(new URL("../data/editions/" + name, import.meta.url)));
+  const previewPage = page.replaceAll(day, record.date).replace(":58", ":" + record.edition);
+  const s = simulation({ env: { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ID: "123" }, page: previewPage });
+  await assert.rejects(s.run());
+  assert.match(await s.check(), /No email sent/);
+  assert.equal(s.posts().length, 1);
+  assert.equal(s.posts()[0].body.send, false);
+  assert.match(s.posts()[0].body.subject, /^\[Preview\]/);
+  assert.equal(s.sends().length, 0);
+  assert.equal(s.calls.some(c => c.hostname === "api.github.com"), false);
+  await assert.rejects(simulation().check());
+});
 
 test("disabled delivery exits before any request, even without configuration", async () => {
   const s = simulation({ env: { NEWSLETTER_ENABLED: "false", RESEND_API_KEY: "" } });

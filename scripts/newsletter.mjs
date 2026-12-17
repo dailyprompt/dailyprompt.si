@@ -2,7 +2,7 @@
 // Delivery requires the scheduled Actions job, main, the enable switch and all secrets.
 // An existing draft or tag without a sent/queued Broadcast needs manual review in
 // Resend. Never delete a claim or retry an ambiguous send automatically.
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
 import { digest, origin } from "./newsletter-email.mjs";
@@ -68,7 +68,7 @@ function resendClient(fetcher, token) {
   return async (path, data) => {
     const response = await request(fetcher, api + path, {
       method: data ? "POST" : "GET",
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", "User-Agent": "daily-prompt/1.0" },
       body: data ? JSON.stringify(data) : undefined,
     });
     requireOk(response.ok, `Resend returned HTTP ${response.status}. Review the Broadcasts dashboard.`);
@@ -112,6 +112,42 @@ async function claimDate(fetcher, env, date) {
     response.status === 201 && (await response.json()).ref === ref,
     "Delivery already claimed or GitHub refused the date tag. Inspect Resend before intervening.",
   );
+}
+
+async function verifiedDraft(resend, message, segment, from, date) {
+  const draft = await resend("/broadcasts", { ...message, from, segment_id: segment, send: false });
+  requireOk(uuid.test(draft.id), "Unexpected draft response.");
+  const route = "/broadcasts/" + draft.id;
+  const saved = await resend(route);
+  requireOk(saved.id === draft.id && saved.segment_id === segment, "Draft recipient segment mismatch.");
+  requireOk(saved.status === "draft" && !saved.scheduled_at && !saved.sent_at, "Unexpected draft status.");
+  requireOk(saved.name === message.name && saved.subject === message.subject, "Draft title mismatch.");
+  requireOk(saved.html?.includes(`${origin}/editions/${date}`), "Draft issue link missing.");
+  requireOk(saved.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"), "Draft unsubscribe link missing.");
+  return draft.id;
+}
+
+// A manual launch check can create a clearly marked, unsent preview. It has no
+// send or date-claim path. Keep preview names separate from scheduled mail.
+export async function checkConnection({ env = process.env, fetcher = fetch } = {}) {
+  requireOk(env.GITHUB_EVENT_NAME === "workflow_dispatch" && env.GITHUB_REF === "refs/heads/main"
+    && env.GITHUB_REPOSITORY === repo, "Check only from the main workflow.");
+  const segment = env.RESEND_SEGMENT_ID?.trim();
+  const from = env.NEWSLETTER_FROM?.trim();
+  requireOk(uuid.test(segment) && from && env.RESEND_API_KEY?.trim() && env.NEWSLETTER_POSTAL_ADDRESS?.trim(),
+    "Check the four newsletter secrets.");
+  const files = await readdir(new URL("../data/editions/", import.meta.url));
+  const date = files.filter(name => /^\d{4}-\d\d-\d\d\.json$/.test(name)).sort().at(-1)?.slice(0, 10);
+  const issue = await loadIssue(date);
+  requireOk(await published(fetcher, date, issue.edition), "Latest issue is not live.");
+  const resend = resendClient(fetcher, env.RESEND_API_KEY.trim());
+  await findRecord(resend, "/broadcasts", () => true);
+  await findRecord(resend, `/segments/${segment}/contacts`, () => true);
+  const message = digest(issue, date, env.NEWSLETTER_POSTAL_ADDRESS);
+  message.name = "Unsent connection check · " + date + " · " + env.GITHUB_RUN_ID;
+  message.subject = "[Preview] " + message.subject;
+  await verifiedDraft(resend, message, segment, from, date);
+  return "Verified the public edition, segment, saved preview, and unsubscribe link. No email sent.";
 }
 
 export async function deliver({
@@ -160,28 +196,13 @@ export async function deliver({
   if (!active) return "No subscribed contacts in the newsletter segment";
 
   // Create without sending and verify the provider's actual segment before dispatch.
-  const draft = await resend("/broadcasts", { ...message, from, segment_id: segment, send: false });
-  requireOk(uuid.test(draft.id), "Unexpected draft response.");
-  const route = "/broadcasts/" + draft.id;
-  const saved = await resend(route);
-  requireOk(
-    saved.id === draft.id &&
-      saved.segment_id === segment &&
-      saved.status === "draft" &&
-      !saved.scheduled_at &&
-      !saved.sent_at &&
-      saved.name === message.name &&
-      saved.subject === message.subject &&
-      saved.html?.includes(`${origin}/editions/${date}`) &&
-      saved.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"),
-    "Could not verify the saved newsletter draft and recipient segment.",
-  );
+  const draftId = await verifiedDraft(resend, message, segment, from, date);
 
   const latest = pacific(clock());
   requireOk(latest.date === date && latest.inWindow, "Delivery window closed before dispatch.");
   await claimDate(fetcher, env, date);
-  const result = await resend(route + "/send", {});
-  requireOk(result.id === draft.id, "Check the delivery status in Resend before proceeding.");
+  const result = await resend("/broadcasts/" + draftId + "/send", {});
+  requireOk(result.id === draftId, "Check the delivery status in Resend before proceeding.");
   return "Resend accepted the morning broadcast";
 }
 
@@ -201,6 +222,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log(digest(local, date, "Preview only · address added on delivery").html);
     } else if (command === "--send" && !date) {
       console.log(await deliver());
+    } else if (command === "--check" && !date) {
+      console.log(await checkConnection());
     } else {
       throw new Error("Use --preview YYYY-MM-DD for an offline draft.");
     }

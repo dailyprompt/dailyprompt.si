@@ -122,6 +122,7 @@ function resend(cfg: Settings, path: string, method: string, body?: object, dedu
     signal: AbortSignal.timeout(8_000),
     headers: {
       Authorization: "Bearer " + cfg.key,
+      "User-Agent": "daily-prompt/1.0",
       "Content-Type": "application/json",
       ...(dedup && { "Idempotency-Key": dedup }),
     },
