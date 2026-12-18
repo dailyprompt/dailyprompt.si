@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Search, type SearchItem } from "@/components/Search";
 import { PricingTag } from "@/components/ToolCard";
-import { TodayInBrief } from "@/components/TodayInBrief";
+import { Issue } from "./editions/Issue";
 import {
   categories,
   featuredTools,
@@ -16,7 +16,11 @@ import {
 } from "@/lib/data";
 import { organizationLd } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: { absolute: "The Daily Prompt | AI news, prompts and tools" },
+  description: "Read the latest weekday issue of The Daily Prompt, with AI news, practical prompts and tools to try.",
+  alternates: { canonical: "/" },
+};
 
 const searchItems: SearchItem[] = tools.map((t) => {
   const categoryName = getCategory(t.category)?.name ?? t.category;
@@ -33,7 +37,17 @@ const searchItems: SearchItem[] = tools.map((t) => {
 });
 
 export default function Home() {
-  // The lead story is a "Best AI tools for ..." comparison, rotated weekly.
+  return (
+    <>
+      <JsonLd data={organizationLd()} />
+      {latestEdition && <Issue edition={latestEdition} home />}
+      <ToolDirectory />
+    </>
+  );
+}
+
+function ToolDirectory() {
+  // The featured tool comparison rotates weekly.
   const lead = leadCategory();
   const leadTools = toolsInCategory(lead.slug);
   // "New this week" comes from The Daily Prompt's new_tools. With none this
@@ -43,8 +57,7 @@ export default function Home() {
   const sidebarTitle = fresh.length ? "New this week" : "Featured tools";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <JsonLd data={organizationLd()} />
+    <div id="find-tools" className="mx-auto max-w-6xl px-4 sm:px-6">
       <section className="mx-auto max-w-2xl py-8">
         <Search
           items={searchItems}
@@ -52,30 +65,24 @@ export default function Home() {
         />
       </section>
 
-      {latestEdition && (
-        <div className="mb-12">
-          <TodayInBrief edition={latestEdition} />
-        </div>
-      )}
-
       <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-0">
         <article className="lg:border-r lg:border-rule lg:pr-8">
           <div className="rule-thick" />
-          <p className="label mt-3">The lead &middot; {lead.name}</p>
-          <h1 className="mt-2 font-display text-4xl font-bold leading-[1.1] sm:text-5xl">
+          <p className="label mt-3">Tool guide &middot; {lead.name}</p>
+          <h2 className="mt-2 font-display text-4xl font-bold leading-[1.1] sm:text-5xl">
             <Link href={`/categories/${lead.slug}`} className="hover:text-hover">
               {lead.headline}
             </Link>
-          </h1>
+          </h2>
           <p className="mt-3 text-lg italic">{lead.intro}</p>
           <div className="mt-6 gap-8 [column-rule:1px_solid_var(--rule)] sm:columns-2">
             {leadTools.map((t) => (
               <section key={t.slug} className="mb-5 break-inside-avoid">
-                <h2 className="font-display text-xl font-bold">
+                <h3 className="font-display text-xl font-bold">
                   <Link href={`/tools/${t.slug}`} className="hover:text-hover">
                     {t.name}
                   </Link>
-                </h2>
+                </h3>
                 <p className="mt-1">{t.verdict}</p>
                 <p className="mt-1 text-sm text-muted">
                   <PricingTag pricing={t.pricing} />
