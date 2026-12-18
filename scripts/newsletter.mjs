@@ -1,5 +1,5 @@
 // Preview offline: node scripts/newsletter.mjs --preview 2026-12-16 > sample.html
-// Delivery requires the scheduled Actions job, main, the enable switch and all secrets.
+// Delivery requires a publication or scheduled Actions job on main and the enable switch.
 // An existing draft or tag without a sent/queued Broadcast needs manual review in
 // Resend. Never delete a claim or retry an ambiguous send automatically.
 import { readFile, readdir } from "node:fs/promises";
@@ -9,6 +9,8 @@ import { digest, origin } from "./newsletter-email.mjs";
 
 const repo = "dailyprompt/dailyprompt.si";
 const api = "https://api.resend.com";
+const opening = 7 * 60 + 5; // 7:05 a.m. Pacific
+const cutoff = 10 * 60;
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
@@ -17,15 +19,19 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   weekday: "short",
   hour: "2-digit",
+  minute: "2-digit",
   hourCycle: "h23",
 });
 function pacific(now) {
-  const { year, month, day, weekday, hour } = Object.fromEntries(
+  const { year, month, day, weekday, hour, minute } = Object.fromEntries(
     dateFormat.formatToParts(now).map((p) => [p.type, p.value]),
   );
+  const workday = !["Sat", "Sun"].includes(weekday);
+  const minutes = Number(hour) * 60 + Number(minute);
   return {
     date: `${year}-${month}-${day}`,
-    inWindow: !["Sat", "Sun"].includes(weekday) && Number(hour) >= 7 && Number(hour) < 10,
+    minutes, workday,
+    inWindow: workday && minutes >= opening && minutes < cutoff,
   };
 }
 
@@ -157,18 +163,27 @@ export async function deliver({
   clock = () => new Date(),
   load = loadIssue,
   fetcher = fetch,
+  sleep = wait,
 } = {}) {
   if (env.NEWSLETTER_ENABLED !== "true") return "Disabled";
+  const publication = env.GITHUB_EVENT_NAME === "push";
   requireOk(
     env.GITHUB_ACTIONS === "true" &&
-      env.GITHUB_EVENT_NAME === "schedule" &&
+      (publication || env.GITHUB_EVENT_NAME === "schedule") &&
       env.GITHUB_REF === "refs/heads/main" &&
       env.GITHUB_REPOSITORY === repo &&
       /^[a-f0-9]{40}$/.test(env.GITHUB_SHA),
-    "Delivery is restricted to the scheduled main workflow.",
+    "Delivery is restricted to the main publication and scheduled workflows.",
   );
-  const { date, inWindow } = pacific(clock());
-  requireOk(inWindow, "Outside the Pacific weekday delivery window. No send attempted.");
+  const start = clock();
+  const { date, minutes, workday, inWindow } = pacific(start);
+  // A delayed final backup can report a missed delivery, but may never send.
+  const audit = !publication && workday && minutes >= cutoff && env.LAST_CHECK === "true";
+  if (publication) {
+    if (!workday || minutes < 6 * 60 || minutes >= cutoff) return "Outside publication hours";
+  } else if (!inWindow && !audit) {
+    return "Outside the Pacific weekday delivery window. No send attempted.";
+  }
   const segment = env.RESEND_SEGMENT_ID?.trim();
   const from = env.NEWSLETTER_FROM?.trim();
   const email = from?.match(/^[^<>\r\n]+ <([^<>\r\n]+)>$/)?.[1] ?? from;
@@ -182,8 +197,20 @@ export async function deliver({
   );
   const issue = await load(date);
   if (issue?.date !== date) return pending(env);
+  if (publication) {
+    if (env.PUBLICATION_TITLE?.trim() !== `Publish The Daily Prompt No. ${issue.edition} for ${date}`) {
+      return "Skipping an unrelated edition change";
+    }
+    if (minutes < opening) {
+      await sleep((opening - minutes) * 60000 - start.getUTCSeconds() * 1000 - start.getUTCMilliseconds());
+    }
+  }
   const message = digest(issue, date, env.NEWSLETTER_POSTAL_ADDRESS);
-  if (!(await published(fetcher, date, issue.edition))) return pending(env);
+  // Vercel deploys asynchronously after the same push. Poll only the public page.
+  for (let attempt = 0; !(await published(fetcher, date, issue.edition)); attempt++) {
+    if (!publication || attempt >= 20) return pending(env);
+    await sleep(15000);
+  }
 
   const resend = resendClient(fetcher, env.RESEND_API_KEY.trim());
   const prior = await findRecord(resend, "/broadcasts", (x) => x.name === message.name);
@@ -196,6 +223,9 @@ export async function deliver({
   }
   const active = await findRecord(resend, `/segments/${segment}/contacts`, (x) => x.unsubscribed === false);
   if (!active) return "No subscribed contacts in the newsletter segment";
+  const ready = pacific(clock());
+  requireOk(!audit && ready.date === date && ready.inWindow,
+    "No delivery found before the morning cutoff. Check Resend. No send attempted.");
 
   // Create without sending and verify the provider's actual segment before dispatch.
   const draftId = await verifiedDraft(resend, message, segment, from, date);

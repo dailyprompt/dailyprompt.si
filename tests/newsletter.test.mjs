@@ -27,11 +27,14 @@ const page = `<link rel="canonical" href="${origin}/editions/${day}"/><article d
 
 function simulation(settings = {}) {
   const calls = [];
+  let now = Date.parse(settings.time ?? time);
+  const sleeps = [];
   let saved,
     claims = 0;
   const args = {
     env: { ...env, ...settings.env },
-    clock: () => new Date(settings.time ?? time),
+    clock: () => new Date(now),
+    sleep: async ms => { sleeps.push(ms); now += ms; },
     load: async (date) => {
       assert.equal(date, settings.expectedDate ?? day);
       return settings.missing ? null : (settings.issue ?? issue);
@@ -42,7 +45,7 @@ function simulation(settings = {}) {
       calls.push({ hostname, pathname, body, auth: opts.headers.Authorization });
       if (hostname === "dailyprompt.si")
         return new Response(settings.page ?? page, {
-          status: settings.siteStatus ?? 200,
+          status: calls.length <= settings.deployChecks ? 404 : settings.siteStatus ?? 200,
           headers: { "content-type": "text/html; charset=utf-8" },
         });
       if (hostname === "api.github.com") {
@@ -82,6 +85,7 @@ function simulation(settings = {}) {
     run: () => deliver(args),
     check: () => checkConnection(args),
     calls,
+    sleeps,
     posts: () => calls.filter((c) => c.body),
     sends: () => calls.filter((c) => c.pathname.endsWith("/send")),
   };
@@ -108,7 +112,7 @@ test("disabled delivery exits before any request, even without configuration", a
   assert.equal(await s.run(), "Disabled");
   assert.equal(s.calls.length, 0);
 });
-test("no secrets, foreign repos, manual events, branches, weekends or late deliveries", async () => {
+test("reject missing secrets, foreign repos, manual events and other branches", async () => {
   for (const change of [
     { env: { RESEND_API_KEY: "" } },
     { env: { RESEND_SEGMENT_ID: "all" } },
@@ -117,14 +121,59 @@ test("no secrets, foreign repos, manual events, branches, weekends or late deliv
     { env: { GITHUB_REF: "refs/heads/test" } },
     { env: { GITHUB_EVENT_NAME: "pull_request" } },
     { env: { GITHUB_REPOSITORY: "someone/fork" } },
-    { time: "2026-12-19T15:00:00Z" },
-    { time: "2026-12-16T18:00:00Z" },
-    { time: "2026-12-16T14:59:00Z" },
   ]) {
     const s = simulation(change);
     await assert.rejects(s.run());
     assert.equal(s.calls.length, 0);
   }
+});
+const push = {
+  GITHUB_EVENT_NAME: "push",
+  PUBLICATION_TITLE: "Publish The Daily Prompt No. 58 for " + day,
+};
+test("the morning publication waits for 7:05 Pacific and the deployed edition", async () => {
+  const early = simulation({ env: push, time: day + "T14:50:03.200Z" });
+  assert.match(await early.run(), /accepted/);
+  assert.deepEqual(early.sleeps, [896800]);
+  assert.equal(early.sends().length, 1);
+  const late = simulation({ env: push, time: day + "T15:51:00Z", deployChecks: 2 });
+  assert.match(await late.run(), /accepted/);
+  assert.deepEqual(late.sleeps, [15000, 15000]);
+  assert.equal(late.sends().length, 1);
+  const slow = simulation({ env: push, siteStatus: 404 });
+  assert.match(await slow.run(), /Waiting/);
+  assert.equal(slow.sleeps.length, 20);
+  assert.equal(slow.posts().length, 0);
+  const closed = simulation({ env: push, time: day + "T17:59:56Z", deployChecks: 1 });
+  await assert.rejects(closed.run(), /cutoff/);
+  assert.equal(closed.posts().length, 0);
+});
+test("unrelated pushes, weekends, early or late backup checks are harmless", async () => {
+  for (const change of [
+    { env: { ...push, PUBLICATION_TITLE: "Edit an old issue" } },
+    { env: push, time: day + "T18:00:00Z" },
+    { env: push, time: "2026-12-19T15:30:00Z" },
+    { time: "2026-12-19T15:00:00Z" },
+    { time: day + "T19:38:25Z" },
+    { time: day + "T18:00:00Z" },
+    { time: day + "T14:59:00Z" },
+  ]) {
+    const s = simulation(change);
+    await s.run();
+    assert.equal(s.calls.length, 0);
+    assert.equal(s.sleeps.length, 0);
+  }
+});
+test("the delayed 12:42 Pacific final check is read-only and flags a real miss", async () => {
+  const backup = { env: { LAST_CHECK: "true" }, time: day + "T20:42:18Z" };
+  for (const state of [{prior:"sent"}, {prior:"queued"}, {empty:true}]) {
+    const s = simulation({ ...backup, ...state });
+    assert.match(await s.run(), /Already|No subscribed/);
+    assert.equal(s.posts().length, 0);
+  }
+  const missed = simulation(backup);
+  await assert.rejects(missed.run(), /cutoff/);
+  assert.equal(missed.posts().length, 0);
 });
 test("missing, stale, incorrect or unpublished issues are held until the final failure", async () => {
   for (const change of [
