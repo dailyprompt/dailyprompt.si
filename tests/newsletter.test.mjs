@@ -22,14 +22,7 @@ const env = {
   NEWSLETTER_FROM: "The Daily Prompt <daily@send.dailyprompt.si>",
   NEWSLETTER_POSTAL_ADDRESS: "Example sender address",
 };
-const issue = {
-  edition: 58,
-  date: day,
-  headline: "A test <headline> & a story",
-  dek: "News of the day",
-  brief: ["Item one", "Item two"],
-  top_news: [{ title: "Story", summary: "Summary", url: "https://example.org", for_you: "Personal notes" }],
-};
+const issue = JSON.parse(await readFile(new URL("../data/editions/" + day + ".json", import.meta.url)));
 const page = `<link rel="canonical" href="${origin}/editions/${day}"/><article data-edition="${day}:58">`;
 
 function simulation(settings = {}) {
@@ -202,25 +195,47 @@ test("a lost send response or simultaneous run cannot trigger a duplicate", asyn
   assert.equal(results.filter((x) => x.status === "fulfilled").length, 1);
   assert.equal(concurrent.sends().length, 1);
 });
-test("the digest escapes content, omits private fields and includes the managed unsubscribe link", () => {
-  const msg = digest(issue, day, env.NEWSLETTER_POSTAL_ADDRESS);
+test("the full email escapes content, omits personal annotations and keeps public prompt examples", () => {
+  const copy = structuredClone(issue);
+  const article = copy.sections[1][2][1][2][0][2];
+  article.push(["p", "you", [["b", "", ["For you"]], "Personal notes"]]);
+  article.push(["p", "", ["A test <headline> & a story"]]);
+  const msg = digest(copy, day, env.NEWSLETTER_POSTAL_ADDRESS);
   assert.ok(msg.html.includes("&lt;headline&gt; &amp;"));
   for (const output of [msg.html, msg.text]) {
     assert.ok(output.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"));
     assert.ok(output.includes(env.NEWSLETTER_POSTAL_ADDRESS));
-    assert.ok(output.includes("Item two"));
+    assert.ok(output.includes("Prompt codes"));
+    assert.ok(output.includes("/assemblysteps"));
     assert.ok(!output.includes("Personal notes"));
   }
   for (const bad of [
     { edition: 0 },
     { for_you: "data" },
     { top_news: [] },
+    { sections: [] },
+    { sections: issue.sections.filter(s => s[1] !== "sec" || s[2][0][2][0].trim() !== "Prompt codes") },
     { brief: ["{{{contact.email}}}"] },
   ]) {
     assert.throws(() => digest({ ...issue, ...bad }, day, env.NEWSLETTER_POSTAL_ADDRESS));
   }
 });
-test("every stored public issue renders offline with an exact dated link", async () => {
+test("unsafe links, markup and reserved merge tags in the body stop delivery", async () => {
+  for (const node of [
+    ["a", "", ["Bad"], "javascript:alert(1)"],
+    ["script", "", ["bad"]],
+    ["p", "", ["{{{RESEND_UNSUBSCRIBE_URL}}}"]],
+    ["p", "you", [["b", "", ["Try"]], "Unrecognized personal field"]],
+  ]) {
+    const copy = structuredClone(issue);
+    copy.sections[1][2][1][2][0][2].push(node);
+    const s = simulation({ issue: copy });
+    await assert.rejects(s.run());
+    assert.equal(s.calls.length, 0);
+  }
+});
+
+test("all public sections, stories and source links survive in HTML and plain text for every issue", async () => {
   const root = new URL("../data/editions/", import.meta.url);
   const files = (await readdir(root)).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f));
   assert.ok(files.length > 0);
@@ -229,6 +244,30 @@ test("every stored public issue renders offline with an exact dated link", async
       const data = JSON.parse(await readFile(new URL(f, root), "utf8"));
       const msg = digest(data, f.slice(0, 10), "Preview address");
       assert.ok(msg.html.includes(`${origin}/editions/${data.date}`));
+      assert.ok(Buffer.byteLength(msg.html) < 85000, "Review message size before delivery");
+      assert.doesNotMatch(msg.html, /Read the full edition|Read the week in review/);
+      const visible = msg.html.replace(/<[^>]+>/g, " ").replaceAll("&amp;", "&")
+        .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'")
+        .replace(/\s+/g, " ");
+      const plain = msg.text.replace(/\s+/g, " ");
+      function check(node) {
+        if (typeof node === "string") {
+          const value = node.replace(/\s+/g, " ").trim();
+          assert.ok(visible.includes(value) && plain.includes(value), f + " missing public text");
+        } else if (node[0] === "a") {
+          const url = new URL(node[3]).href;
+          assert.ok(msg.html.replaceAll("&amp;", "&").includes('href="' + url + '"'));
+          assert.ok(msg.text.includes(url));
+        } else {
+          node[2].forEach(check);
+        }
+      }
+      data.sections.slice(1).forEach(check);
+      for (const output of [visible, plain]) {
+        assert.ok(output.includes(data.headline));
+        assert.ok(output.includes(data.dek));
+        data.brief.forEach(item => assert.ok(output.includes(item)));
+      }
     }),
   );
 });

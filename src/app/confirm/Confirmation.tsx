@@ -55,7 +55,7 @@ export function Confirmation() {
       ) : message ? (
         <p>{message}</p>
       ) : (
-        <p>Get our free AI briefing every weekday morning, including the Friday review. Unsubscribe anytime.</p>
+        <p>Get the full issue every weekday morning, including the Friday review. Unsubscribe anytime.</p>
       )}
       {status === "invalid" ? (
         <Link className="btn mt-6" href="/#subscribe">Request a new link</Link>

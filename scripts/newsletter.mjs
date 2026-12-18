@@ -123,6 +123,8 @@ async function verifiedDraft(resend, message, segment, from, date) {
   requireOk(saved.status === "draft" && !saved.scheduled_at && !saved.sent_at, "Unexpected draft status.");
   requireOk(saved.name === message.name && saved.subject === message.subject, "Draft title mismatch.");
   requireOk(saved.html?.includes(`${origin}/editions/${date}`), "Draft issue link missing.");
+  requireOk(["Top news", "Try this today", "Side hustle desk", "How others stay current", "Sources"]
+    .every(title => saved.html.includes(title)), "Draft is missing full issue sections.");
   requireOk(saved.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"), "Draft unsubscribe link missing.");
   return draft.id;
 }
@@ -147,7 +149,7 @@ export async function checkConnection({ env = process.env, fetcher = fetch } = {
   message.name = "Unsent connection check · " + date + " · " + env.GITHUB_RUN_ID;
   message.subject = "[Preview] " + message.subject;
   await verifiedDraft(resend, message, segment, from, date);
-  return "Verified the public edition, segment, saved preview, and unsubscribe link. No email sent.";
+  return "Verified the full edition, segment, saved preview, and unsubscribe link. No email sent.";
 }
 
 export async function deliver({

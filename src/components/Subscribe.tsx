@@ -32,7 +32,7 @@ export function Subscribe() {
       <div>
         <p className="label mb-2">The free weekday email</p>
         <h2 id="subscribe-h" className="font-display text-3xl leading-tight font-bold">Start the morning with The Daily Prompt</h2>
-        <p className="mt-3">AI news, new tools and a practical idea to try. Get the week in review every Friday.</p>
+        <p className="mt-3">Get the full issue in your inbox every weekday, including the week in review on Fridays.</p>
         <Link className="link mt-3 inline-block text-sm italic" href="/editions">Read a past issue</Link>
       </div>
       <div aria-live="polite">
