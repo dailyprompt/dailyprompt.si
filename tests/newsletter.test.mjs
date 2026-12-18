@@ -244,6 +244,21 @@ test("a lost send response or simultaneous run cannot trigger a duplicate", asyn
   assert.equal(results.filter((x) => x.status === "fulfilled").length, 1);
   assert.equal(concurrent.sends().length, 1);
 });
+test("the HTML email uses the paper's fonts with inline fallbacks and stable public files", async () => {
+  const { html, text } = digest(issue, day, env.NEWSLETTER_POSTAL_ADDRESS);
+  assert.match(html, /UnifrakturMaguntia,[^>]+>The Daily Prompt</);
+  assert.match(html, /<h1 style="font-family:'Playfair Display',Georgia,/);
+  assert.match(html, /<td style="[^"]*'Libre Baskerville',Georgia,/);
+  const urls = Array.from(html.matchAll(/src:url\('([^']+)'\)/g), m => new URL(m[1]));
+  assert.equal(urls.length, 4);
+  await Promise.all(urls.map(async url => {
+    assert.equal(url.origin, origin);
+    assert.match(url.pathname, /^\/email-fonts\/[a-z-]+\.woff2$/);
+    const file = await readFile(new URL("../public" + url.pathname, import.meta.url));
+    assert.equal(file.toString("ascii", 0, 4), "wOF2");
+  }));
+  assert.doesNotMatch(text, /@font-face|\.woff2/);
+});
 test("the full email escapes content, omits personal annotations and keeps public prompt examples", () => {
   const copy = structuredClone(issue);
   const article = copy.sections[1][2][1][2][0][2];

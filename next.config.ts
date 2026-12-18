@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Email clients load the paper's fonts from a separate origin.
+  async headers() {
+    return [{
+      source: "/email-fonts/:file.woff2",
+      headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+    }];
+  },
   // The site rebuilds every weekday, so the build date is the paper's date.
   env: {
     BUILD_DATE: new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
