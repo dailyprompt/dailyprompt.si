@@ -1,5 +1,7 @@
 // Generate both MIME alternatives from the same public record used by the reader.
 // The renderer emits its own email-safe markup, never source HTML or attributes.
+import { boardTitle, orderedSections } from "./edition-layout.mjs";
+import { boardFor, dataset, license, shortDate } from "./leaderboard.mjs";
 import { convert } from "./import-archive.mjs";
 
 export const origin = "https://dailyprompt.si";
@@ -133,19 +135,95 @@ function render(node, section, parent = "", index = 0) {
   }
 }
 
-export function digest(issue, date, postalAddress) {
+function rankings(board, url) {
+  const note = "The top three in each category, ranked by Arena voters in blind comparisons.";
+  const checked = "Checked " + shortDate(board.checked, true);
+  const html = [
+    '<h2 style="' + heading + ';margin:30px 0 6px;border-top:3px solid #171717;padding-top:10px;font-size:26px;line-height:1.2">' + boardTitle + '</h2>',
+    '<div style="' + credit + '">' + checked + '</div>',
+    '<p style="font-size:14px;font-style:italic;margin:6px 0 15px">' + note + '</p>',
+  ];
+  const text = [boardTitle, checked, note];
+  for (const { title, date, url: source, models } of board.groups) {
+    const updated = shortDate(date, date.slice(0, 4) !== board.checked.slice(0, 4));
+    text.push("", title + " · " + updated + " · " + source);
+    html.push('<div style="border-top:1px solid;margin-top:14px;padding:9px 0 5px"><a href="' + source +
+      '" style="' + label + ';color:#161616;text-decoration:none">' + title + '</a> &nbsp; <span style="' +
+      credit + ';font-size:12px">' + updated + '</span></div>',
+      '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed">');
+    for (const row of models) {
+      const maker = line(row.maker) + (row.movement ? " · " + row.movement : "");
+      const name = line(row.name);
+      text.push(row.rank + ". " + name + " · " + maker + " · " + row.score);
+      html.push('<tr><td width="32" style="' + rule + ';vertical-align:middle">' +
+        '<div style="width:22px;text-align:center;font:italic 15px/22px ' + reading +
+        (row.rank === 1 ? ';background:#111;color:#fff' : '') + '">' + row.rank + '</div></td>',
+        '<td style="' + rule + ';padding:8px 0;font:700 16px/1.4 ' + display + ';overflow-wrap:anywhere">' +
+        escape(name) + ' <span style="font:12px/1.4 Arial,sans-serif;color:#505050">' + escape(maker) + '</span></td>',
+        '<td width="52" align="right" style="' + rule + ';font:14px Arial,sans-serif">' + row.score + '</td></tr>');
+    }
+    html.push("</table>");
+  }
+  text.push("", "Source: Arena " + dataset, "CC BY 4.0 · Ratings rounded " + license, url + "#leaderboard");
+  html.push('<div style="font:13px/1.6 Arial,sans-serif;border-top:1px solid;padding-top:10px;color:#505050">' +
+    'Source &nbsp; <a style="' + linkStyle + '" href="' + dataset + '">Arena</a> · <a style="' +
+    linkStyle + '" href="' + license + '">CC BY 4.0</a> · Ratings rounded &nbsp; ' +
+    '<a style="' + linkStyle + '" href="' + url + '#leaderboard">View on the website →</a></div>');
+  return { html: html.join(""), text: text.join("\n") };
+}
+
+function watchBlocks(sections, board, url, lead, summary) {
+  // Use the issue headline once. Keep the alternate headline with the sources.
+  const [first] = sections.find(s => s[1] === "sec" && s[2][0][2][0].trim() === "Top news")[2][1][2];
+  const alternate = render(first[2][0], "Top news").text.trim();
+  return orderedSections(sections).map(({ name, block }) => {
+    if (name === boardTitle) return rankings(board, url);
+    if (name === "Top news") {
+      const [title, stories] = block[2];
+      const intro = render(title, name);
+      const [, ...body] = first[2];
+      const articles = render(["div", "cols news", [
+        ["article", "story", body], ...stories[2].slice(1),
+      ]], name);
+      const parts = [intro, lead, articles, summary];
+      return { html: parts.map(p => p.html).join(""), text: parts.map(p => p.text.trim()).join("\n\n") };
+    }
+    if (name === "Sources") {
+      const [title, ...items] = block[2];
+      return render(["section", "sec", [title, ["p", "note", ["Lead story · " + alternate]], ...items]], name);
+    }
+    return render(block, name);
+  });
+}
+
+export function digest(issue, date, postalAddress, board = boardFor(date)) {
   const day = new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { dateStyle: "full", timeZone: "UTC" });
   const sections = publicSections(issue, date, day);
-  const blocks = sections.map(s => render(s, s[1] === "week" ? "Week in review" : s[2][0][2][0].trim()));
   const headline = line(issue.headline);
   const dek = line(issue.dek);
   const postal = line(postalAddress);
   const brief = issue.brief.map(line);
   const edition = "No. " + issue.edition + " · " + day;
   const url = origin + "/editions/" + date;
+  const lead = {
+    html: [
+      '<h1 style="font-family:' + display + ';font-weight:730;margin:22px 0 10px;font-size:33px;line-height:1.12;letter-spacing:-.035em">' + escape(headline) + '</h1>',
+      '<p style="font-style:italic;margin:12px 0 20px">' + escape(dek) + '</p>',
+    ].join(""),
+    text: headline + "\n\n" + dek,
+  };
+  const summary = {
+    html: [
+      '<div style="padding:16px;background:#f5f4ef;border-left:3px solid #222"><h2 style="' + label + ';margin:0 0 8px">In 60 seconds</h2>',
+      '<ul style="padding-left:20px;margin:0;font-size:16px">' + brief.map(t => '<li style="margin-bottom:8px">' + escape(t) + '</li>').join("") + '</ul></div>',
+    ].join(""),
+    text: "In 60 seconds\n" + brief.map(item => "• " + item).join("\n"),
+  };
+  const blocks = board ? watchBlocks(sections, board, url, lead, summary)
+    : [lead, summary, ...sections.map(s => render(s, s[1] === "week" ? "Week in review" : s[2][0][2][0].trim()))];
+  const jump = board ? ' · <a style="' + linkStyle + ';white-space:nowrap" href="' + url + '#leaderboard">AI Leaderboard</a>' : "";
   const text = [
-    "The Daily Prompt", edition, "View online " + url, headline, dek,
-    "In 60 seconds\n" + brief.map(item => "• " + item).join("\n"),
+    "The Daily Prompt", edition, "View online " + url + (board ? "\nAI Leaderboard " + url + "#leaderboard" : ""),
     ...blocks.map(b => b.text.trim()),
     "Browse earlier editions " + origin + "/editions",
     "The Daily Prompt · " + postal,
@@ -162,13 +240,9 @@ export function digest(issue, date, postalAddress) {
     '<!--[if mso]><table role="presentation" width="640"><tr><td><![endif]-->',
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;table-layout:fixed">',
     '<tr><td style="padding:18px 5% 28px;font:16px/1.65 ' + reading + ';text-align:left;overflow-wrap:anywhere;word-wrap:break-word">',
-    '<div style="font:13px/1.5 ' + display + ';text-align:center">' + edition + ' · <a style="' + linkStyle + ';white-space:nowrap" href="' + url + '">View online</a></div>',
+    '<div style="font:13px/1.5 ' + display + ';text-align:center">' + edition + ' · <a style="' + linkStyle + ';white-space:nowrap" href="' + url + '">View online</a>' + jump + '</div>',
     '<div style="font:400 36px/1.15 ' + masthead + ';font-size:min(10vw,62px);text-align:center;margin:16px 0 10px">The Daily Prompt</div>',
     '<div style="font:400 12px/1.55 ' + display + ';letter-spacing:.2em;text-transform:uppercase;text-align:center;border-top:5px double #111;padding-top:10px">Superintelligence, delivered daily</div>',
-    '<h1 style="font-family:' + display + ';font-weight:730;margin:22px 0 10px;font-size:33px;line-height:1.12;letter-spacing:-.035em">' + escape(headline) + '</h1>',
-    '<p style="font-style:italic;margin:12px 0 20px">' + escape(dek) + '</p>',
-    '<div style="padding:16px;background:#f5f4ef;border-left:3px solid #222"><h2 style="' + label + ';margin:0 0 8px">In 60 seconds</h2>',
-    '<ul style="padding-left:20px;margin:0;font-size:16px">' + brief.map(t => '<li style="margin-bottom:8px">' + escape(t) + '</li>').join("") + '</ul></div>',
     ...blocks.map(b => b.html),
     '<div style="margin-top:28px;border-top:4px double #111;padding-top:16px;text-align:center">',
     '<a href="' + origin + '/editions" style="' + linkStyle + '">Browse earlier editions</a>',

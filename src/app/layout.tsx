@@ -49,6 +49,7 @@ const SECTIONS = [
   ["Video", "/categories/video"],
   ["Agents", "/categories/agents"],
   ["All tools", "/tools"],
+  ["AI Leaderboard", "/#leaderboard"],
   ["Archive", "/editions"],
 ] as const;
 
@@ -90,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </p>
           <div className="mx-auto max-w-[900px] pt-5 text-center">
             <Link href="/" className="inline-block">
-              <span className="block font-masthead text-[clamp(2.6rem,10vw,6.25rem)] leading-none">
+              <span className="block font-masthead text-[clamp(2rem,10vw,6.25rem)] leading-none">
                 The Daily Prompt
               </span>
             </Link>
@@ -100,12 +101,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
           <nav aria-label="Sections" className="mt-4 border-t border-ink">
-            <ul className="flex flex-wrap justify-center gap-x-1 py-1 sm:justify-between">
+            <ul className="paper-nav flex flex-wrap justify-center gap-x-1 py-1 lg:justify-between">
               {(ready ? [...SECTIONS, ["Subscribe", "#subscribe"]] : SECTIONS).map(([name, href]) => (
                 <li key={href}>
                   <Link
                     href={href}
                     className="label inline-flex min-h-[44px] items-center px-2 hover:text-hover"
+                    data-leaderboard={name === "AI Leaderboard" || undefined}
                   >
                     {name}
                   </Link>

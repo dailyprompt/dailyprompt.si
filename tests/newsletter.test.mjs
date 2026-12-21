@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
+import { boardFor } from "../scripts/leaderboard.mjs";
 import { checkConnection, deliver } from "../scripts/newsletter.mjs";
 import { digest, origin } from "../scripts/newsletter-email.mjs";
 
@@ -95,7 +96,8 @@ test("manual checks can only create an unsent preview and cannot claim a deliver
   const files = await readdir(new URL("../data/editions/", import.meta.url));
   const name = files.filter(x => /^\d{4}-\d\d-\d\d\.json$/.test(x)).sort().at(-1);
   const record = JSON.parse(await readFile(new URL("../data/editions/" + name, import.meta.url)));
-  const previewPage = page.replaceAll(day, record.date).replace(":58", ":" + record.edition);
+  const previewPage = page.replaceAll(day, record.date).replace(":58", ":" + record.edition)
+    + `<section id="leaderboard" data-rankings="${boardFor(record.date).checked}">`;
   const s = simulation({ env: { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ID: "123" }, page: previewPage });
   await assert.rejects(s.run());
   assert.match(await s.check(), /No email sent/);
@@ -334,4 +336,26 @@ test("all public sections, stories and source links survive in HTML and plain te
       }
     }),
   );
+});
+
+test("simulated issue 62 waits for matching live rankings and cannot be sent twice", async () => {
+  const date = "2026-12-22";
+  const sample = { ...issue, date, edition: 62 };
+  const options = {
+    time: date + "T14:48:00Z", expectedDate: date, issue: sample,
+    env: { ...push, PUBLICATION_TITLE: "Publish The Daily Prompt No. 62 for " + date },
+  };
+  const shell = page.replaceAll(day, date).replace(":58", ":62");
+  const stale = simulation({ ...options, page: shell + '<section id="leaderboard" data-rankings="2026-01-01">' });
+  assert.match(await stale.run(), /Waiting/);
+  assert.equal(stale.posts().length, 0);
+  const ready = simulation({ ...options,
+    page: shell + `<section id="leaderboard" data-rankings="${boardFor(date).checked}">`,
+  });
+  assert.match(await ready.run(), /accepted/);
+  assert.equal(ready.sleeps[0], 17 * 60000);
+  assert.match(ready.posts()[0].body.text, /The AI Leaderboard/);
+  assert.match(ready.posts()[0].body.html, /2026-12-22#leaderboard/);
+  await assert.rejects(ready.run(), /claimed/);
+  assert.equal(ready.sends().length, 1);
 });

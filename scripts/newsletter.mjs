@@ -5,6 +5,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
+import { boardFor } from "./leaderboard.mjs";
 import { digest, origin } from "./newsletter-email.mjs";
 
 const repo = "dailyprompt/dailyprompt.si";
@@ -65,6 +66,8 @@ async function published(fetcher, date, number) {
   const res = await request(fetcher, url, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok || !res.headers.get("content-type")?.includes("text/html")) return false;
   const page = await res.text();
+  const board = boardFor(date);
+  if (board && (!page.includes(` data-rankings="${board.checked}"`) || !page.includes('id="leaderboard"'))) return false;
   return (
     page.includes(` data-edition="${date}:${number}"`) && page.includes(`<link rel="canonical" href="${url}"`)
   );
@@ -131,6 +134,10 @@ async function verifiedDraft(resend, message, segment, from, date) {
   requireOk(saved.html?.includes(`${origin}/editions/${date}`), "Draft issue link missing.");
   requireOk(["Top news", "Try this today", "Side hustle desk", "How others stay current", "Sources"]
     .every(title => saved.html.includes(title)), "Draft is missing full issue sections.");
+  if (message.html.includes("#leaderboard")) {
+    requireOk(["The AI Leaderboard", "Language models", "Image generation", "Video generation", "#leaderboard"]
+      .every(label => saved.html.includes(label)), "Draft is missing the AI Leaderboard.");
+  }
   requireOk(saved.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"), "Draft unsubscribe link missing.");
   return draft.id;
 }

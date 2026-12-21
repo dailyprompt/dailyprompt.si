@@ -37,14 +37,19 @@ export function validateBoard(board) {
 }
 
 // A late refresh can update the homepage but cannot rewrite a dated issue or its email.
-export function boardFor(date, folder = join(process.cwd(), "data/leaderboards")) {
+export function boardFor(date) {
+  const folder = join(process.cwd(), "data/leaderboards");
   if (!existsSync(folder)) return null;
-  const files = readdirSync(folder).filter(name => /^\d{4}-\d\d-\d\d\.json$/.test(name)
+  return selectBoard(date, readdirSync(folder), file => JSON.parse(readFileSync(join(folder, file), "utf8")));
+}
+
+export function selectBoard(date, names, read) {
+  const files = names.filter(name => /^\d{4}-\d\d-\d\d\.json$/.test(name)
     && (!date || name.slice(0, 10) <= date)).sort().reverse();
   const selected = [];
   for (const file of files) {
     try {
-      const board = validateBoard(JSON.parse(readFileSync(join(folder, file), "utf8")));
+      const board = validateBoard(read(file));
       if (file !== board.checked + ".json" || (date === board.checked && board.afterPublication)) continue;
       selected.push(board);
       if (selected.length === 2) break;
@@ -56,6 +61,7 @@ export function boardFor(date, folder = join(process.cwd(), "data/leaderboards")
   if (!latest) return null;
   const groups = categories.map(category => {
     const { key } = category;
+    /** @type {{ name: string, maker: string, rank: number, score: string, movement: string }[]} */
     const models = latest[key].models.map(row => {
       const old = previous?.[key].models.find(m => m.name === row.name && m.maker === row.maker);
       const change = old ? old.rank - row.rank : 0;

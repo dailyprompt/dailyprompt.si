@@ -55,7 +55,7 @@ async function main() {
   const date = pacific();
   const folder = join(process.cwd(), "data/leaderboards");
   const file = join(folder, date + ".json");
-  const previous = boardFor(undefined, folder);
+  const previous = boardFor();
   if (previous?.checked === date) return console.log("Already checked", date);
   const late = previous !== null && existsSync(join(process.cwd(), "data/editions", date + ".json"));
   const board = await collect(date, late, previous);

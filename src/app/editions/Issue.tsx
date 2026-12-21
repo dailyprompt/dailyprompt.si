@@ -2,6 +2,9 @@ import Link from "next/link";
 import { createElement, Fragment, type ReactNode } from "react";
 import { editions, formatDate, toolsInEdition, type Edition, type EditionNode } from "@/lib/data";
 import { sectionId, sectionName, sourceUrl } from "./content";
+import { boardFor } from "../../../scripts/leaderboard.mjs";
+import { boardTitle, orderedSections } from "../../../scripts/edition-layout.mjs";
+import { Leaderboard, type Board } from "./Leaderboard";
 import styles from "./issue.module.css";
 
 function Neighbor({ issue, previous }: { issue?: Edition; previous?: boolean }) {
@@ -47,6 +50,61 @@ function renderNode(node: EditionNode | string, key: number, id?: string): React
     return renderNode(n, k, anchor);
   });
   return createElement(tags.has(tag) ? tag : "span", { className, key, id, ...external }, content);
+}
+
+function ModelWatch({ edition, board, brief }: { edition: Edition; board: Board; brief: ReactNode }) {
+  const parts = orderedSections(edition.sections).map(({ name, block }, index) => ({
+    name, block: block as EditionNode | undefined, id: block ? sectionId(block, index) : "leaderboard",
+  }));
+  const [news, next] = parts;
+  const stories = news.block?.[2].find(n => typeof n !== "string" && n[1] === "cols news");
+  if (news.name !== "Top news" || !stories || typeof stories === "string") throw new Error("Missing Top news");
+  const [lead, ...more] = stories[2];
+  if (!lead || typeof lead === "string" || lead[0] !== "article") throw new Error("Missing lead story");
+  return (
+    <>
+      {parts.map(({ name, id, block }, i) => (
+        <Fragment key={id}>
+          {i === 0 ? (
+            <section id={id}>
+              <div className={styles.frontBar} id="contents">
+                <h2>Top news</h2>
+                <a href={"#" + next.id}>Next · {next.name} →</a>
+                <details>
+                  <summary>All sections</summary>
+                  <nav aria-label="In this issue">
+                    {parts.map((p, j) => (
+                      <a key={p.id} href={"#" + p.id}>
+                        <span>{String(j + 1).padStart(2, "0")}</span>{p.name}
+                      </a>
+                    ))}
+                  </nav>
+                </details>
+              </div>
+              <div className={styles.front}>
+                <article id="story-1">
+                  <h1>{edition.headline}</h1>
+                  <p className={styles.deck}>{edition.dek}</p>
+                  {lead[2].map((child, j) =>
+                    typeof child !== "string" && child[0] === "h3" ? null : renderNode(child, j))}
+                </article>
+                {brief}
+                <div className={styles.cols}>
+                  {more.map((story, j) => renderNode(story, j, "story-" + (j + 2)))}
+                </div>
+              </div>
+            </section>
+          ) : name === boardTitle ? (
+            <Leaderboard board={board} />
+          ) : block && renderNode(block, i, id)}
+          <div className={styles.follow}>
+            <a href="#contents">Back to top ↑</a>
+            {parts[i + 1] && <a href={"#" + parts[i + 1].id}>Next · {parts[i + 1].name} →</a>}
+          </div>
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 function FullIssue({ sections }: { sections: EditionNode[] }) {
@@ -110,6 +168,7 @@ export function Issue({ edition: e, home = false }: { edition: Edition; home?: b
   if (!styles.issue || !styles.headline || !styles.contents || !styles.cols) {
     throw new Error("The issue CSS module did not load.");
   }
+  const board = boardFor(home ? undefined : e.date);
   const i = editions.indexOf(e);
   const directory = toolsInEdition(e);
   const lead = e.sections?.find(n => n[1] === "lead");
@@ -119,22 +178,28 @@ export function Issue({ edition: e, home = false }: { edition: Edition; home?: b
   });
   return (
     <article data-edition={`${e.date}:${e.edition}`} className={"mx-auto max-w-6xl px-4 sm:px-6 " + styles.issue}>
-      <Pager i={i} home={home} />
-      {e.edition <= 18 && (
-        <p className={styles.early}>
-          <span className="label">Early edition</span>
-          The first 18 issues included a section on AI in finance and law.
-        </p>
+      {board && e.sections?.length ? (
+        <ModelWatch edition={e} board={board} brief={brief && renderNode(brief, 0)} />
+      ) : (
+        <>
+          <Pager i={i} home={home} />
+          {e.edition <= 18 && (
+            <p className={styles.early}>
+              <span className="label">Early edition</span>
+              The first 18 issues included a section on AI in finance and law.
+            </p>
+          )}
+          <header className={styles.headline}>
+            <div>
+              <div className="label">No. {e.edition} · <time dateTime={e.date}>{dateline}</time></div>
+              <h1>{e.headline}</h1>
+              <p>{e.dek}</p>
+            </div>
+            {brief && renderNode(brief, 0)}
+          </header>
+          {e.sections?.length ? <FullIssue sections={e.sections} /> : <BriefIssue e={e} />}
+        </>
       )}
-      <header className={styles.headline}>
-        <div>
-          <div className="label">No. {e.edition} · <time dateTime={e.date}>{dateline}</time></div>
-          <h1>{e.headline}</h1>
-          <p>{e.dek}</p>
-        </div>
-        {brief && renderNode(brief, 0)}
-      </header>
-      {e.sections?.length ? <FullIssue sections={e.sections} /> : <BriefIssue e={e} />}
       {directory.length > 0 && (
         <section className={styles.sec} aria-labelledby="directory">
           <h2 id="directory">In the tools directory</h2>

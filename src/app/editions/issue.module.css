@@ -91,3 +91,47 @@ div.src { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .9r
   .try { padding: 1rem; }
   .issue ol { padding-left: 1.2rem; }
 }
+
+.frontBar { display: grid; grid-template-columns: 1fr auto 10rem; align-items: start; border-bottom: 1px solid; padding: .4rem 0 .55rem; }
+.frontBar h2 { grid-area: 1/1; line-height: 44px; }
+.frontBar > a { grid-area: 1/2; z-index: 1; }
+.frontBar details { grid-area: 1/1/2/-1; }
+.frontBar > a, .frontBar summary, .follow a { font: 500 13px/1.4 system-ui, sans-serif; display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.frontBar summary { cursor: pointer; font-weight: 600; margin-left: auto; width: fit-content; padding: 0 10px 0 20px; border-left: var(--hairline); list-style: none; }
+.frontBar summary::-webkit-details-marker { display: none; }
+.frontBar summary::after { content: "+"; padding-left: 10px; font-size: 17px; }
+.frontBar details[open] summary::after { content: "−"; }
+.frontBar nav { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 22px; background: var(--tint); padding: 12px 24px 20px; }
+.frontBar nav a { display: flex; align-items: center; min-height: 44px; gap: 10px; font-size: .875rem; border-bottom: var(--hairline); text-decoration: none; }
+.frontBar nav span { flex: none; font: 500 12px system-ui, sans-serif; color: var(--muted); }
+.frontBar a:hover, .frontBar summary:hover, .follow a:hover { text-decoration: underline; }
+.front { display: grid; grid-template-columns: 1.85fr 1fr; column-gap: 3.5%; margin-top: 23px; }
+.front h1 { margin-top: 0; }
+.deck { font: italic clamp(1rem, 1.68vw, 1.19rem)/1.65 var(--reading); border-bottom: var(--hairline); padding-bottom: 15px; margin-bottom: 16px; }
+.front .brief { align-self: start; padding-left: 22px; }
+.front .cols { grid-column: 1/-1; border-top: 1px solid; margin-top: 23px; padding-top: 23px; }
+.follow { display: flex; justify-content: space-between; gap: 16px; margin: 5px 0 14px; }
+.follow a { font-size: 12px; color: var(--muted); }
+.follow a:nth-child(2) { font-weight: 600; text-align: right; }
+.follow + .sec, .follow + .week { margin-top: 0; }
+@media (max-width: 930px) {
+  .front { grid-template-columns: 1.5fr 1fr; }
+  .frontBar nav { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .front { display: flex; flex-direction: column; margin-top: 18px; }
+  .front .brief { order: 3; margin-top: 24px; padding: 16px 18px 6px; border-top: 0; border-left: 3px solid; background: var(--tint); }
+  .frontBar { grid-template-columns: 1fr 7rem; }
+  .frontBar > a { display: none; }
+  .frontBar summary { border: 0; padding: 0; }
+  .frontBar nav { grid-template-columns: 1fr; padding: 8px 14px; }
+}
+
+@media (min-width: 701px) {
+  .follow + .sec .cols > .story:last-child:nth-child(odd) { grid-column: 1/-1; }
+}
+@media (min-width: 931px) {
+  .follow + .sec .card3:has(> :nth-child(5)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .follow + .sec .card3:has(> :nth-child(5)) > .card { grid-column: span 2; }
+  .follow + .sec .card3:has(> :nth-child(5)) > .card:nth-child(n+4) { grid-column: span 3; }
+}
