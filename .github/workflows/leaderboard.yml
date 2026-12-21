@@ -1,0 +1,38 @@
+name: Daily AI Leaderboard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '18 7 * * *'
+      timezone: 'America/Los_Angeles'
+
+permissions: {}
+concurrency:
+  group: daily-prompt-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'dailyprompt/dailyprompt.si' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Save one complete Pacific-day snapshot
+        run: |
+          set -eu
+          export TZ=America/Los_Angeles
+          file="data/leaderboards/$(date +%F).json"
+          node scripts/refresh-leaderboard.mjs
+          git add -- "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh Arena rankings for $(date +%F)" -- "$file"
+          # Never force a write over a concurrent issue or second refresh.
+          git push origin HEAD:main
