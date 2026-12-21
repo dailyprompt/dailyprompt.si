@@ -175,12 +175,16 @@ export async function deliver({
       /^[a-f0-9]{40}$/.test(env.GITHUB_SHA),
     "Delivery is restricted to the main publication and scheduled workflows.",
   );
+  // One authorized late publication of #61. Never applies to backups or other dates.
+  const late61 = (stamp) => publication && stamp.date === "2026-12-21" &&
+    stamp.minutes >= cutoff && stamp.minutes < 14 * 60 &&
+    env.PUBLICATION_TITLE === "Publish The Daily Prompt No. 61 for 2026-12-21";
   const start = clock();
   const { date, minutes, workday, inWindow } = pacific(start);
   // A delayed final backup can report a missed delivery, but may never send.
   const audit = !publication && workday && minutes >= cutoff && env.LAST_CHECK === "true";
   if (publication) {
-    if (!workday || minutes < 6 * 60 || minutes >= cutoff) return "Outside publication hours";
+    if (!workday || minutes < 6 * 60 || (minutes >= cutoff && !late61(pacific(start)))) return "Outside publication hours";
   } else if (!inWindow && !audit) {
     return "Outside the Pacific weekday delivery window. No send attempted.";
   }
@@ -224,14 +228,14 @@ export async function deliver({
   const active = await findRecord(resend, `/segments/${segment}/contacts`, (x) => x.unsubscribed === false);
   if (!active) return "No subscribed contacts in the newsletter segment";
   const ready = pacific(clock());
-  requireOk(!audit && ready.date === date && ready.inWindow,
+  requireOk(!audit && ready.date === date && (ready.inWindow || late61(ready)),
     "No delivery found before the morning cutoff. Check Resend. No send attempted.");
 
   // Create without sending and verify the provider's actual segment before dispatch.
   const draftId = await verifiedDraft(resend, message, segment, from, date);
 
   const latest = pacific(clock());
-  requireOk(latest.date === date && latest.inWindow, "Delivery window closed before dispatch.");
+  requireOk(latest.date === date && (latest.inWindow || late61(latest)), "Delivery window closed before dispatch.");
   await claimDate(fetcher, env, date);
   const result = await resend("/broadcasts/" + draftId + "/send", {});
   requireOk(result.id === draftId, "Check the delivery status in Resend before proceeding.");
