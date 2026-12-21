@@ -41,7 +41,8 @@ export default function AboutPage() {
           published or we can&apos;t confirm it, we say &quot;Unknown&quot;
           rather than guess.
         </li>
-        <li>We check the directory every weekday and update tools when they change.</li>
+        <li>We check for changes every weekday, revisit our picks on Fridays and review each listing at least monthly. A working link alone never advances the verification date.</li>
+        <li>Our editor’s pick weighs usefulness and cost. Our free pick offers an ongoing no-cost option. Our beginner pick favors a simple first task.</li>
       </ul>
       <p className="mt-4 leading-relaxed">
         This site is built with Claude. We hold Anthropic&apos;s tools to the

@@ -103,10 +103,10 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
           </a>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             <dt className="label text-muted">Pricing</dt>
-            <dd><PricingTag pricing={t.pricing} /></dd>
+            <dd><PricingTag pricing={t.pricing} /><p className="mt-1">{t.plan}</p></dd>
             <dt className="label text-muted">Best for</dt>
             <dd>{t.best_for}</dd>
-            <dt className="label text-muted">Checked</dt>
+            <dt className="label text-muted">Last verified</dt>
             <dd>
               <time dateTime={t.updated}>{formatDate(t.updated)}</time>
             </dd>
@@ -116,7 +116,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
             <a href={t.source_url} target="_blank" rel="noopener" className="link">
               the official site
             </a>
-            . Prices change; confirm before you buy.
+            . Check terms before buying.
           </p>
         </aside>
       </article>

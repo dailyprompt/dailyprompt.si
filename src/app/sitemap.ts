@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/tools"), lastModified: allTools, changeFrequency: "daily", priority: 0.8 },
     ...categories.map((c) => ({
       url: abs(`/categories/${c.slug}`),
-      lastModified: newest(toolsInCategory(c.slug).map((t) => t.updated)) || allTools,
+      lastModified: newest([c.noteworthy.date, ...toolsInCategory(c.slug).map((t) => t.updated)]),
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),

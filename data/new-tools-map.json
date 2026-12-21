@@ -1,4 +1,6 @@
 {
+  "Cursor": { "slug": "cursor" },
+  "NotebookLM": { "slug": "gemini-notebook" },
   "Canva Craft": { "slug": "canva", "update": "Canva Craft" },
   "ElevenLabs Eleven Realtime": { "slug": "elevenlabs", "update": "Eleven Realtime" },
   "Ideogram Vector 1.0": { "slug": "ideogram-vector" }

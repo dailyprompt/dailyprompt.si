@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import aliasesJson from "../../data/new-tools-map.json";
 import toolsJson from "../../data/tools.json";
 import categoriesJson from "../../data/categories.json";
 
-export type Pricing = string; // "Free" | "Freemium" | "From $X/mo" | "Unknown"
+export type Pricing = string; // Short plan label. The plan field spells out billing and limits.
 
 export interface Tool {
   slug: string;
@@ -14,6 +15,7 @@ export interface Tool {
   what: string;
   best_for: string;
   pricing: Pricing;
+  plan: string;
   verdict: string;
   added: string;
   updated: string;
@@ -28,7 +30,8 @@ export interface Category {
   headline: string; // "Best AI tools for ..." page and lead-story headline
   tagline: string;
   intro: string;
-  summary: string; // quotable "short answer": which tool is best for whom
+  picks: Record<"editor" | "free" | "beginner", { tool: string; reason: string }>;
+  noteworthy: { tool: string; date: string; detail: string; source: string };
   meta_description: string; // 150-160 characters
 }
 
@@ -82,6 +85,15 @@ export const editions: Edition[] = fs.existsSync(editionsDir)
       .sort((a, b) => b.date.localeCompare(a.date))
   : [];
 
+// Match newly verified tools on rebuild without editing a published edition.
+const aliases: Record<string, { slug: string; update?: string }> = aliasesJson;
+function radarEntry(entry: Edition["new_tools"][number]) {
+  const alias = Object.hasOwn(aliases, entry.name) ? aliases[entry.name] : undefined;
+  const tool = getTool(entry.slug ?? alias?.slug ?? "") ??
+    tools.find(t => t.name.toLowerCase() === entry.name.toLowerCase());
+  return { tool, update: entry.update ?? alias?.update };
+}
+
 export const latestEdition: Edition | undefined = editions[0];
 
 export function getEdition(date: string) {
@@ -100,7 +112,7 @@ export function toolsInEdition(e: Edition) {
       !GENERIC_NAMES.has(t.name) &&
       new RegExp(`(^|[^\\w])${t.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\w]|$)`).test(text),
   );
-  const fromNew = e.new_tools.map((nt) => (nt.slug ? getTool(nt.slug) : undefined));
+  const fromNew = e.new_tools.map((nt) => radarEntry(nt).tool);
   const seen = new Set<string>();
   return [...fromNew, ...named].filter((t): t is Tool => !!t && !seen.has(t.slug) && !!seen.add(t.slug));
 }
@@ -116,10 +128,10 @@ export function newThisWeek(limit = 5) {
   const out: { tool: Tool; update?: string }[] = [];
   for (const e of editions.filter((e) => e.date >= from)) {
     for (const nt of e.new_tools) {
-      const tool = nt.slug ? getTool(nt.slug) : undefined;
+      const { tool, update } = radarEntry(nt);
       if (tool && !seen.has(tool.slug)) {
         seen.add(tool.slug);
-        out.push({ tool, update: nt.update });
+        out.push({ tool, update });
       }
     }
   }
@@ -153,11 +165,6 @@ export function leadCategory(): Category {
 const FEATURED = ["claude-code", "perplexity", "granola", "elevenlabs", "canva"];
 export function featuredTools() {
   return FEATURED.map(getTool).filter((t): t is Tool => !!t);
-}
-
-// When a category's entries were last checked: the newest `updated` date.
-export function lastUpdated(slug: string) {
-  return toolsInCategory(slug).reduce((m, t) => (t.updated > m ? t.updated : m), "");
 }
 
 export function hostname(url: string) {

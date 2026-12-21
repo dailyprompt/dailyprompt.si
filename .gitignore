@@ -51,3 +51,6 @@ next-env.d.ts
 
 # private notes (SEO research, AI visibility log)
 /docs/
+
+# Local fingerprints of public directory sources
+/.directory-signals.json

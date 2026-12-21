@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PricingTag } from "@/components/ToolCard";
 import { breadcrumbLd } from "@/lib/seo";
-import { categories, tools, toolsInCategory } from "@/lib/data";
+import { categories, formatDate, tools, toolsInCategory } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "All AI tools",
@@ -40,6 +40,7 @@ export default function AllToolsPage() {
                     <PricingTag pricing={t.pricing} />
                   </span>
                   <p className="text-sm">{t.verdict}</p>
+                  <p className="mt-1 text-xs italic text-muted">Last verified <time dateTime={t.updated}>{formatDate(t.updated)}</time></p>
                 </li>
               ))}
             </ul>

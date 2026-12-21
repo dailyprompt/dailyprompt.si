@@ -4,89 +4,279 @@
     "name": "Writing",
     "headline": "Best AI tools for writing",
     "tagline": "Draft, edit and polish text.",
-    "intro": "Tools that help you write faster and cleaner: first drafts, rewrites, grammar fixes and tone changes. Most work best as an editor beside you, not a ghostwriter.",
-    "summary": "For everyday writing at work, Grammarly is the safest pick: it checks and polishes text in the apps you already use. Choose Hemingway Editor to make prose plainer, Sudowrite for fiction, and Jasper only if a marketing team needs on-brand copy at volume.",
-    "meta_description": "The best AI writing tools, compared: Grammarly, Hemingway Editor, Jasper, Sudowrite and Wordtune. Who each one suits, real prices and an honest verdict."
+    "intro": "Polish an email, untangle a sentence or find the voice of a fictional character.",
+    "meta_description": "Compare writing tools including Grammarly, Hemingway Editor and Wordtune. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "grammarly",
+        "reason": "Catch mistakes in the apps where you already write."
+      },
+      "free": {
+        "tool": "hemingway-editor",
+        "reason": "Find the sentences worth shortening without paying for AI edits."
+      },
+      "beginner": {
+        "tool": "wordtune",
+        "reason": "Select a line and compare a few rewrites side by side."
+      }
+    },
+    "noteworthy": {
+      "tool": "sudowrite",
+      "date": "2026-12-08",
+      "detail": "Save prose samples and style rules once, then reuse them across projects with Style Guide.",
+      "source": "https://feedback.sudowrite.com/changelog/improved-style-control-with-style-guide"
+    }
   },
   {
     "slug": "coding",
     "name": "Coding",
     "headline": "Best AI coding tools",
     "tagline": "Write, fix and understand code.",
-    "intro": "AI pair programmers and coding agents. Some autocomplete as you type; others read your whole codebase and make changes across files. Always review what they write.",
-    "summary": "For most developers, GitHub Copilot is the easiest place to start, and Claude Code is the strongest pick for multi-file changes run by an agent. Choose Cursor for an AI-first editor, Replit to build a working prototype without setup, and Recursive Flint to keep code on your own hardware.",
-    "meta_description": "The best AI coding tools, compared: GitHub Copilot, Claude Code, Cursor, Codex, Replit and more. Who each suits, real prices and an honest verdict on each."
+    "intro": "Choose how much to hand over, from finishing a line to building a prototype.",
+    "meta_description": "Compare coding tools including Claude Code, GitHub Copilot and Replit. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "claude-code",
+        "reason": "Follow a change across files and run the tests in the same session."
+      },
+      "free": {
+        "tool": "github-copilot",
+        "reason": "Get regular code completions inside your current editor."
+      },
+      "beginner": {
+        "tool": "replit",
+        "reason": "Describe an idea and try the result right in your browser."
+      }
+    },
+    "noteworthy": {
+      "tool": "cursor",
+      "date": "2026-11-30",
+      "detail": "Cursor is now Grok Build. The desktop editor and its terminal companion share the same coding agent.",
+      "source": "https://grok.com/news/cursor-is-now-grok-build"
+    }
   },
   {
     "slug": "research",
     "name": "Research",
     "headline": "Best AI tools for research",
     "tagline": "Find answers with sources.",
-    "intro": "Tools that search the web or academic papers and give answers you can check. Look for ones that cite sources, then open the sources.",
-    "summary": "For quick, cited answers from the web, Perplexity is the fastest start; always open the sources. For academic work, use Elicit for literature reviews, Consensus to see what studies say on one question, and Semantic Scholar for free paper search. Use Gemini Notebook when answers must come only from your own documents.",
-    "meta_description": "The best AI research tools, compared: Perplexity, Elicit, Consensus, Semantic Scholar and Gemini Notebook. Who each suits, real prices and an honest verdict."
+    "intro": "Start with the evidence you need, from a quick web citation to a library of papers.",
+    "meta_description": "Compare research tools including Perplexity, Semantic Scholar and Gemini Notebook. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "perplexity",
+        "reason": "Gather a first set of web sources you can open and check."
+      },
+      "free": {
+        "tool": "semantic-scholar",
+        "reason": "Follow citations from one important paper to the next."
+      },
+      "beginner": {
+        "tool": "gemini-notebook",
+        "reason": "Upload a reading and ask questions about that text alone."
+      }
+    },
+    "noteworthy": {
+      "tool": "gemini-notebook",
+      "date": "2026-12-16",
+      "detail": "Immersive Audio Overviews now let you add multiple speakers, music and sound effects to a study session in beta.",
+      "source": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+    }
   },
   {
     "slug": "design",
     "name": "Design",
     "headline": "Best AI tools for design and images",
     "tagline": "Images, layouts and visuals.",
-    "intro": "Generate images, mock up interfaces and produce marketing visuals. The gap between tools is mostly control: how precisely you can get what you pictured.",
-    "summary": "Canva is the best pick for non-designers who need good-looking graphics fast. Midjourney leads on image style and quality but has no free tier. Choose Adobe Firefly if you already work in Adobe apps, Figma Make for prototypes in Figma, and Recraft or Ideogram Vector when you need real vector files.",
-    "meta_description": "The best AI design and image tools, compared: Canva, Midjourney, Adobe Firefly, Figma Make, Recraft and more. Who each suits, prices and an honest verdict."
+    "intro": "Make a social post, try out a visual style or draw an icon that scales to print.",
+    "meta_description": "Compare design tools including Canva, Recraft and Adobe Firefly. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "canva",
+        "reason": "Take a layout from template to finished post in one place."
+      },
+      "free": {
+        "tool": "recraft",
+        "reason": "Explore matching icon styles with free credits for public images."
+      },
+      "beginner": {
+        "tool": "adobe-firefly",
+        "reason": "Select part of a photo and describe the change you want."
+      }
+    },
+    "noteworthy": {
+      "tool": "canva",
+      "date": "2026-12-16",
+      "detail": "Look for “Edit in Canva” on eligible YouTube Shorts to open the template behind the video.",
+      "source": "https://www.canva.com/newsroom/news/youtube-shorts-canva-integration/"
+    }
   },
   {
     "slug": "video",
     "name": "Video",
     "headline": "Best AI video tools",
     "tagline": "Generate and edit video.",
-    "intro": "Tools that make clips from text or images, create talking-head presenters, or edit footage by editing a transcript. Output quality and pricing change fast here.",
-    "summary": "Runway is the strongest all-round pick for generating short video clips, though real use needs a paid plan. Choose Descript to edit talking-head video and podcasts by editing the transcript, and Synthesia or HeyGen for presenter-style videos without a camera.",
-    "meta_description": "The best AI video tools, compared: Runway, Descript, Synthesia, HeyGen and Pika. Who each one suits, what the free plans really include, and an honest verdict."
+    "intro": "Generate a shot, present a script or cut an interview by editing its transcript.",
+    "meta_description": "Compare video tools including Runway, HeyGen and Descript. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "runway",
+        "reason": "Develop a still frame into a short moving shot."
+      },
+      "free": {
+        "tool": "heygen",
+        "reason": "Test three short presenter videos a month with a watermark."
+      },
+      "beginner": {
+        "tool": "descript",
+        "reason": "Cut spoken footage by deleting words from a transcript."
+      }
+    },
+    "noteworthy": {
+      "tool": "heygen",
+      "date": "2026-12-16",
+      "detail": "Avatar 6 uses cues in the script to change a presenter’s gestures and facial expressions.",
+      "source": "https://www.heygen.com/blog/heygen-november-2026-release"
+    }
   },
   {
     "slug": "voice",
     "name": "Voice",
     "headline": "Best AI voice tools",
     "tagline": "Speech to text and text to speech.",
-    "intro": "Dictation apps, natural-sounding voiceovers and voice cloning. Check each tool's rules on commercial use and cloning consent before you publish anything.",
-    "summary": "ElevenLabs is the best pick for natural-sounding voiceovers and voice cloning. For dictation, Wispr Flow is the quickest way to type by talking, and Superwhisper works offline. Choose Murf AI for training narration and Speechify if you want to listen to what you read.",
-    "meta_description": "The best AI voice tools, compared: ElevenLabs, Wispr Flow, Superwhisper, Murf AI and Speechify, for voiceovers, dictation and text to speech. Honest verdicts."
+    "intro": "Turn a script into narration, listen to a document or dictate a first draft.",
+    "meta_description": "Compare voice tools including ElevenLabs, Superwhisper and Speechify. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "elevenlabs",
+        "reason": "Choose a narrator and fine-tune the delivery of a line."
+      },
+      "free": {
+        "tool": "superwhisper",
+        "reason": "Dictate with a local Whisper model without paying by the minute."
+      },
+      "beginner": {
+        "tool": "speechify",
+        "reason": "Open a document and listen at a comfortable speed."
+      }
+    },
+    "noteworthy": {
+      "tool": "elevenlabs",
+      "date": "2026-12-14",
+      "detail": "Voice Changer v2 can change the voice in a sung performance while keeping the melody.",
+      "source": "https://elevenlabs.io/docs/changelog"
+    }
   },
   {
     "slug": "agents",
     "name": "Agents",
     "headline": "Best AI agents and automation tools",
     "tagline": "Hand off multi-step work.",
-    "intro": "Agents take actions for you: browse sites, fill forms, run workflows across your apps. They save the most time on repeatable tasks and still need supervision.",
-    "summary": "Zapier is the easiest way for non-technical teams to automate work across apps, with the widest app coverage. Choose Make for complex, branching workflows, n8n if you want to self-host and control costs, Lindy for an assistant that handles everyday admin, and Comet to hand web chores to an agent in your browser.",
-    "meta_description": "The best AI agents and automation tools, compared: Zapier, Make, n8n, Lindy and Comet. Who each one suits, how pricing works, and an honest verdict on each."
+    "intro": "Automate one repeatable task first, then decide which steps still need your approval.",
+    "meta_description": "Compare agents tools including Make, n8n and Zapier. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "make",
+        "reason": "See how a workflow splits when different conditions are met."
+      },
+      "free": {
+        "tool": "n8n",
+        "reason": "Run the Community edition on your own server for internal workflows."
+      },
+      "beginner": {
+        "tool": "zapier",
+        "reason": "Connect a single trigger to an action without writing code."
+      }
+    },
+    "noteworthy": {
+      "tool": "lindy",
+      "date": "2026-12-11",
+      "detail": "New integrations include Word and PowerPoint, so a research task can end in a document or a slide deck.",
+      "source": "https://www.lindy.ai/changelog"
+    }
   },
   {
     "slug": "productivity",
     "name": "Productivity",
     "headline": "Best AI assistants for everyday work",
     "tagline": "Everyday assistants and work apps.",
-    "intro": "General AI assistants and the AI built into notes, email and docs. Start here if you want one tool that covers a lot of ground.",
-    "summary": "ChatGPT is the best all-round AI assistant for most people. Choose Claude for careful writing and long documents, and pick the assistant built into the suite you already use: Gemini for Gmail and Google Docs, Microsoft 365 Copilot for Office, Notion AI for Notion.",
-    "meta_description": "The best AI assistants for everyday work, compared: ChatGPT, Claude, Gemini, Microsoft 365 Copilot and Notion AI. Who each suits, prices and honest verdicts."
+    "intro": "Pick an assistant for your daily mix of documents, messages, searches and spreadsheets.",
+    "meta_description": "Compare productivity tools including ChatGPT, Claude and Gemini. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "chatgpt",
+        "reason": "Work through a file, draft a reply and sketch a visual in one chat."
+      },
+      "free": {
+        "tool": "claude",
+        "reason": "Compare drafts and revise a document with a free account."
+      },
+      "beginner": {
+        "tool": "gemini",
+        "reason": "Start with a Google Account you already use."
+      }
+    },
+    "noteworthy": {
+      "tool": "chatgpt",
+      "date": "2026-12-18",
+      "detail": "On Plus and Pro, you can now share your camera or screen during a voice conversation in the iOS and Android apps.",
+      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
   },
   {
     "slug": "data",
     "name": "Data",
     "headline": "Best AI tools for data and spreadsheets",
     "tagline": "Spreadsheets, analysis and SQL.",
-    "intro": "Tools that clean data, write formulas and queries, and turn questions into charts. Check the numbers they give you against the source before you share them.",
-    "summary": "For a spreadsheet with AI help built in, Rows is the friendliest start. Choose Better Analyst if you don't code and want answers and dashboards, Quadratic if you can read some code, Hex for analysts who work in SQL or Python, and ThoughtSpot for companies with a data warehouse.",
-    "meta_description": "The best AI tools for data and spreadsheets, compared: Rows, Better Analyst, Quadratic, Hex and ThoughtSpot. Who each suits, real prices and an honest verdict."
+    "intro": "Explore a spreadsheet, check a query or turn a recurring report into a dashboard.",
+    "meta_description": "Compare data tools including Hex, Quadratic and Rows. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "hex",
+        "reason": "Keep the reasoning and code behind a dashboard in one workspace."
+      },
+      "free": {
+        "tool": "quadratic",
+        "reason": "Try Python alongside familiar spreadsheet formulas."
+      },
+      "beginner": {
+        "tool": "rows",
+        "reason": "Ask a question about a sheet and check the result in the grid."
+      }
+    },
+    "noteworthy": {
+      "tool": "hex",
+      "date": "2026-12-15",
+      "detail": "Hex 4.0.1 adds styling controls to charts, tables and metric cards created by its agent.",
+      "source": "https://hex.tech/blog/introducing-hex-4-0-1/"
+    }
   },
   {
     "slug": "meetings",
     "name": "Meetings",
     "headline": "Best AI tools for meeting notes",
     "tagline": "Notes, transcripts and follow-ups.",
-    "intro": "Note-takers that join or record your calls, then produce transcripts, summaries and action items. Tell people when a call is being recorded.",
-    "summary": "For most people, Fathom is the best free AI note taker: its free plan includes unlimited recordings and transcripts, though advanced AI summaries cover only your first 5 calls a month and bot-free recording is Mac only. Choose Granola if you don't want a bot in your calls, Fireflies.ai for a searchable archive of every team meeting, and Otter.ai for a simple, low-cost transcript.",
-    "meta_description": "The best AI note takers for meetings, compared: Fathom, Fireflies.ai, Granola, Otter.ai and tl;dv. Free plan limits, bot or no bot, and an honest verdict."
+    "intro": "Compare how each tool captures calls, what it remembers and where the free plan ends.",
+    "meta_description": "Compare meetings tools including Granola, Fathom and Otter.ai. See plan limits, recommendations and recent changes.",
+    "picks": {
+      "editor": {
+        "tool": "granola",
+        "reason": "Turn your own rough notes into a recap without a bot joining."
+      },
+      "free": {
+        "tool": "fathom",
+        "reason": "Record frequent calls without a monthly recording quota."
+      },
+      "beginner": {
+        "tool": "otter-ai",
+        "reason": "Follow a live transcript during a short interview."
+      }
+    },
+    "noteworthy": {
+      "tool": "fathom",
+      "date": "2026-12-16",
+      "detail": "Fathom documents bot-free capture on Windows as well as Mac. Check account and device requirements before your call.",
+      "source": "https://help.fathom.video/en/articles/296576"
+    }
   }
 ]

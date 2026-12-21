@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PricingTag, SponsoredTag } from "@/components/ToolCard";
-import { categories, formatDate, getCategory, hostname, lastUpdated, toolsInCategory } from "@/lib/data";
+import { categories, formatDate, getCategory, hostname, toolsInCategory } from "@/lib/data";
 import { FactCell } from "@/components/FactCell";
 import { categoryExtras, pagePath, pagesForCategory } from "@/lib/pages";
 import { breadcrumbLd, itemListLd } from "@/lib/seo";
@@ -33,14 +33,23 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
   const c = getCategory(slug);
   if (!c) notFound();
   const list = toolsInCategory(slug);
-  const updated = lastUpdated(slug);
+  // A single edit must never move the verification date for the entire list.
+  const dates = list.map(t => t.updated).sort();
+  const oldest = dates[0];
+  const news = c.noteworthy;
+  const names = new Map(list.map(t => [t.slug, t.name]));
+  const picks = [
+    ["Editor’s pick", c.picks.editor],
+    ["Best free option", c.picks.free],
+    ["Best for beginners", c.picks.beginner],
+  ] as const;
   const extras = categoryExtras(slug);
   const related = pagesForCategory(slug);
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6">
       <JsonLd data={[breadcrumbLd([[c.name, `/categories/${c.slug}`]]), itemListLd(c, list)]} />
-      <header className="py-10 text-center">
+      <header className="py-8 text-center">
         <p className="label">
           <Link href="/#categories" className="hover:text-hover">Browse by task</Link> &middot; {c.name}
         </p>
@@ -49,42 +58,68 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
         </h1>
         <p className="mx-auto mt-4 max-w-3xl text-lg italic">{c.intro}</p>
         <p className="mt-4 text-sm text-muted">
-          Last updated <time dateTime={updated}>{formatDate(updated)}</time> &middot; {list.length} tools &middot;{" "}
-          <Link href="/about#how-we-review" className="link">How we review</Link>
+          {list.length} tools &middot; {oldest === dates.at(-1) ? "Last verified" : "All verified since"} <time dateTime={oldest}>{formatDate(oldest)}</time> &middot;{" "}
+          <Link href="/about#how-we-review" className="link whitespace-nowrap">How we review</Link>
         </p>
       </header>
 
-      <section aria-labelledby="answer-h" className="border-2 border-ink p-5 sm:p-6">
-        <h2 id="answer-h" className="label">The short answer</h2>
-        <p className="mt-2 font-display text-xl leading-snug sm:text-2xl">{c.summary}</p>
+      <section aria-label="Our recommendations" className="border-y-2 border-ink py-1">
+        <div className="grid divide-y divide-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {picks.map(([label, pick]) => (
+            <a key={label} href={`#${pick.tool}`}
+              className="group px-2 py-4 hover:bg-tint sm:px-5 sm:first:pl-0 sm:last:pr-0">
+              <h2 className="label !tracking-[0.12em]">{label}</h2>
+              <p className="mt-1 font-display text-2xl font-bold leading-tight group-hover:underline">
+                {names.get(pick.tool)}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed">{pick.reason}</p>
+            </a>
+          ))}
+        </div>
       </section>
 
-      <section aria-labelledby="glance-h" className="mt-10">
-        <div className="rule-double" />
-        <h2 id="glance-h" className="label mt-3">At a glance</h2>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b-2 border-ink">
-                <th scope="col" className="label py-2 pr-4">Tool</th>
-                <th scope="col" className="label py-2 pr-4">Best for</th>
-                <th scope="col" className="label py-2">Pricing</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((t) => (
-                <tr key={t.slug} className="border-b border-rule align-top">
-                  <th scope="row" className="py-2 pr-4 font-bold">
-                    <a href={`#${t.slug}`} className="hover:text-hover">{t.name}</a>
-                    {t.sponsored && <span className="ml-2"><SponsoredTag /></span>}
-                  </th>
-                  <td className="py-2 pr-4">{t.best_for}</td>
-                  <td className="py-2 whitespace-nowrap"><PricingTag pricing={t.pricing} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section aria-labelledby="news-h" className="mt-5 grid gap-2 border-l-4 border-ink bg-tint p-4 sm:grid-cols-[11rem_1fr] sm:gap-5">
+        <div>
+          <h2 id="news-h" className="label !tracking-[0.1em]">New &amp; noteworthy</h2>
+          <time dateTime={news.date} className="text-xs italic text-muted">{formatDate(news.date)}</time>
         </div>
+        <p className="text-sm leading-relaxed">
+          <a className="font-bold hover:underline" href={`#${news.tool}`}>{names.get(news.tool)}</a>
+          {" · "}{news.detail}{" "}
+          <a className="link whitespace-nowrap" href={news.source}>Source <span aria-hidden="true">↗</span></a>
+        </p>
+      </section>
+
+      <section aria-labelledby="glance-h" className="mt-8">
+        <div className="rule-double" />
+        <h2 id="glance-h" className="mt-3 font-display text-2xl font-bold">Compare tools</h2>
+        <table className="mt-2 w-full table-fixed border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b-2 border-ink">
+              <th scope="col" className="label w-2/5 py-2 pr-3 sm:w-1/5">Tool</th>
+              <th scope="col" className="label hidden w-[30%] py-2 pr-3 sm:table-cell">What it does</th>
+              <th scope="col" className="label hidden w-1/5 py-2 pr-3 sm:table-cell">Best for</th>
+              <th scope="col" className="label py-2">Pricing &amp; limits</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((t) => (
+              <tr key={t.slug} className="border-b border-rule align-top [overflow-wrap:anywhere]">
+                <th scope="row" className="py-3 pr-3">
+                  <a href={`#${t.slug}`} className="font-display text-base font-bold hover:underline">{t.name}</a>
+                  {t.sponsored && <span className="block"><SponsoredTag /></span>}
+                  <span className="mt-1 block font-normal italic sm:hidden">{t.best_for}</span>
+                </th>
+                <td className="hidden py-3 pr-4 sm:table-cell">{t.what}</td>
+                <td className="hidden py-3 pr-4 italic sm:table-cell">{t.best_for}</td>
+                <td className="py-3">
+                  <p className="mb-2 sm:hidden">{t.what}</p>
+                  <a className="hover:underline" href={t.source_url}>{t.plan}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       {extras?.table && (
@@ -164,7 +199,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
                 <PricingTag pricing={t.pricing} />
                 <span aria-hidden="true"> &middot; </span>
                 <span className="text-muted">
-                  Checked <time dateTime={t.updated}>{formatDate(t.updated)}</time> against{" "}
+                  Last verified <time dateTime={t.updated}>{formatDate(t.updated)}</time> against{" "}
                   <a href={t.source_url} target="_blank" rel="noopener" className="link">
                     the official site
                   </a>
@@ -200,8 +235,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
 
       <p className="mt-6 border-t border-rule pt-4 text-sm italic text-muted">
         Listed alphabetically. Sponsored notices, when there are any, sit at the
-        top and are always labeled; a sponsor never gets a better verdict. Prices
-        come from each tool&apos;s official site; confirm before you buy.{" "}
+        top and are always labeled; a sponsor never gets a better verdict. Check the official plan before buying.{" "}
         <Link href="/submit" className="link text-ink">Know a tool we should add?</Link>
       </p>
     </div>

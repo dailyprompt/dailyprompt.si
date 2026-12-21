@@ -1,5 +1,5 @@
 // List facts due for a re-check: tool entries and page facts whose checked
-// date is older than N days (default 60). Prices and free-plan limits first.
+// date is older than N days (default 25). Prices and free-plan limits first.
 //
 // Usage: node scripts/stale-facts.mjs [days]
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const days = Number(process.argv[2] ?? 60);
+const days = Number(process.argv[2] ?? 25);
 const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const out = [];
