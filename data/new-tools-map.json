@@ -6,5 +6,6 @@
   "Ideogram Vector 1.0": { "slug": "ideogram-vector" },
   "Gemini Helium (Google)": { "slug": "gemini", "update": "Gemini Helium" },
   "GPT-Live-1.2 (OpenAI)": { "slug": "chatgpt", "update": "GPT-Live-1.2" },
-  "Gemini Live 1 and Live Duplex 1 (Google)": { "slug": "gemini", "update": "Gemini Live 1 on mobile" }
+  "Gemini Live 1 and Live Duplex 1 (Google)": { "slug": "gemini", "update": "Gemini Live 1 on mobile" },
+  "Claude Opus 5.6 and Sonnet 5.6 (Anthropic)": { "slug": "claude", "update": "Opus 5.6 and Sonnet 5.6" }
 }

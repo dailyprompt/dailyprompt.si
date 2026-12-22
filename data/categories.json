@@ -217,10 +217,10 @@
       }
     },
     "noteworthy": {
-      "tool": "chatgpt",
-      "date": "2026-12-18",
-      "detail": "On Plus and Pro, you can now share your camera or screen during a voice conversation in the iOS and Android apps.",
-      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      "tool": "claude",
+      "date": "2026-12-21",
+      "detail": "Free accounts now start with Sonnet 5.6. Paid plans also include Opus 5.6. Try the same document in both and compare which errors they catch.",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     }
   },
   {
