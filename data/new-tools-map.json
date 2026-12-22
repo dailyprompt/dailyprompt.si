@@ -3,5 +3,8 @@
   "NotebookLM": { "slug": "gemini-notebook" },
   "Canva Craft": { "slug": "canva", "update": "Canva Craft" },
   "ElevenLabs Eleven Realtime": { "slug": "elevenlabs", "update": "Eleven Realtime" },
-  "Ideogram Vector 1.0": { "slug": "ideogram-vector" }
+  "Ideogram Vector 1.0": { "slug": "ideogram-vector" },
+  "Gemini Helium (Google)": { "slug": "gemini", "update": "Gemini Helium" },
+  "GPT-Live-1.2 (OpenAI)": { "slug": "chatgpt", "update": "GPT-Live-1.2" },
+  "Gemini Live 1 and Live Duplex 1 (Google)": { "slug": "gemini", "update": "Gemini Live 1 on mobile" }
 }

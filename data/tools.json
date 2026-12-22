@@ -234,14 +234,14 @@
     ],
     "what": "Builds and previews an app from a description in a browser workspace with hosting built in.",
     "best_for": "First web apps",
-    "pricing": "Freemium",
-    "verdict": "A quick route to a working prototype, though you should check hosting and usage costs before sharing it widely.",
+    "pricing": "Free trial",
+    "verdict": "Preview a small app before you publish it. Check the trial end date and set a spending limit for hosting and extra usage.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
-    "source_url": "https://replit.com/pricing",
+    "updated": "2026-12-22",
+    "source_url": "https://docs.replit.com/billing/plans/starter-plan",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Free Starter with limited usage"
+    "plan": "Starter is closed to new users. Eligible new users can try Core for 3 days. Core costs $18 a month when billed annually."
   },
   {
     "slug": "theorem-oss-verify",
@@ -389,13 +389,13 @@
     "what": "Generates images, video and audio, and lets you replace or extend parts of an image.",
     "best_for": "Photo and image edits",
     "pricing": "Freemium",
-    "verdict": "A good starting point for a targeted edit when the rest of the photograph should stay intact.",
+    "verdict": "Brush over a distracting object to remove it. Zoom in on edges and reflections before you use the edited photo.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-22",
     "source_url": "https://www.adobe.com/products/firefly/plans.html",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Limited daily generations on Free"
+    "plan": "Free includes limited daily image and video generations on select models."
   },
   {
     "slug": "canva",
@@ -412,13 +412,13 @@
     "what": "Combines editable templates, image generation and layout tools for slides, posts and short videos.",
     "best_for": "Ready-to-share graphics",
     "pricing": "Freemium",
-    "verdict": "Start from a template for speed and change the typography and artwork so the result feels like yours.",
+    "verdict": "For a series of posts, keep the same template and swap the artwork. Put dates and prices in editable text boxes so you can fix them quickly.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
-    "source_url": "https://www.canva.com/ai-research/craft-api/",
+    "updated": "2026-12-22",
+    "source_url": "https://www.canva.com/help/ai-access/",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Free plan shares a monthly AI allowance"
+    "plan": "Image generation draws on a shared monthly AI allowance on Free."
   },
   {
     "slug": "figma-make",
@@ -651,16 +651,16 @@
       "build real-time voice agents",
       "transcribe audio to text"
     ],
-    "what": "Generates speech from scripts and changes the voice in an existing performance.",
+    "what": "Turns scripts into speech, changes a recorded voice and dubs both dialogue and singing into other languages.",
     "best_for": "Voiceovers and dubbing",
     "pricing": "Freemium",
     "verdict": "Audition several readings of a difficult line and check the commercial terms before publishing.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-22",
     "source_url": "https://elevenlabs.io/pricing",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "10,000 monthly credits on Free"
+    "plan": "Free includes 10,000 credits a month. Free dubs carry a watermark."
   },
   {
     "slug": "murf",
@@ -980,19 +980,19 @@
     "use_cases": [
       "ask questions about a spreadsheet",
       "build dashboards from connected data",
-      "schedule data reports to email or slack",
+      "schedule reports by email or Slack on Pro or higher",
       "convert pdf tables to excel"
     ],
     "what": "Turns questions about connected data or spreadsheets into analyses and shareable dashboards.",
     "best_for": "No-code dashboards",
     "pricing": "Freemium",
-    "verdict": "A quick way to explore a sales file if you check how it grouped dates and calculated totals.",
+    "verdict": "Try a sales spreadsheet and check the totals against your original. Free includes one dashboard and one connected source. Scheduled reports require Pro or higher.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-22",
     "source_url": "https://betteranalyst.com/pricing",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Free credits, usage varies by model"
+    "plan": "Free includes 30 welcome credits, then 6 daily from day two. That covers two messages a day on the default model."
   },
   {
     "slug": "hex",
