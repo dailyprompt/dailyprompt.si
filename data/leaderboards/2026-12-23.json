@@ -1,0 +1,73 @@
+{
+  "checked": "2026-12-23",
+  "afterPublication": false,
+  "text_to_image": {
+    "date": "2026-12-16",
+    "models": [
+      {
+        "rank": 1,
+        "name": "GPT-Image-2.5 Sunburst",
+        "maker": "OpenAI",
+        "score": 1428
+      },
+      {
+        "rank": 2,
+        "name": "GPT-Image-2.6 Sunburst (Medium)",
+        "maker": "OpenAI",
+        "score": 1415
+      },
+      {
+        "rank": 3,
+        "name": "GPT-Image-2.5 Flare",
+        "maker": "OpenAI",
+        "score": 1399
+      }
+    ]
+  },
+  "text_to_video": {
+    "date": "2026-12-22",
+    "models": [
+      {
+        "rank": 1,
+        "name": "Muse Video 2",
+        "maker": "Meta",
+        "score": 1612
+      },
+      {
+        "rank": 2,
+        "name": "Dreamina Seedance 2.6 (720p)",
+        "maker": "ByteDance",
+        "score": 1583
+      },
+      {
+        "rank": 3,
+        "name": "Gemini Omni 1.2 Flash",
+        "maker": "Google",
+        "score": 1539
+      }
+    ]
+  },
+  "text": {
+    "date": "2026-12-20",
+    "models": [
+      {
+        "rank": 1,
+        "name": "GPT-6.3 Astra (Max)",
+        "maker": "OpenAI",
+        "score": 1547
+      },
+      {
+        "rank": 2,
+        "name": "Gemini 4 Carbon (High)",
+        "maker": "Google",
+        "score": 1539
+      },
+      {
+        "rank": 3,
+        "name": "Gemini 4 Argon (High)",
+        "maker": "Google",
+        "score": 1531
+      }
+    ]
+  }
+}
