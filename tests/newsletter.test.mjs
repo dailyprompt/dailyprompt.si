@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { boardFor } from "../scripts/leaderboard.mjs";
 import { checkConnection, deliver } from "../scripts/newsletter.mjs";
+import { importEdition } from "../scripts/import-archive.mjs";
+import { publicationTitle } from "../scripts/publish-issue.mjs";
 import { digest, origin } from "../scripts/newsletter-email.mjs";
 
 const day = "2026-12-16",
@@ -109,6 +111,24 @@ test("manual checks can only create an unsent preview and cannot claim a deliver
   await assert.rejects(simulation().check());
 });
 
+test("issues in the new format are delivered on weekdays and Fridays", async () => {
+  for (const name of ["weekday", "friday"]) {
+    const record = importEdition(JSON.parse(await readFile(new URL("fixtures/" + name + ".json", import.meta.url))));
+    const options = {
+      time: record.date + "T14:48:00Z", expectedDate: record.date, issue: record,
+      env: { ...push, PUBLICATION_TITLE: publicationTitle(record) },
+      page: page.replaceAll(day, record.date).replace(":58", ":" + record.edition)
+        + `<section id="leaderboard" data-rankings="${boardFor(record.date)?.checked}">`,
+    };
+    const s = simulation(options);
+    assert.match(await s.run(), /accepted/);
+    assert.equal(s.sends().length, 1);
+    const cut = simulation({ ...options, draft: { html: "Today's prompt " + origin + "/editions/" + record.date } });
+    await assert.rejects(cut.run(), /missing full issue sections/);
+    assert.equal(cut.sends().length, 0);
+  }
+});
+
 test("disabled delivery exits before any request, even without configuration", async () => {
   const s = simulation({ env: { NEWSLETTER_ENABLED: "false", RESEND_API_KEY: "" } });
   assert.equal(await s.run(), "Disabled");
@@ -143,7 +163,7 @@ test("the morning publication waits for 7:05 Pacific and the deployed edition", 
   assert.deepEqual(late.sleeps, [15000, 15000]);
   assert.equal(late.sends().length, 1);
   const slow = simulation({ env: push, siteStatus: 404 });
-  assert.match(await slow.run(), /Waiting/);
+  await assert.rejects(slow.run(), /not live/);
   assert.equal(slow.sleeps.length, 20);
   assert.equal(slow.posts().length, 0);
   const closed = simulation({ env: push, time: day + "T17:59:56Z", deployChecks: 1 });
@@ -347,7 +367,7 @@ test("simulated issue 62 waits for matching live rankings and cannot be sent twi
   };
   const shell = page.replaceAll(day, date).replace(":58", ":62");
   const stale = simulation({ ...options, page: shell + '<section id="leaderboard" data-rankings="2026-01-01">' });
-  assert.match(await stale.run(), /Waiting/);
+  await assert.rejects(stale.run(), /not live/);
   assert.equal(stale.posts().length, 0);
   const ready = simulation({ ...options,
     page: shell + `<section id="leaderboard" data-rankings="${boardFor(date).checked}">`,

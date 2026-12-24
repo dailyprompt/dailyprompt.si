@@ -6,6 +6,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
 import { boardFor } from "./leaderboard.mjs";
+import { requiredSections } from "./edition-layout.mjs";
 import { digest, origin } from "./newsletter-email.mjs";
 
 const repo = "dailyprompt/dailyprompt.si";
@@ -123,7 +124,8 @@ async function claimDate(fetcher, env, date) {
   );
 }
 
-async function verifiedDraft(resend, message, segment, from, date) {
+async function verifiedDraft(resend, message, segment, from, issue) {
+  const { date } = issue;
   const draft = await resend("/broadcasts", { ...message, from, segment_id: segment, send: false });
   requireOk(uuid.test(draft.id), "Unexpected draft response.");
   const route = "/broadcasts/" + draft.id;
@@ -132,8 +134,9 @@ async function verifiedDraft(resend, message, segment, from, date) {
   requireOk(saved.status === "draft" && !saved.scheduled_at && !saved.sent_at, "Unexpected draft status.");
   requireOk(saved.name === message.name && saved.subject === message.subject, "Draft title mismatch.");
   requireOk(saved.html?.includes(`${origin}/editions/${date}`), "Draft issue link missing.");
-  requireOk(["Top news", "Try this today", "Side hustle desk", "How others stay current", "Sources"]
-    .every(title => saved.html.includes(title)), "Draft is missing full issue sections.");
+  const body = saved.html.replaceAll("&#39;", "'");
+  requireOk(requiredSections(issue).every(title => body.includes(title)),
+    "Draft is missing full issue sections.");
   if (message.html.includes("#leaderboard")) {
     requireOk(["The AI Leaderboard", "Language models", "Image generation", "Video generation", "#leaderboard"]
       .every(label => saved.html.includes(label)), "Draft is missing the AI Leaderboard.");
@@ -161,7 +164,7 @@ export async function checkConnection({ env = process.env, fetcher = fetch } = {
   const message = digest(issue, date, env.NEWSLETTER_POSTAL_ADDRESS);
   message.name = "Unsent connection check · " + date + " · " + env.GITHUB_RUN_ID;
   message.subject = "[Preview] " + message.subject;
-  await verifiedDraft(resend, message, segment, from, date);
+  await verifiedDraft(resend, message, segment, from, issue);
   return "Verified the full edition, segment, saved preview, and unsubscribe link. No email sent.";
 }
 
@@ -215,7 +218,9 @@ export async function deliver({
   const message = digest(issue, date, env.NEWSLETTER_POSTAL_ADDRESS);
   // Vercel deploys asynchronously after the same push. Poll only the public page.
   for (let attempt = 0; !(await published(fetcher, date, issue.edition)); attempt++) {
-    if (!publication || attempt >= 20) return pending(env);
+    if (!publication) return pending(env);
+    // Fail visibly, so the morning check can run this job again.
+    requireOk(attempt < 20, "The issue is not live after five minutes. No email sent.");
     await sleep(15000);
   }
 
@@ -235,7 +240,7 @@ export async function deliver({
     "No delivery found before the morning cutoff. Check Resend. No send attempted.");
 
   // Create without sending and verify the provider's actual segment before dispatch.
-  const draftId = await verifiedDraft(resend, message, segment, from, date);
+  const draftId = await verifiedDraft(resend, message, segment, from, issue);
 
   const latest = pacific(clock());
   requireOk(latest.date === date && latest.inWindow, "Delivery window closed before dispatch.");
