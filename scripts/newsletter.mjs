@@ -7,7 +7,6 @@ import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
 import { boardFor } from "./leaderboard.mjs";
 import { requiredSections } from "./edition-layout.mjs";
-import { importEdition } from "./import-archive.mjs";
 import { digest, origin } from "./newsletter-email.mjs";
 
 const repo = "dailyprompt/dailyprompt.si";
@@ -169,33 +168,6 @@ export async function checkConnection({ env = process.env, fetcher = fetch } = {
   return "Verified the full edition, segment, saved preview, and unsubscribe link. No email sent.";
 }
 
-// One-time test on this branch only: the sample issue, marked as a test, to the segment while it has
-// exactly one subscriber. Its own name and no date claim, so it can't affect a morning delivery.
-export async function sendTest({ env = process.env, fetcher = fetch, sleep = wait } = {}) {
-  requireOk(env.GITHUB_EVENT_NAME === "workflow_dispatch" && env.GITHUB_REPOSITORY === repo, "Send tests only from the workflow.");
-  const segment = env.RESEND_SEGMENT_ID?.trim(), from = env.NEWSLETTER_FROM?.trim();
-  requireOk(uuid.test(segment) && from && env.RESEND_API_KEY?.trim() && env.NEWSLETTER_POSTAL_ADDRESS?.trim(), "Check the four newsletter secrets.");
-  const issue = importEdition(JSON.parse(await readFile(new URL("../tests/fixtures/weekday.json", import.meta.url), "utf8")));
-  const resend = resendClient(fetcher, env.RESEND_API_KEY.trim());
-  const contacts = await resend(`/segments/${segment}/contacts?limit=100`);
-  requireOk(Array.isArray(contacts.data) && contacts.has_more === false, "Invalid Resend list response.");
-  const active = contacts.data.filter(c => c.unsubscribed === false).length;
-  requireOk(active === 1, `Expected one subscriber, found ${active}. Nothing sent.`);
-  const message = digest(issue, issue.date, env.NEWSLETTER_POSTAL_ADDRESS);
-  message.name = "Test email · " + issue.date + " · " + env.GITHUB_RUN_ID;
-  message.subject = "[TEST] " + message.subject;
-  requireOk(!(await findRecord(resend, "/broadcasts", x => x.name === message.name)), "This test was already sent.");
-  const id = await verifiedDraft(resend, message, segment, from, issue);
-  const result = await resend("/broadcasts/" + id + "/send", {});
-  requireOk(result.id === id, "Check the test in Resend.");
-  let status = "unknown";
-  for (let i = 0; i < 12 && status !== "sent"; i++) {
-    await sleep(5000);
-    status = (await resend("/broadcasts/" + id)).status;
-  }
-  return "Test accepted by Resend for one subscriber. Status: " + status;
-}
-
 export async function deliver({
   env = process.env,
   clock = () => new Date(),
@@ -294,8 +266,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log(digest(local, date, "Preview only · address added on delivery").html);
     } else if (command === "--send" && !date) {
       console.log(await deliver());
-    } else if (command === "--test-send" && !date) {
-      console.log(await sendTest());
     } else if (command === "--check" && !date) {
       console.log(await checkConnection());
     } else {

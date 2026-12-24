@@ -1,27 +1,43 @@
 name: Weekday morning edition
 on:
-  # This branch only sends a marked test to the single subscriber.
+  # Manual runs only verify a saved, unsent Resend preview.
   workflow_dispatch:
+  # Start as soon as the Mac publishes. Scheduled runs are fallbacks.
+  push:
+    branches: [main]
+    paths: ['data/editions/*.json']
+  schedule:
+    # The source is a weekday publication. GitHub handles daylight saving changes.
+    - cron: '5,35 7 * * 1-5'
+      timezone: 'America/Los_Angeles'
+    - cron: '35 8 * * 1-5'
+      timezone: 'America/Los_Angeles'
 
 permissions: {}
 concurrency:
-  group: daily-prompt-test-email
+  group: daily-prompt-morning
   cancel-in-progress: false
 
 jobs:
   deliver:
-    if: github.repository == 'dailyprompt/dailyprompt.si'
+    if: github.repository == 'dailyprompt/dailyprompt.si' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSLETTER_ENABLED == 'true')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # An early publication can arrive at 06:00 Pacific. Wait until 07:05.
+    timeout-minutes: 75
     permissions:
-      contents: read
+      # Atomically claim each dated delivery with a lightweight tag.
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Send a marked test email
-        run: node scripts/newsletter.mjs --test-send
+      - name: Verify an unsent preview or deliver the published morning edition
+        run: node scripts/newsletter.mjs ${{ github.event_name == 'workflow_dispatch' && '--check' || '--send' }}
         env:
+          NEWSLETTER_ENABLED: ${{ vars.NEWSLETTER_ENABLED }}
+          PUBLICATION_TITLE: ${{ github.event.head_commit.message }}
+          LAST_CHECK: ${{ github.event.schedule == '35 8 * * 1-5' }}
+          GITHUB_TOKEN: ${{ github.token }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
           NEWSLETTER_FROM: ${{ secrets.NEWSLETTER_FROM }}
