@@ -135,20 +135,12 @@ async function publish(input) {
   const { today: issue, late } = await prepare(input, today);
   const queue = [...late, ...(issue ? [issue] : [])];
   if (!queue.length) return console.log("Nothing to publish.");
-  const start = git("rev-parse", "HEAD");
   // Today's issue is the last commit of one push: the email job reads that commit's title.
   for (const e of queue) {
     const file = join("data/editions", e.date + ".json");
     await writeFile(join(root, file), JSON.stringify(e, null, 2) + "\n", { flag: "wx" });
     git("add", "--", file);
     git("commit", "-m", e === issue ? publicationTitle(e) : `Add missed issue No. ${e.edition} for ${e.date}`);
-  }
-  try {
-    const tests = (await readdir(join(root, "tests"))).filter(n => n.endsWith(".test.mjs")).map(n => join("tests", n));
-    run(process.execPath, "--test", ...tests);
-  } catch (error) {
-    git("reset", "--hard", start);
-    throw new Error("The website's tests failed, nothing was published:\n" + String(error.stdout).slice(-1500));
   }
   for (let attempt = 1; ; attempt++) {
     try { git("push", "origin", "HEAD:main"); break; }

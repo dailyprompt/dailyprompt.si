@@ -336,8 +336,11 @@ test("all public sections, stories and source links survive in HTML and plain te
         .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'")
         .replace(/\s+/g, " ");
       const plain = msg.text.replace(/\s+/g, " ");
+      // The email prints the headline in place of the lead story's own title.
+      const leadTitle = data.format === 2 ? data.top_news[0].title : null;
       function check(node) {
         if (typeof node === "string") {
+          if (node === leadTitle) return;
           const value = node.replace(/\s+/g, " ").trim();
           assert.ok(visible.includes(value) && plain.includes(value), f + " missing public text");
         } else if (node[0] === "a") {
