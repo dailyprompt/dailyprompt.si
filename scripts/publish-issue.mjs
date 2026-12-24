@@ -121,7 +121,7 @@ async function prepare(input, today) {
     console.log(`Ready: No. ${e.edition} (${e.date}), "${e.headline}"`);
     console.log("Sections: " + e.sections.slice(1).map(s => s[1] === "week" ? "Week in review" : s[2][0][2][0].trim()).join(", "));
     console.log("Email subject: " + digest(e, e.date, "Preview address").subject);
-  } else if (!existing.some(e => e.date === today)) console.log(`NOT READY: no publishable issue for ${today}.`);
+  } else if (!(result.done = existing.some(e => e.date === today))) console.log(`NOT READY: no publishable issue for ${today}.`);
   return result;
 }
 
@@ -180,7 +180,10 @@ function status(date) {
 async function main() {
   const [command, input, date] = process.argv.slice(2).filter(a => a !== "--contacts-ok");
   if (command === "--needed") console.log(neededDates(pacific(), (await readdir(folder)).filter(isIssue).map(n => n.slice(0, 10))).join("\n"));
-  else if (command === "--check" && input) { if (!(await prepare(input, date ?? pacific())).today) process.exitCode = 1; }
+  else if (command === "--check" && input) {
+    const { today, done } = await prepare(input, date ?? pacific());
+    if (!today && !done) process.exitCode = 1;
+  }
   else if (command === "--publish" && input) await publish(input);
   else if (command === "--status") status(input ?? pacific());
   else throw new Error("Use --needed, --check <folder>, --publish <folder> or --status");
