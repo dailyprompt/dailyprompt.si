@@ -1,4 +1,4 @@
-import { boardFor, dataset, license, shortDate } from "../../../scripts/leaderboard.mjs";
+import { arena, boardFor, license, shortDate } from "../../../scripts/leaderboard.mjs";
 import { boardTitle } from "../../../scripts/edition-layout.mjs";
 import styles from "./leaderboard.module.css";
 
@@ -11,12 +11,12 @@ export function Leaderboard({ board }: { board: Board }) {
         <h2 id="ranking-title">{boardTitle}</h2>
         <time dateTime={board.checked}>Checked {shortDate(board.checked, true)}</time>
       </div>
-      <p className={styles.line}>The top three in each category, ranked by Arena voters in blind comparisons.</p>
+      <p className={styles.line}>Ranked by people’s votes on Arena. Top three in each category.</p>
       <div className={styles.charts}>
         {board.groups.map(group => (
           <div className={styles.group} key={group.key}>
             <div className={styles.category}>
-              <h3><a href={group.url} target="_blank" rel="noopener noreferrer">{group.title}</a></h3>
+              <h3><a href={group.url} target="_blank" rel="noopener noreferrer">{group.title} ↗</a></h3>
               <time dateTime={group.date}>{shortDate(group.date, group.date.slice(0, 4) !== board.checked.slice(0, 4))}</time>
             </div>
             <ol aria-label={group.title}>
@@ -33,8 +33,9 @@ export function Leaderboard({ board }: { board: Board }) {
           </div>
         ))}
       </div>
+      {board.moved && <p className={styles.moved}><b>What moved:</b> {board.moved}</p>}
       <div className={styles.fine}>
-        <div>Source &nbsp; <a href={dataset}>Arena</a> · <a href={license}>CC BY 4.0</a> · Ratings rounded</div>
+        <div>Source: <a href={arena}>Arena</a> · <a href={license}>CC BY 4.0</a> · Ratings rounded</div>
         <details>
           <summary>How to read the rankings</summary>
           <p>These are Arena’s overall text, text-to-image and text-to-video results. Voters compare anonymous responses to the same prompt. Compare ratings within a category. Small differences can fall within the margin of error.</p>

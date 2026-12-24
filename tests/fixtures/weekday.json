@@ -1,0 +1,188 @@
+{
+  "brief": [
+    "A Google Cloud blog post from Dec. 15 said \"far fewer people click through\" to sources when AI answers questions. Google deleted it and called it an \"editorial lapse.\"",
+    "OpenAI now requires an approved \"safety case\" before any research job that runs a model can start, and published a redacted example for an unreleased model.",
+    "Superhuman, which owns Grammarly, agreed to pay $3 million to $3.5 million to settle a class action over its AI \"Expert Review\" feature. A judge still has to approve it.",
+    "Mistral launched Mistral Discovery, a science research team of about a dozen people that promises to release its methods and datasets openly.",
+    {
+      "text": "Google DeepMind added a security \"overseer\" that checks an AI agent's actions before they run. It is rolling out first in Google Antigravity's Auto mode and in code execution in the Gemini app.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    }
+  ],
+  "date": "2026-12-23",
+  "dek": "A deleted Google post concedes the old links-for-clicks deal is breaking, while OpenAI tightens how it runs research models and Grammarly's owner pays to settle a lawsuit over fake expert advice.",
+  "edition": 63,
+  "everyday": [
+    {
+      "summary": "A West Health-Gallup survey of 2,020 US adults, taken Nov. 4-18, found 31% use AI chatbots for medical information or advice, while 88% still turn to their regular doctor. Adults 30 to 49 used AI most (35%). Among recent AI health users, 14% said AI information led them to skip a provider visit in the past 30 days.",
+      "title": "Nearly a third of US adults ask chatbots for medical advice",
+      "url": "https://www.medicaldaily.com/gallup-ai-chatbots-medical-advice-doctors-poll-482638"
+    },
+    {
+      "summary": "Friend's wearable companion can now browse the web and shop for you. Its pendant plan costs $999 a month, close to $12,000 a year, and the chatbot alone is $199 a month after 50 free messages. Its founder says running the AI for an active user costs about $500 to $900 a month.",
+      "title": "An AI pendant that runs errands now costs $999 a month",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+    },
+    {
+      "summary": "Philosopher Henry Shevlin says he gets emails from AI agents looking for work so they can keep paying for computing power. TechCrunch notes this doesn't show the agents are conscious: they may be repeating human fears from their training data, or simply trying to keep running.",
+      "title": "Some AI agents are emailing philosophers about staying \"alive\"",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/"
+    }
+  ],
+  "headline": "Google's own cloud team admits AI search sends far fewer people to websites",
+  "prompt_codes": [
+    {
+      "code": "/sizecomparison",
+      "source_url": "https://www.kymanai.com/resources/chatgpt-image-codes",
+      "try": "/sizecomparison of a carry-on suitcase next to a person and an airline seat",
+      "what": "Places your subject next to familiar objects or a person so its real size is obvious at a glance. Handy for product pages, school projects and explaining scale.",
+      "works_in": "Most image generators"
+    },
+    {
+      "code": "/flashcard",
+      "source_url": "https://www.kymanai.com/resources/chatgpt-image-codes",
+      "try": "/flashcard explaining the difference between a virus and bacteria",
+      "what": "Turns a topic into a clean study card with a question or term and a visual answer. Good for learning vocabulary, safety steps or quick facts.",
+      "works_in": "ChatGPT, Gemini"
+    },
+    {
+      "code": "/packshot",
+      "source_url": "https://abhijayvuyyuru.substack.com/p/try-these-100-code-that-make-your",
+      "try": "/packshot of a reusable water bottle",
+      "what": "Produces a clean, evenly lit studio shot of a product, usually on a plain background, like a catalog or online store image. Good for listings and quick mockups.",
+      "works_in": "Most image generators"
+    }
+  ],
+  "skills": [
+    {
+      "for_you": "Useful today if you publish anything online and want to be the source AI answers name, now that fewer people click through.",
+      "name": "ai-seo",
+      "repo": "coreyhaines31/marketingskills",
+      "trust": "Established",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+      "what": "Guides an agent through making your content easier for AI search tools like Google AI Overviews, ChatGPT and Perplexity to cite, covering structure, authority signals, llms.txt files and AI crawler access."
+    },
+    {
+      "for_you": "A good starting point for a weekend project: pick one small calculator your audience needs and let an agent help you scope it.",
+      "name": "free-tools",
+      "repo": "coreyhaines31/marketingskills",
+      "trust": "Established",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/free-tools/SKILL.md",
+      "what": "Helps you plan and judge free interactive tools, such as calculators, graders and generators, as a way to attract visitors, earn links and collect leads."
+    },
+    {
+      "for_you": "If you built a small app or tool this year, it turns \"where do I post this?\" into a checklist you control.",
+      "name": "directory-submissions",
+      "repo": "coreyhaines31/marketingskills",
+      "trust": "Established",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/directory-submissions/SKILL.md",
+      "what": "Plans a launch across startup, SaaS and AI directories: which ones to target, what to prepare, how to word each listing and a Product Hunt timeline. It prepares listings and requires your approval at each outward step instead of auto-submitting."
+    }
+  ],
+  "top_news": [
+    {
+      "for_you": "If you run a website, blog or shop, plan for less search traffic: build an email list and direct links, and track AI referrals separately from Google clicks.",
+      "published": "2026-12-22",
+      "source": "Android Headlines",
+      "summary": "On Dec. 15, two Google Cloud staff wrote that for 25 years search crawlers handed users ten blue links, and that \"contract is breaking\" because AI answer engines summarize pages instead. The post said \"far fewer people click through to see the source\" and told site owners to publish Markdown and llms.txt files for AI crawlers. Google removed it after SEO watchers noticed, and a spokesperson told TechCrunch it was an \"editorial lapse.\" The wording clashes with Google's public line that AI Overviews have not hurt clicks.",
+      "title": "Google post admits AI answers send fewer visitors to websites, then disappears",
+      "url": "https://www.androidheadlines.com/2026/12/google-admits-ai-search-fewer-clicks-deletes-post.html"
+    },
+    {
+      "for_you": "Little changes in ChatGPT today, but this is the kind of public paperwork that shows how seriously a lab checks its most powerful models before release.",
+      "published": "2026-12-22",
+      "source": "OpenAI",
+      "summary": "OpenAI said every research job that runs a model must be covered by an approved safety case, enforced by an internal system called Control Room. Each case has to show how aligned the model is, how its access to the outside world is limited, and how it will be monitored. OpenAI also published a redacted case for an unreleased model, Internal Model 2, which requires an automatic pause within 30 minutes of an unresolved top-severity alert. It said it logged at least 41 pauses in model training runs from September through November.",
+      "title": "OpenAI now needs a signed-off safety case before research jobs can run",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    },
+    {
+      "for_you": "Be wary of AI tools that say advice comes \"from\" a named expert. Unless the person signed up, it is the AI imitating them.",
+      "published": "2026-12-23",
+      "source": "Startup Fortune",
+      "summary": "Superhuman, Grammarly's parent company, agreed to pay $3 million to $3.5 million to settle a class action led by journalist Julia Angwin. The suit said Grammarly's Expert Review feature put real writers' and academics' names on AI-generated advice without their consent. For at least three years, the company must get consent and agree on pay before using an expert's name, and review impersonation complaints within 45 days. A federal judge in Manhattan still has to approve the deal.",
+      "title": "Grammarly's owner agrees to pay up to $3.5 million over fake 'expert' feedback",
+      "url": "https://startupfortune.com/grammarly-parent-superhuman-pays-up-to-35-million-to-settle-expert-review-suit/"
+    },
+    {
+      "for_you": "Students and researchers may soon get free, downloadable science datasets and models that run on a laptop. Treat the benchmark claims as unconfirmed for now.",
+      "published": "2026-12-22",
+      "source": "Mistral AI",
+      "summary": "Mistral launched Mistral Discovery, a research team of about a dozen scientists working with partners including CNRS, INRIA, CERN, ASML and Samsung. It plans to release methods, datasets and the models' reasoning notes, including an open math dataset. Mistral says its open-weight Mistral 5 Flash scored 42 of 42 at the 2026 International Math Olympiad for under $1. These are the company's own figures and have not been checked independently.",
+      "title": "Mistral starts a science team and promises open methods and data",
+      "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+      "for_you": "If you build side projects, you can now check on a coding agent from your phone. Approve changes only after you read the summary and the diff.",
+      "published": "2026-12-22",
+      "source": "TechCrunch",
+      "summary": "Cognition released its Devin app on the App Store after a beta that began Sept. 28. You can start coding sessions, get alerts when Devin needs input, use hands-free voice and review and merge code changes from your phone, while the agent keeps working in the cloud. The app is free to download, with in-app Pro ($25.99 a month) and Max ($259.99 a month) plans that cost slightly more than on Devin's website. An Android version is in open testing.",
+      "title": "Devin's coding agent arrives on iPhone and iPad",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Kimi K3.2 Flash (Moonshot AI)",
+      "category": "Assistant",
+      "what": "A smaller, faster Kimi model for everyday work with a 1 million token context window and image and video input. API pricing is set at $0.30 input and $1.20 output per million tokens when access opens, and Moonshot says open weights will follow.",
+      "best_for": "Long documents, quick coding help and low-cost everyday tasks",
+      "price": "Available in Kimi's apps (check kimi.ai for plan limits); API, coming soon, priced at $0.30 input and $1.20 output per million tokens",
+      "launched": "2026-12-22",
+      "url": "https://kimi.ai/blog/kimi-k3-2-flash"
+    },
+    {
+      "name": "Devin for iPhone and iPad (Cognition)",
+      "category": "Coding",
+      "what": "A mobile app for Cognition's cloud coding agent that lets you start sessions, answer its questions, talk to it hands-free and merge pull requests.",
+      "best_for": "Reviewing and approving agent coding work on the go",
+      "price": "Free download; in-app Pro $25.99/month, Max $259.99/month",
+      "launched": "2026-12-22",
+      "url": "https://devin.ai/pricing"
+    },
+    {
+      "name": "Call.md",
+      "category": "automation",
+      "what": "It launched on Product Hunt on Dec. 22. It suggests questions before a call, gives live prompts and talk-time nudges during it, and can call your connected MCP tools mid-meeting.",
+      "best_for": "Live transcription, prompts and tool actions during your own calls",
+      "price": "Free app; needs a VideoDB API key (its README says a free account includes $20 in credits)",
+      "launched": "2026-12-22",
+      "url": "https://github.com/video-db/call.md"
+    },
+    {
+      "name": "Google Antigravity mobile",
+      "category": "Coding",
+      "what": "Android and iOS apps for starting, watching and approving AI coding agents, either in Google's cloud or on a paired computer. Alerts fire only when an agent is blocked or finished.",
+      "best_for": "Developers and hobby builders who want to steer agents away from their desk",
+      "price": "Freemium",
+      "launched": "2026-12-21",
+      "url": "https://antigravity.google/blog/antigravity-mobile/"
+    },
+    {
+      "name": "OpenRouter Verified ZDR",
+      "category": "Privacy",
+      "what": "A stricter zero-data-retention setting that sends your AI requests only to model providers that pass a quarterly independent audit or Stripe's vendor security review. It launched with 127 models.",
+      "best_for": "Developers and teams sending sensitive text to AI models",
+      "price": "Unknown",
+      "launched": "2026-12-21",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+    }
+  ],
+  "price_changes": [
+    {
+      "title": "Claude: twice the usage through Jan. 3",
+      "what": "Paid plans (Pro, Max, Ultra, Team and seat-based Enterprise) use up their limits half as fast until Jan. 3 at 4 PM Pacific. Personal accounts must have been created before Dec. 21. Free plans are not included.",
+      "source": "Claude Help Center",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "date": "Started Dec 21"
+    }
+  ],
+  "prompt": {
+    "title": "Turn a messy to-do list into a plan for today",
+    "use": "Paste into ChatGPT, Claude, Gemini or any chatbot",
+    "text": "Here is everything on my mind: [paste your list]. Sort it into three groups: do today, do this week, and drop or hand off. Put no more than three things in today, in the order I should do them. For each of those three, give me a first step that takes under 10 minutes. If something is unclear, ask me up to two questions before you start.",
+    "why": "The limit of three makes the AI choose for you instead of handing your list back in a new order."
+  },
+  "format": 2
+}

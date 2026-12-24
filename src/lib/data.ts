@@ -64,6 +64,7 @@ export type EditionNode = [string, string, (string | EditionNode)[], string?];
 export interface Edition {
   date: string;
   edition: number;
+  format?: 2; // The layout introduced in December 2026
   headline: string;
   dek: string;
   top_news: { title: string; summary: string; source: string; url: string; published?: string }[];

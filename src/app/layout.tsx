@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Libre_Baskerville, Playfair_Display, UnifrakturMaguntia } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { latestEdition, paperDate } from "@/lib/data";
+import { Disclosure } from "@/components/Disclosure";
 import { Subscribe } from "@/components/Subscribe";
 import { subscriptionsReady } from "@/lib/subscriptions";
 import "./globals.css";
@@ -41,14 +42,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const SECTIONS = [
+// Separate pages of tools, sorted by what a reader wants to do.
+const TOOL_PAGES = [
   ["Writing", "/categories/writing"],
   ["Coding", "/categories/coding"],
   ["Research", "/categories/research"],
   ["Design", "/categories/design"],
   ["Video", "/categories/video"],
   ["Agents", "/categories/agents"],
-  ["All tools", "/tools"],
+  ["All tools →", "/tools"],
+] as const;
+
+const PAPER_LINKS = [
   ["AI Leaderboard", "/#leaderboard"],
   ["Archive", "/editions"],
 ] as const;
@@ -64,6 +69,14 @@ function formatPaperDate(d: string | undefined) {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+function NavLinks({ links, className }: { links: readonly (readonly [string, string])[]; className?: string }) {
+  return (
+    <ul className={className}>
+      {links.map(([name, href]) => <li key={href}><Link href={href}>{name}</Link></li>)}
+    </ul>
+  );
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -96,24 +109,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
             </Link>
             <div className="rule-double mt-3" aria-hidden="true" />
-            <p className="mt-3 font-display text-[0.8rem] uppercase tracking-[0.28em] sm:text-sm">
+            <p className="mt-3 font-display text-[0.74rem] uppercase tracking-[0.16em] sm:text-sm sm:tracking-[0.28em]">
               Superintelligence, delivered daily
             </p>
           </div>
-          <nav aria-label="Sections" className="mt-4 border-t border-ink">
-            <ul className="paper-nav flex flex-wrap justify-center gap-x-1 py-1 lg:justify-between">
-              {(ready ? [...SECTIONS, ["Subscribe", "#subscribe"]] : SECTIONS).map(([name, href]) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="label inline-flex min-h-[44px] items-center px-2 hover:text-hover"
-                    data-leaderboard={name === "AI Leaderboard" || undefined}
-                  >
-                    {name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Site" className="mt-4 border-t border-ink">
+            <div className="site-nav">
+              <div className="site-tools">
+                <span>Browse AI tools:</span>
+                <NavLinks links={TOOL_PAGES} />
+              </div>
+              <Disclosure summary="Browse AI tools" className="site-menu" summaryClassName="label">
+                <NavLinks links={TOOL_PAGES} />
+              </Disclosure>
+              <NavLinks className="site-links label" links={ready ? [...PAPER_LINKS, ["Subscribe", "#subscribe"]] : PAPER_LINKS} />
+            </div>
             <div className="rule-double" aria-hidden="true" />
           </nav>
         </header>

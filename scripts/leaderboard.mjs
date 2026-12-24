@@ -1,12 +1,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-export const dataset = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset";
+export const arena = "https://arena.ai/leaderboard";
 export const license = "https://creativecommons.org/licenses/by/4.0/";
 export const categories = [
-  { key: "text", title: "Language models", url: "https://arena.ai/leaderboard/chat/text" },
-  { key: "text_to_image", title: "Image generation", url: "https://arena.ai/leaderboard/image/text-to-image" },
-  { key: "text_to_video", title: "Video generation", url: "https://arena.ai/leaderboard/video/text-to-video" },
+  { key: "text", chart: "language", title: "Language models", url: "https://arena.ai/leaderboard/chat/text" },
+  { key: "text_to_image", chart: "image", title: "Image generation", url: "https://arena.ai/leaderboard/image/text-to-image" },
+  { key: "text_to_video", chart: "video", title: "Video generation", url: "https://arena.ai/leaderboard/video/text-to-video" },
 ];
 
 function validDate(value) {
@@ -72,7 +72,16 @@ export function selectBoard(date, names, read) {
     });
     return { ...category, date: latest[key].date, models };
   });
-  return { checked: latest.checked, groups };
+  return { checked: latest.checked, groups, moved: whatMoved(groups) };
+}
+
+// One or two sentences on new entries and climbs. Empty when the order held.
+export function whatMoved(groups) {
+  const rows = groups.flatMap(({ chart, models }) => models.map(m => ({ ...m, chart, by: m.maker.split(" · ")[0] })));
+  return [
+    ...rows.filter(m => m.movement === "New").map(m => `${m.name} (${m.by}) entered the ${m.chart} chart at No. ${m.rank}.`),
+    ...rows.filter(m => m.movement.startsWith("↑")).map(m => `${m.name} (${m.by}) rose to No. ${m.rank} in the ${m.chart} chart.`),
+  ].slice(0, 3).join(" ");
 }
 
 export function shortDate(date, year = false) {

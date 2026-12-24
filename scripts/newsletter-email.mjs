@@ -1,7 +1,7 @@
 // Generate both MIME alternatives from the same public record used by the reader.
 // The renderer emits its own email-safe markup, never source HTML or attributes.
-import { boardTitle, orderedSections } from "./edition-layout.mjs";
-import { boardFor, dataset, license, shortDate } from "./leaderboard.mjs";
+import { boardTitle, orderedSections, requiredSections } from "./edition-layout.mjs";
+import { arena, boardFor, license, shortDate } from "./leaderboard.mjs";
 import { convert } from "./import-archive.mjs";
 
 export const origin = "https://dailyprompt.si";
@@ -44,16 +44,13 @@ function publicSections(issue, date, day) {
   }
   // Reuse the importer’s section, annotation and URL checks even on manual runs.
   const checked = convert({
-    date, number: issue.edition, blocks: issue.sections,
+    date, number: issue.edition, blocks: issue.sections, format: issue.format,
     line: day.toUpperCase() + "\nNO. " + issue.edition,
   });
   const sections = checked.sections.slice(1);
   const friday = new Date(date + "T12:00Z").getUTCDay() === 5;
   const names = sections.filter(s => s[1] === "sec").map(s => s[2][0][2][0].trim());
-  // Editions 1–20 predate the current twelve-section format.
-  const required = ["Top news", "Try this today", "Top 3 bots", "Top 3 skills", "Side hustle desk",
-    "Thought leaders", "What everyday people are doing", "How others stay current", "Sources"];
-  if (issue.edition >= 21) required.push("New tools radar", "Prompt codes", "Poll of the day");
+  const required = requiredSections({ format: issue.format, edition: issue.edition, review: friday });
   if (required.some(name => !names.includes(name)) || checked.review !== friday
       || sections.some(s => !s[2].length || (s[1] === "sec" && !s[2][1]?.[2]?.length))
       || checked.headline !== issue.headline || checked.dek !== issue.dek
@@ -71,7 +68,9 @@ function render(node, section, parent = "", index = 0) {
     return { html: escape(text), text };
   }
   const [tag, kind, children, href] = node;
-  if (kind === "you" && !(section === "Prompt codes" && parent === "card" && tag === "p"
+  const practice = kind === "you" && ["Top news", "Top 3 skills"].includes(section) && tag === "p"
+    && children.length === 2 && JSON.stringify(children[0]) === '["b","",["In practice:"]]' && typeof children[1] === "string";
+  if (kind === "you" && !practice && !(section === "Prompt codes" && parent === "card" && tag === "p"
       && children.length === 2 && JSON.stringify(children[0]) === '["b","",["Try"]]'
       && typeof children[1] === "string")) {
     throw new Error("Unexpected annotation in email.");
@@ -108,12 +107,14 @@ function render(node, section, parent = "", index = 0) {
       : wrap("strong", "", text);
     case "p": {
       if (kind === "you") return wrap("p", "margin:10px 0;padding:12px;background:#f5f4ef;border-left:3px solid #222");
+      if (kind === "prompt") return wrap("p", "margin:12px 0;padding:16px;border:1px solid #171717;background:#fff;font:16px/1.65 " + reading);
       if (kind === "note") return wrap("p", "font-size:15px;font-style:italic;margin:8px 0");
       return wrap("p", "margin:8px 0 12px");
     }
     case "span": {
       if (kind === "kicker") return wrap("div", label + ";margin:14px 0 6px", text + "\n");
       if (kind === "num") return wrap("div", label + ";margin-bottom:3px", text + ". ");
+      if (kind === "new") return wrap("span", label + ";background:#111;color:#fff;padding:2px 7px;margin-right:8px", text + " ");
       if (kind === "chip") return wrap("span", label + ";margin-right:8px", text + " ");
       if (kind === "src" || kind === "meta") return wrap("span", credit, text + "\n");
       return wrap("span", "", text);
@@ -136,7 +137,7 @@ function render(node, section, parent = "", index = 0) {
 }
 
 function rankings(board, url) {
-  const note = "The top three in each category, ranked by Arena voters in blind comparisons.";
+  const note = "Ranked by people’s votes on Arena. Top three in each category.";
   const checked = "Checked " + shortDate(board.checked, true);
   const html = [
     '<h2 style="' + heading + ';margin:30px 0 6px;border-top:3px solid #171717;padding-top:10px;font-size:26px;line-height:1.2">' + boardTitle + '</h2>',
@@ -148,7 +149,7 @@ function rankings(board, url) {
     const updated = shortDate(date, date.slice(0, 4) !== board.checked.slice(0, 4));
     text.push("", title + " · " + updated + " · " + source);
     html.push('<div style="border-top:1px solid;margin-top:14px;padding:9px 0 5px"><a href="' + source +
-      '" style="' + label + ';color:#161616;text-decoration:none">' + title + '</a> &nbsp; <span style="' +
+      '" style="' + label + ';color:#161616;text-decoration:underline">' + title + ' →</a> &nbsp; <span style="' +
       credit + ';font-size:12px">' + updated + '</span></div>',
       '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed">');
     for (const row of models) {
@@ -164,28 +165,32 @@ function rankings(board, url) {
     }
     html.push("</table>");
   }
-  text.push("", "Source: Arena " + dataset, "CC BY 4.0 · Ratings rounded " + license, url + "#leaderboard");
+  if (board.moved) {
+    const moved = line(board.moved);
+    text.push("", "What moved: " + moved);
+    html.push('<p style="margin:14px 0;padding:12px;background:#f5f4ef;font-size:15px"><strong>What moved:</strong> ' + escape(moved) + '</p>');
+  }
+  text.push("", "Source: Arena " + arena, "CC BY 4.0 · Ratings rounded " + license, url + "#leaderboard");
   html.push('<div style="font:13px/1.6 Arial,sans-serif;border-top:1px solid;padding-top:10px;color:#505050">' +
-    'Source &nbsp; <a style="' + linkStyle + '" href="' + dataset + '">Arena</a> · <a style="' +
+    'Source: <a style="' + linkStyle + '" href="' + arena + '">Arena</a> · <a style="' +
     linkStyle + '" href="' + license + '">CC BY 4.0</a> · Ratings rounded &nbsp; ' +
     '<a style="' + linkStyle + '" href="' + url + '#leaderboard">View on the website →</a></div>');
   return { html: html.join(""), text: text.join("\n") };
 }
 
-function watchBlocks(sections, board, url, lead, summary) {
-  // Use the issue headline once. Keep the alternate headline with the sources.
+function watchBlocks(sections, format, board, url, lead, summary) {
+  // Use the issue headline once. Older issues keep the alternate headline with the sources.
   const [first] = sections.find(s => s[1] === "sec" && s[2][0][2][0].trim() === "Top news")[2][1][2];
   const alternate = render(first[2][0], "Top news").text.trim();
-  return orderedSections(sections).map(({ name, block }) => {
+  return orderedSections(sections, format).map(({ name, block }) => {
     if (name === boardTitle) return rankings(board, url);
     if (name === "Top news") {
       const [title, stories] = block[2];
       const intro = render(title, name);
       const [, ...body] = first[2];
-      const articles = render(["div", "cols news", [
-        ["article", "story", body], ...stories[2].slice(1),
-      ]], name);
-      const parts = [intro, lead, articles, summary];
+      const story = render(["div", "", [["article", "story", body]]], name);
+      const rest = render(["div", "cols news", stories[2].slice(1)], name);
+      const parts = [intro, lead, story, summary, { ...rest, html: '<div style="height:24px"></div>' + rest.html }];
       return { html: parts.map(p => p.html).join(""), text: parts.map(p => p.text.trim()).join("\n\n") };
     }
     if (name === "Sources") {
@@ -202,7 +207,11 @@ export function digest(issue, date, postalAddress, board = boardFor(date)) {
   const headline = line(issue.headline);
   const dek = line(issue.dek);
   const postal = line(postalAddress);
-  const brief = issue.brief.map(line);
+  issue.brief.forEach(line);
+  // An item without a full story below carries its own source link.
+  const brief = issue.sections[0][2].find(n => n[1] === "brief")[2].find(n => n[0] === "ul")[2]
+    .map(li => li[2].map(n => render(n, "In 60 seconds")))
+    .map(parts => ({ html: parts.map(p => p.html).join(" "), text: parts.map(p => p.text).join(" ") }));
   const edition = "No. " + issue.edition + " · " + day;
   const url = origin + "/editions/" + date;
   const lead = {
@@ -215,11 +224,11 @@ export function digest(issue, date, postalAddress, board = boardFor(date)) {
   const summary = {
     html: [
       '<div style="padding:16px;background:#f5f4ef;border-left:3px solid #222"><h2 style="' + label + ';margin:0 0 8px">In 60 seconds</h2>',
-      '<ul style="padding-left:20px;margin:0;font-size:16px">' + brief.map(t => '<li style="margin-bottom:8px">' + escape(t) + '</li>').join("") + '</ul></div>',
+      '<ul style="padding-left:20px;margin:0;font-size:16px">' + brief.map(t => '<li style="margin-bottom:8px">' + t.html + '</li>').join("") + '</ul></div>',
     ].join(""),
-    text: "In 60 seconds\n" + brief.map(item => "• " + item).join("\n"),
+    text: "In 60 seconds\n" + brief.map(item => "• " + item.text).join("\n"),
   };
-  const blocks = board ? watchBlocks(sections, board, url, lead, summary)
+  const blocks = board ? watchBlocks(sections, issue.format, board, url, lead, summary)
     : [lead, summary, ...sections.map(s => render(s, s[1] === "week" ? "Week in review" : s[2][0][2][0].trim()))];
   const jump = board ? ' · <a style="' + linkStyle + ';white-space:nowrap" href="' + url + '#leaderboard">AI Leaderboard</a>' : "";
   const text = [

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { createElement, Fragment, type ReactNode } from "react";
 import { editions, formatDate, toolsInEdition, type Edition, type EditionNode } from "@/lib/data";
-import { sectionId, sectionName, sourceUrl } from "./content";
+import { CopyPrompt } from "@/components/CopyPrompt";
+import { Disclosure } from "@/components/Disclosure";
+import { sectionId, sectionName, sourceUrl, textOf } from "./content";
 import { boardFor } from "../../../scripts/leaderboard.mjs";
 import { boardTitle, orderedSections } from "../../../scripts/edition-layout.mjs";
 import { Leaderboard, type Board } from "./Leaderboard";
@@ -49,14 +51,16 @@ function renderNode(node: EditionNode | string, key: number, id?: string): React
     const anchor = news && typeof n !== "string" && n[0] === "article" ? "story-" + ++story : undefined;
     return renderNode(n, k, anchor);
   });
-  return createElement(tags.has(tag) ? tag : "span", { className, key, id, ...external }, content);
+  const element = createElement(tags.has(tag) ? tag : "span", { className, key, id, ...external }, content);
+  if (classes !== "prompt") return element;
+  return <Fragment key={key}>{element}<CopyPrompt text={textOf(node)} className={styles.copy} /></Fragment>;
 }
 
 function ModelWatch({ edition, board, brief }: { edition: Edition; board: Board; brief: ReactNode }) {
-  const parts = orderedSections(edition.sections).map(({ name, block }, index) => ({
+  const parts = orderedSections(edition.sections, edition.format).map(({ name, block }, index) => ({
     name, block: block as EditionNode | undefined, id: block ? sectionId(block, index) : "leaderboard",
   }));
-  const [news, next] = parts;
+  const [news] = parts;
   const stories = news.block?.[2].find(n => typeof n !== "string" && n[1] === "cols news");
   if (news.name !== "Top news" || !stories || typeof stories === "string") throw new Error("Missing Top news");
   const [lead, ...more] = stories[2];
@@ -69,9 +73,7 @@ function ModelWatch({ edition, board, brief }: { edition: Edition; board: Board;
             <section id={id}>
               <div className={styles.frontBar} id="contents">
                 <h2>Top news</h2>
-                <a href={"#" + next.id}>Next · {next.name} →</a>
-                <details>
-                  <summary>All sections</summary>
+                <Disclosure summary="All sections">
                   <nav aria-label="In this issue">
                     {parts.map((p, j) => (
                       <a key={p.id} href={"#" + p.id}>
@@ -79,7 +81,7 @@ function ModelWatch({ edition, board, brief }: { edition: Edition; board: Board;
                       </a>
                     ))}
                   </nav>
-                </details>
+                </Disclosure>
               </div>
               <div className={styles.front}>
                 <article id="story-1">
@@ -99,7 +101,6 @@ function ModelWatch({ edition, board, brief }: { edition: Edition; board: Board;
           ) : block && renderNode(block, i, id)}
           <div className={styles.follow}>
             <a href="#contents">Back to top ↑</a>
-            {parts[i + 1] && <a href={"#" + parts[i + 1].id}>Next · {parts[i + 1].name} →</a>}
           </div>
         </Fragment>
       ))}
