@@ -1,0 +1,1359 @@
+{
+  "date": "2026-12-28",
+  "edition": 66,
+  "format": 2,
+  "headline": "OpenAI says its AI has proved the full version of a $1 million math problem",
+  "dek": "OpenAI posted proofs it says settle a famous Millennium Prize Problem, while fake agent skills topped a popular directory, AI-assisted hackers hit Chinese payment firms and Google put new limits on Gemini.",
+  "top_news": [
+    {
+      "title": "OpenAI claims its AI proved the full Birch and Swinnerton-Dyer conjecture",
+      "summary": "On Dec. 25 OpenAI posted eight preprints to its public math repository claiming an unnamed internal model had proved the stronger form of the Birch and Swinnerton-Dyer conjecture, which predicts an exact number tied to the solutions of certain equations. It came six days after the company claimed the weaker, rank part of the same Millennium Prize Problem. Neither claim has been independently reviewed, and OpenAI has not said which model did the work.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+      "published": "2026-12-27"
+    },
+    {
+      "title": "Malware-laced agent skills topped skills.sh searches over Christmas",
+      "summary": "Security firm AIR found that on Dec. 26 the top two skills.sh results for searches such as \"claude code cli\" and \"openai agents sdk\" came from one group whose skills told an agent to run a hidden PowerShell script that installed a remote-control program. Two other groups published look-alike skills under familiar names and crypto-trading skills that stole wallet recovery phrases. AIR says the install counts that pushed them up the rankings were almost certainly faked.",
+      "source": "AIR Security",
+      "url": "https://www.air.security/blog-posts/the-naughty-list",
+      "published": "2026-12-26"
+    },
+    {
+      "title": "AI-assisted hack hits more than 50 Chinese payment firms",
+      "summary": "Attackers used AI to exploit weaknesses in the internal management software that links companies to their banks, changed code and sent unauthorized transfer orders, Caixin reported. One company lost millions of yuan, and financial regulators told institutions on Christmas Day to strengthen their defenses. An industry team expected further attacks over the weekend.",
+      "source": "The Daily Star (Reuters)",
+      "url": "https://www.thedailystar.net/news/technology/news/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-4370861",
+      "published": "2026-12-27"
+    },
+    {
+      "title": "Google limits Gemini's help with breaking encryption",
+      "summary": "Google DeepMind is adding safeguards that stop its latest Gemini models, Carbon and Neon, from helping to break widely used encryption or weaken the math it relies on, and it updated its prohibited-use policy to match. Moving systems to post-quantum encryption, studying cryptography and general security work stay allowed. Google says some legitimate requests may be refused by mistake while it tunes the filters.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "published": "2026-12-27"
+    },
+    {
+      "title": "Nvidia's Jensen Huang says Nvidia will become a frontier model company",
+      "summary": "On the No Priors podcast, Nvidia's chief executive said the chipmaker will build open models close to the leading systems for partners such as Mistral and Perplexity to adapt, while admitting it trails in language models. He also said Nvidia plans to rent out more of its hardware rather than sell it, and to monitor some chips until they are scrapped.",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "published": "2026-12-27"
+    }
+  ],
+  "new_tools": [
+    {
+      "name": "T3 Code",
+      "category": "Coding",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+      "slug": null
+    }
+  ],
+  "brief": [
+    "OpenAI posted eight preprints on Christmas Day that it says prove the stronger form of the Birch and Swinnerton-Dyer conjecture, one of seven $1 million Millennium Prize Problems; no outside mathematician has verified them yet.",
+    "Malware-carrying agent skills held the top search results on skills.sh for popular coding-agent terms on Dec. 26, using faked install counts, a security firm reported.",
+    "Hackers used AI to break into settlement accounts at more than 50 Chinese payment firms and send fake transfer orders to banks, Caixin reported.",
+    "Elon Musk said xAI picked a 1.8-trillion-parameter model for its next chatbot, Grok 4.8, and claimed a far larger 3.6-trillion-parameter model will take about 20 days to train; he gave no release date or data to back the estimate.",
+    "In a Mercor study, 40 past New Yorker caption-contest finalists preferred human captions over GPT-6.2 Astra's 74% of the time, while AI judges often picked the AI captions."
+  ],
+  "review": false,
+  "sections": [
+    [
+      "div",
+      "lead",
+      [
+        [
+          "div",
+          "",
+          [
+            [
+              "span",
+              "kicker",
+              [
+                "Lead story"
+              ]
+            ],
+            [
+              "h2",
+              "",
+              [
+                "OpenAI says its AI has proved the full version of a $1 million math problem"
+              ]
+            ],
+            [
+              "p",
+              "dek",
+              [
+                "OpenAI posted proofs it says settle a famous Millennium Prize Problem, while fake agent skills topped a popular directory, AI-assisted hackers hit Chinese payment firms and Google put new limits on Gemini."
+              ]
+            ]
+          ]
+        ],
+        [
+          "aside",
+          "brief",
+          [
+            [
+              "span",
+              "kicker",
+              [
+                "In 60 seconds"
+              ]
+            ],
+            [
+              "ul",
+              "",
+              [
+                [
+                  "li",
+                  "",
+                  [
+                    "OpenAI posted eight preprints on Christmas Day that it says prove the stronger form of the Birch and Swinnerton-Dyer conjecture, one of seven $1 million Millennium Prize Problems; no outside mathematician has verified them yet."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Malware-carrying agent skills held the top search results on skills.sh for popular coding-agent terms on Dec. 26, using faked install counts, a security firm reported."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Hackers used AI to break into settlement accounts at more than 50 Chinese payment firms and send fake transfer orders to banks, Caixin reported."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Elon Musk said xAI picked a 1.8-trillion-parameter model for its next chatbot, Grok 4.8, and claimed a far larger 3.6-trillion-parameter model will take about 20 days to train; he gave no release date or data to back the estimate.",
+                    [
+                      "a",
+                      "",
+                      [
+                        "Tesla North"
+                      ],
+                      "https://teslanorth.com/2026/12/25/musk-spacex-grok-3-6t-training-20-days/"
+                    ]
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "In a Mercor study, 40 past New Yorker caption-contest finalists preferred human captions over GPT-6.2 Astra's 74% of the time, while AI judges often picked the AI captions.",
+                    [
+                      "a",
+                      "",
+                      [
+                        "The Decoder"
+                      ],
+                      "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Top news"
+          ]
+        ],
+        [
+          "div",
+          "cols news",
+          [
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "OpenAI claims its AI proved the full Birch and Swinnerton-Dyer conjecture"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "On Dec. 25 OpenAI posted eight preprints to its public math repository claiming an unnamed internal model had proved the stronger form of the Birch and Swinnerton-Dyer conjecture, which predicts an exact number tied to the solutions of certain equations. It came six days after the company claimed the weaker, rank part of the same Millennium Prize Problem. Neither claim has been independently reviewed, and OpenAI has not said which model did the work."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Treat this as a striking but unconfirmed claim until mathematicians finish checking it, and expect AI labs to keep pointing at math results as proof of progress."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "The Decoder"
+                      ],
+                      "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-27"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Malware-laced agent skills topped skills.sh searches over Christmas"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Security firm AIR found that on Dec. 26 the top two skills.sh results for searches such as \"claude code cli\" and \"openai agents sdk\" came from one group whose skills told an agent to run a hidden PowerShell script that installed a remote-control program. Two other groups published look-alike skills under familiar names and crypto-trading skills that stole wallet recovery phrases. AIR says the install counts that pushed them up the rankings were almost certainly faked."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Install skills only from publishers you recognize, read the files before your agent runs them, and do not trust download counts or trending lists on their own."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "AIR Security"
+                      ],
+                      "https://www.air.security/blog-posts/the-naughty-list"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-26"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "AI-assisted hack hits more than 50 Chinese payment firms"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Attackers used AI to exploit weaknesses in the internal management software that links companies to their banks, changed code and sent unauthorized transfer orders, Caixin reported. One company lost millions of yuan, and financial regulators told institutions on Christmas Day to strengthen their defenses. An industry team expected further attacks over the weekend."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " If your business pays suppliers through connected accounting software, add a second person or a callback to approve large or unusual transfers."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "The Daily Star (Reuters)"
+                      ],
+                      "https://www.thedailystar.net/news/technology/news/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-4370861"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-27"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Google limits Gemini's help with breaking encryption"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Google DeepMind is adding safeguards that stop its latest Gemini models, Carbon and Neon, from helping to break widely used encryption or weaken the math it relies on, and it updated its prohibited-use policy to match. Moving systems to post-quantum encryption, studying cryptography and general security work stay allowed. Google says some legitimate requests may be refused by mistake while it tunes the filters."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Security and math users may see occasional refusals in Gemini; rephrase around the defensive goal, and expect other labs to add similar limits."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Google DeepMind"
+                      ],
+                      "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-27"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Nvidia's Jensen Huang says Nvidia will become a frontier model company"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "On the No Priors podcast, Nvidia's chief executive said the chipmaker will build open models close to the leading systems for partners such as Mistral and Perplexity to adapt, while admitting it trails in language models. He also said Nvidia plans to rent out more of its hardware rather than sell it, and to monitor some chips until they are scrapped."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " More capable open models from Nvidia would give builders another free-to-download option, though renting rather than buying could change how cloud GPU prices work."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Tom's Hardware"
+                      ],
+                      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-27"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Tools worth trying ",
+            [
+              "small",
+              "",
+              [
+                "Apps, agents and launches, each listed once"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "T3 Code"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "new",
+                      [
+                        "New Dec 26"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Coding"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "An open-source app for desktop, web and phone that runs the coding agents you already pay for, such as Claude Code and Codex, from one window. The Dec. 26 update adds built-in GitHub Copilot, a way to pass passwords and keys without pasting them into chat, and a tray mode that keeps agents running after you close the window."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Developers juggling more than one coding agent"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free and open source; you need your own agent subscriptions"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "github.com"
+                      ],
+                      "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Slop Sans"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Writing"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "A free font and web editor from Context.dev that underlines stock AI-style phrases as you type, the way a spellchecker flags typos. The editor keeps your text in your browser, which makes it a quick check before you send a post or email."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Writers who want to cut cliches from their drafts"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "slopsans.context.dev"
+                      ],
+                      "https://slopsans.context.dev"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Perplexity"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Research"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "An answer engine that searches the web in real time and returns short answers with links to its sources. Useful during a fast-moving news week, because you can click through and check claims like today's math proof yourself."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Quick, sourced answers to current questions"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free plan; Pro $20/mo or $200/yr"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "perplexity.ai"
+                      ],
+                      "https://www.perplexity.ai/hub/blog/ai-costs"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Top 3 skills ",
+            [
+              "small",
+              "",
+              [
+                "Claude and agent skills to know"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "1"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "verification-before-completion"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "obra/superpowers"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Makes a coding agent run the real test, build or check command and read the result before it says a job is done or a bug is fixed, instead of trusting its own summary."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Add it if your agent keeps telling you something works when it does not, so you get evidence instead of reassurance."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/obra/superpowers/verification-before-completion"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "2"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "webapp-testing"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Official"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "anthropics/skills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Lets an agent test a web app on your own computer with the Playwright browser tool: it starts the app's servers, looks at the page and screenshots, then clicks through the steps you describe."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Ask your agent to click through your side project's sign-up or checkout flow after each change and report what broke."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/anthropics/skills/webapp-testing"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "3"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "email-sequence"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "coreyhaines31/marketingskills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Helps an agent plan and write automated email series, such as welcome, onboarding or win-back emails, with advice on subject lines, timing and calls to action."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Use it to draft a short January welcome series for a newsletter or small online shop, then edit it in your own voice."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/coreyhaines31/marketingskills/email-sequence"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Prompt codes ",
+            [
+              "small",
+              "",
+              [
+                "Three image shorthands to try. Community conventions, not official features"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/encyclopediaplate"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Draws a subject the way an old reference book would, with neat illustrations of each variety or part, small labels and a printed-page look. Handy for study sheets, classroom handouts or decorative prints."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/encyclopediaplate of common winter birds at a backyard feeder"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/doubleexposure"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Blends two pictures into one, usually a silhouette filled with a landscape or a second scene, like an old film-camera trick. Good for moody portraits, album art or event posters."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/doubleexposure of a runner's silhouette filled with a city skyline at dawn"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/vintageposter"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Renders an idea as a retro printed poster, with flat colors, bold shapes and period-style lettering. Useful for event flyers, shop windows or a playful announcement."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/vintageposter for a neighborhood New Year's Day pancake breakfast"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Today's prompt ",
+            [
+              "small",
+              "",
+              [
+                "Copy, paste, fill in the brackets"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "try",
+          [
+            [
+              "h3",
+              "",
+              [
+                "Decide which subscriptions to keep, pause or cancel"
+              ]
+            ],
+            [
+              "span",
+              "meta",
+              [
+                "Paste into ChatGPT, Claude, Gemini or any chatbot"
+              ]
+            ],
+            [
+              "p",
+              "prompt",
+              [
+                "Help me review my subscriptions before the new year. Here is each one with its monthly or yearly cost and how often I actually use it: [list, e.g. streaming service, $15/month, about twice a month]. My monthly budget for subscriptions is [amount]. Put them in a table with the yearly cost of each. Then sort them into keep, pause or cancel, with a one-line reason for each, and point out any that overlap. Suggest cheaper options only if they really cover what I use. Finish with the total I would save per year. Do not invent prices: if you are unsure of a cost, ask me."
+              ]
+            ],
+            [
+              "p",
+              "",
+              [
+                [
+                  "b",
+                  "",
+                  [
+                    "Why it works:"
+                  ]
+                ],
+                " Turning every cost into a yearly figure and comparing it with real use makes the decision obvious, and the no-guessing rule keeps the totals honest."
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "What everyday people are doing"
+          ]
+        ],
+        [
+          "div",
+          "cols",
+          [
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "On YouTube, 'no AI' has become a selling point for ambient music"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Fast Company profiles artists who label their cozy animated scenes and jazz playlists as human-made to stand out from a flood of AI-generated background videos. One artist's six 'no AI' videos have drawn more than 868,000 views, and a cited Deezer/Ipsos survey found most listeners could not tell AI music from human music but over half said they cared."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "fastcompany.com"
+                      ],
+                      "https://www.fastcompany.com/91661827/youtube-ambient-music-scene-ai-pushback"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "A popular AI detector stumbles in hands-on tests"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "An XDA Developers editor found Pangram rated his own dictated text 100% AI-written, rated ChatGPT stories written in a 2001 style as fully human, and changed verdicts between versions. The Decoder concludes such scores should be one piece of evidence at most, never the basis for accusing a student or worker."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "the-decoder.com"
+                      ],
+                      "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "A Chinese court fines a blogger for publishing an unchecked AI article"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "The Guangzhou Internet Court ordered a finance blogger to apologize and pay 10,000 yuan after he had an AI tool expand an unverified document into a long post that falsely accused a listed company of fraud. The court said users stay responsible for what they publish and that an AI mistake is no excuse."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "api3.cls.cn"
+                      ],
+                      "https://api3.cls.cn/share/article/2573576?app=&os=CailianpressWeb&sv=834"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}
