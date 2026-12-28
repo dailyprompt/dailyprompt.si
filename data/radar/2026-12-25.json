@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-25",
+  "releases": [
+    {
+      "company": "Fish Audio",
+      "released": "2026-12-24",
+      "title": "Exact pronunciation control",
+      "url": "https://docs.fish.audio/changelog"
+    }
+  ],
+  "popular": {
+    "company": "Freefall",
+    "released": "2026-12-15",
+    "title": "Control a Mac by voice with the AI model you choose",
+    "url": "https://github.com/walidboulanouar/freefall",
+    "what": "A free alternative to ChatGPT Skydive, with more than 44,000 stars on GitHub. It sees your screen, and Apple has not verified the app.",
+    "who": "Free, on Mac"
+  },
+  "ahead": [
+    {
+      "company": "ChatGPT",
+      "date": "2027-01-15",
+      "text": "the desktop app stops supporting Intel Macs.",
+      "url": "https://releasebot.io/updates/openai/chatgpt"
+    },
+    {
+      "company": "Fish Audio",
+      "date": "2026-12-31",
+      "text": "the S1 voice model is retired and requests move to S3 Pro.",
+      "url": "https://docs.fish.audio/developer-guide/getting-started/changelog.md"
+    }
+  ]
+}

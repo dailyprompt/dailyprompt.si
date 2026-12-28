@@ -54,6 +54,7 @@ const TOOL_PAGES = [
 ] as const;
 
 const PAPER_LINKS = [
+  ["Release Radar", "/radar"],
   ["AI Leaderboard", "/#leaderboard"],
   ["Archive", "/editions"],
 ] as const;

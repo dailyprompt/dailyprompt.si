@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-22",
+  "releases": [
+    {
+      "company": "Anthropic",
+      "tool": "Claude",
+      "released": "2026-12-21",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+      "what": "New models at the same price as before. Opus is for long, complex jobs and Sonnet is for everyday work.",
+      "who": "Paid plans; Sonnet is also free",
+      "top": true
+    },
+    {
+      "company": "Anthropic",
+      "tool": "Claude",
+      "released": "2026-12-21",
+      "title": "3D Builds",
+      "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+      "what": "Describe an object and get a 3D model you can print.",
+      "who": "Pro, Max and Ultra (beta)"
+    },
+    {
+      "company": "Anthropic",
+      "tool": "Claude",
+      "released": "2026-12-21",
+      "title": "Choose the model in Duet",
+      "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+    },
+    {
+      "company": "OpenAI",
+      "released": "2026-12-21",
+      "title": "GPT-Ada, through the new Voyager program",
+      "url": "https://openai.com/index/voyager/",
+      "what": "An unreleased model for hard engineering and research problems, offered to partners first.",
+      "who": "A small group of approved companies and labs"
+    },
+    {
+      "company": "OpenAI",
+      "released": "2026-12-21",
+      "title": "GPT-6.2 Cyber, for approved security teams",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    },
+    {
+      "company": "Google",
+      "tool": "Gemini",
+      "released": "2026-12-21",
+      "title": "Security checks on what AI agents do",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    },
+    {
+      "company": "Google",
+      "tool": "Antigravity",
+      "released": "2026-12-21",
+      "title": "Android and iPhone apps",
+      "url": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+      "what": "Start coding agents from your phone, follow their progress and approve their actions.",
+      "who": "Personal Google accounts; some Workspace accounts on Android"
+    },
+    {
+      "company": "Meta",
+      "tool": "Muse",
+      "released": "2026-12-21",
+      "title": "Muse Network",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+      "what": "Your Muse assistant can talk to a friend’s to settle plans. You choose what each connection can see.",
+      "who": "Everywhere Muse is available"
+    },
+    {
+      "company": "Meta",
+      "tool": "Muse",
+      "released": "2026-12-21",
+      "title": "Shared Spaces for lists and plans",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+    },
+    {
+      "company": "Mistral",
+      "released": "2026-12-21",
+      "title": "Voxtral 3.1 speech models",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+    },
+    {
+      "company": "ElevenLabs",
+      "released": "2026-12-21",
+      "title": "Lip-sync for finished videos",
+      "url": "https://elevenlabs.io/docs/changelog/2026/12/21"
+    },
+    {
+      "company": "ElevenLabs",
+      "released": "2026-12-21",
+      "title": "Voice Design v4",
+      "url": "https://elevenlabs.io/docs/changelog/2026/12/21"
+    },
+    {
+      "company": "ElevenLabs",
+      "released": "2026-12-21",
+      "title": "Dubbing v2.5, now with singing",
+      "url": "https://elevenlabs.io/docs/changelog/2026/12/21"
+    },
+    {
+      "company": "Higgsfield",
+      "released": "2026-12-21",
+      "title": "Sound effects for videos",
+      "url": "https://higgsfield.ai/creator-hub/changelog/2026-12"
+    },
+    {
+      "company": "Higgsfield",
+      "released": "2026-12-21",
+      "title": "60-second video upscaler",
+      "url": "https://higgsfield.ai/creator-hub/changelog/2026-12"
+    },
+    {
+      "company": "OpenRouter",
+      "released": "2026-12-21",
+      "title": "Verified private providers",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+    },
+    {
+      "company": "Firecrawl",
+      "released": "2026-12-21",
+      "title": "Perplexity connector",
+      "url": "https://www.firecrawl.dev/changelog/perplexity-connector"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-23",
+  "releases": [
+    {
+      "company": "Anthropic",
+      "tool": "Claude",
+      "released": "2026-12-22",
+      "title": "Projects can message each other",
+      "url": "https://claude.com/changelog/projects-can-message-each-other",
+      "what": "One project can ask another a question and bring back the answer. Claude asks permission first.",
+      "who": "Pro, Max and Ultra (beta)"
+    },
+    {
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "released": "2026-12-22",
+      "title": "Dots can take meeting notes",
+      "url": "https://releasebot.io/updates/openai/chatgpt",
+      "what": "Transcribes a meeting from your Mac’s audio and saves the notes.",
+      "who": "Business and Enterprise, on Mac"
+    },
+    {
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "released": "2026-12-22",
+      "title": "New tools for banks and investment firms",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+    },
+    {
+      "company": "xAI",
+      "tool": "Grok Bot",
+      "released": "2026-12-22",
+      "title": "Text it in iMessage, including group chats",
+      "url": "https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/",
+      "what": "Message the bot in Apple’s Messages app, or add it to a group chat to help plan and run polls.",
+      "who": "Premium, Super and Ultra plans, on iPhone"
+    },
+    {
+      "company": "Kimi",
+      "released": "2026-12-22",
+      "title": "Kimi K3.2 Flash",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "what": "A smaller model built for speed and lower cost. It can also read images and video.",
+      "who": "Kimi’s apps; Plus plans and above in Kimi Code"
+    },
+    {
+      "company": "Perplexity",
+      "released": "2026-12-22",
+      "title": "Rent a cloud GPU for bigger jobs",
+      "url": "https://www.perplexity.ai/help-center/en/articles/2026122201-add-a-gpu-in-perplexity-computer"
+    },
+    {
+      "company": "Perplexity",
+      "released": "2026-12-22",
+      "title": "A coding agent for the Mac and command line",
+      "url": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+      "what": "Works on your laptop, a server or the cloud, and lets you choose the AI model.",
+      "who": "Pro and Max"
+    },
+    {
+      "company": "Perplexity",
+      "released": "2026-12-22",
+      "title": "Edit files in Google and Microsoft apps",
+      "url": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office"
+    },
+    {
+      "company": "Obsidian",
+      "released": "2026-12-22",
+      "title": "Redesigned phone app",
+      "url": "https://obsidian.md/changelog/2026-12-22-mobile-v1.16.2/"
+    },
+    {
+      "company": "Firecrawl",
+      "released": "2026-12-22",
+      "title": "Cheaper page extraction",
+      "url": "https://www.firecrawl.dev/changelog/network-capture"
+    },
+    {
+      "company": "Exa",
+      "released": "2026-12-22",
+      "title": "Search the web as of a past date",
+      "url": "https://exa.ai/docs/search/snapshot.md"
+    },
+    {
+      "company": "Vercel",
+      "released": "2026-12-22",
+      "title": "Batch AI requests (beta)",
+      "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+    }
+  ]
+}

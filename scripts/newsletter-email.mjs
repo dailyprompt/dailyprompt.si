@@ -3,6 +3,7 @@
 import { boardTitle, orderedSections, requiredSections } from "./edition-layout.mjs";
 import { arena, boardFor, license, shortDate } from "./leaderboard.mjs";
 import { convert } from "./import-archive.mjs";
+import { radarLine } from "./radar.mjs";
 
 export const origin = "https://dailyprompt.si";
 const unsubscribe = "{{{RESEND_UNSUBSCRIBE_URL}}}";
@@ -201,7 +202,7 @@ function watchBlocks(sections, format, board, url, lead, summary) {
   });
 }
 
-export function digest(issue, date, postalAddress, board = boardFor(date)) {
+export function digest(issue, date, postalAddress, board = boardFor(date), radar = radarLine(date)) {
   const day = new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { dateStyle: "full", timeZone: "UTC" });
   const sections = publicSections(issue, date, day);
   const headline = line(issue.headline);
@@ -228,6 +229,12 @@ export function digest(issue, date, postalAddress, board = boardFor(date)) {
     ].join(""),
     text: "In 60 seconds\n" + brief.map(item => "• " + item.text).join("\n"),
   };
+  if (radar) {
+    const { intro, link, path } = radar;
+    summary.html += '<p style="margin:14px 0 0;padding:12px 16px;border:1px solid #171717"><strong style="font-family:' + display + '">Release Radar:</strong> ' +
+      escape(line(intro)) + ' <a style="' + linkStyle + '" href="' + origin + escape(path) + '">' + escape(line(link)) + '</a></p>';
+    summary.text += "\n\nRelease Radar: " + line(intro) + " " + line(link) + " (" + origin + path + ")";
+  }
   const blocks = board ? watchBlocks(sections, issue.format, board, url, lead, summary)
     : [lead, summary, ...sections.map(s => render(s, s[1] === "week" ? "Week in review" : s[2][0][2][0].trim()))];
   const jump = board ? ' · <a style="' + linkStyle + ';white-space:nowrap" href="' + url + '#leaderboard">AI Leaderboard</a>' : "";

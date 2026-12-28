@@ -1,0 +1,56 @@
+.radar { --display: var(--font-playfair), Georgia, serif; --hairline: 1px solid var(--rule); line-height: 1.65; overflow-wrap: anywhere; }
+.radar a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.radar a:hover { color: var(--hover); }
+.head { padding: 2rem 0 1.4rem; border-bottom: 1px solid; }
+.head h1 { font: 750 clamp(2.3rem, 4.7vw, 3.45rem)/1.1 var(--display); letter-spacing: -.035em; }
+.head p { font-style: italic; margin-top: .5rem; }
+.dateline { padding-top: 1.2rem; font-size: .95rem; font-style: italic; }
+.dateline b { display: block; font: 700 1.3rem/1.35 var(--display); }
+.section { margin-top: 1.5rem; border-top: 3px solid; }
+.section > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em 1em; border-bottom: 1px solid; padding: .7rem 0 .9rem; font: 730 clamp(1.55rem, 3vw, 2rem)/1.15 var(--display); letter-spacing: -.02em; }
+.section h2 small { font: italic .9rem/1.5 var(--font-baskerville), Georgia, serif; letter-spacing: normal; color: var(--muted); }
+.company { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0 1.6rem; padding: 1.1rem 0; border-bottom: var(--hairline); }
+.company h3 { font: 730 1.35rem/1.3 var(--display); letter-spacing: -.01em; }
+.release { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 13rem; gap: .3rem 1.4rem; font-size: .95rem; }
+.release + .release { margin-top: 1.2rem; }
+.release h4 { font: 700 1.14rem/1.4 var(--display); margin-bottom: .2rem; }
+.when b { display: block; font: 700 .98rem/1.6 var(--display); }
+.when time { font: .84rem/1.5 system-ui, sans-serif; color: var(--muted); }
+.who { font-size: .88rem; line-height: 1.55; }
+.who p:first-child { font-size: .69rem; letter-spacing: .13em; }
+.who a { display: inline-block; padding: 8px 0; font: .84rem/1.55 system-ui, sans-serif; }
+.who a::after { content: " ↗"; }
+.section .also { font: 730 1.22rem/1.3 var(--display); margin: 1.3rem 0 0; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 1.6rem; padding: 1rem 0 .4rem; }
+.links dt { font: 700 .95rem/1.5 var(--display); }
+.links dd { font-size: .9rem; line-height: 1.5; }
+.links dd a { display: inline-block; padding: 3px 0; }
+.earlier { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0 1.6rem; padding: 1.1rem 0; }
+.earlier + .earlier { border-top: var(--hairline); }
+.earlier h3 { font: 730 1.14rem/1.4 var(--display); text-wrap: balance; }
+.earlier .links { padding: 0; }
+.byDay { width: 100%; table-layout: fixed; margin-top: .6rem; border-collapse: collapse; font-size: .9rem; }
+.byDay thead th { font: 600 .82rem/2.4 system-ui, sans-serif; color: var(--muted); }
+.byDay th:first-child { width: 22%; text-align: left; font-weight: 400; }
+.byDay tbody tr { border-top: var(--hairline); }
+.byDay tbody :is(th, td) { height: 2.1rem; }
+.byDay td { text-align: center; }
+.byDay i { display: inline-block; width: 9px; height: 9px; margin: 0 1.5px; border-radius: 50%; background: var(--ink); }
+.quiet { padding: 1rem 0 .2rem; font-style: italic; }
+.ahead, .past { padding-top: .9rem; }
+.ahead li + li { margin-top: .5rem; }
+.past a { display: inline-block; min-height: 44px; padding: 8px 0; }
+@media (max-width: 930px) {
+  .release { grid-template-columns: 6rem minmax(0, 1fr); }
+  .who { grid-column: 2; }
+  .links { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .company, .earlier { grid-template-columns: 1fr; gap: .4rem; }
+  .release { grid-template-columns: 1fr; }
+  .who { grid-column: 1; }
+  .when { display: flex; justify-content: space-between; align-items: baseline; }
+  .byDay th:first-child { width: 29%; }
+  .byDay i { width: 6px; height: 6px; margin: 0 1px; }
+  .byDay { font-size: .8rem; }
+}

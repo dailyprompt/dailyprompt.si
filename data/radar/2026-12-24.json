@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-24",
+  "releases": [
+    {
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "released": "2026-12-23",
+      "title": "Make sounds from a text prompt",
+      "url": "https://releasebot.io/updates/openai/chatgpt",
+      "what": "Creates sound effects, background audio, music and speech for projects in Codex and Work.",
+      "who": "All paid plans, web and desktop"
+    },
+    {
+      "company": "Google",
+      "tool": "Gemini",
+      "released": "2026-12-23",
+      "title": "Gemini Helium for cyber",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+      "what": "A version of the Helium model for defending against cyberattacks.",
+      "who": "Approved organizations only"
+    },
+    {
+      "company": "Hermes Agent",
+      "released": "2026-12-23",
+      "title": "Version 1.1: faster voice and computer control",
+      "url": "https://theagentlog.com/updates/2026-12-23-hermes-agent-1-1/",
+      "what": "Spoken replies start in about one to two seconds, and it can plan several clicks at once.",
+      "who": "Free and open source"
+    },
+    {
+      "company": "Firecrawl",
+      "released": "2026-12-23",
+      "title": "Data on 75 million companies",
+      "url": "https://www.firecrawl.dev/changelog/company-data-relaunch"
+    }
+  ]
+}
