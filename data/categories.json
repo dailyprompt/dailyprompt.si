@@ -49,10 +49,10 @@
       }
     },
     "noteworthy": {
-      "tool": "cursor",
-      "date": "2026-11-30",
-      "detail": "Cursor is now Grok Build. The desktop editor and its terminal companion share the same coding agent.",
-      "source": "https://grok.com/news/cursor-is-now-grok-build"
+      "tool": "github-copilot",
+      "date": "2026-12-16",
+      "detail": "GitHub Copilot now works inside Xcode 27.3 without a beta version. Every Copilot plan is supported.",
+      "source": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
     }
   },
   {

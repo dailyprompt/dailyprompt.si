@@ -111,6 +111,27 @@
     "plan": "10 daily rewrites and suggestions on Free"
   },
   {
+    "slug": "slop-sans",
+    "name": "Slop Sans",
+    "url": "https://slopsans.context.dev/",
+    "category": "writing",
+    "use_cases": [
+      "spot ai cliches",
+      "edit ai drafts",
+      "proofread before posting"
+    ],
+    "what": "A font and browser editor that underlines stock AI-style phrases as you type.",
+    "best_for": "Cutting AI cliches",
+    "pricing": "Free",
+    "verdict": "A quick last check for a post or email. It only marks English phrases, so you still have to write the better sentence.",
+    "added": "2026-12-28",
+    "updated": "2026-12-28",
+    "source_url": "https://slopsans.context.dev/",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "The web editor is free and needs no account"
+  },
+  {
     "slug": "claude-code",
     "name": "Claude Code",
     "url": "https://claude.com/product/claude-code",
@@ -127,7 +148,7 @@
     "pricing": "Paid with Pro",
     "verdict": "Give it a failing test and a clear stopping point, then inspect every changed file.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "source_url": "https://claude.com/pricing",
     "sponsored": false,
     "sponsor_until": null,
@@ -171,7 +192,7 @@
     "pricing": "Freemium",
     "verdict": "It suits developers who want to supervise edits as they happen, but a long session can exhaust the free allowance.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "source_url": "https://grok.com/pricing",
     "sponsored": false,
     "sponsor_until": null,
@@ -265,6 +286,50 @@
     "plan": "Free for qualifying projects"
   },
   {
+    "slug": "t3-code",
+    "name": "T3 Code",
+    "url": "https://t3.codes/",
+    "category": "coding",
+    "use_cases": [
+      "run several coding agents",
+      "approve agent steps from a phone",
+      "review code changes",
+      "remote coding"
+    ],
+    "what": "Runs the coding agents already on your computer, such as Claude Code and Codex, from one desktop, web or phone app.",
+    "best_for": "Juggling coding agents",
+    "pricing": "Free",
+    "verdict": "Worth a look if you already pay for more than one coding agent. It needs at least one installed and signed in before it does anything.",
+    "added": "2026-12-28",
+    "updated": "2026-12-28",
+    "source_url": "https://github.com/pingdotgg/t3code",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free and open source. You bring your own agent subscriptions."
+  },
+  {
+    "slug": "mistral-vibe",
+    "name": "Mistral Vibe",
+    "url": "https://mistral.ai/products/vibe/",
+    "category": "coding",
+    "use_cases": [
+      "agentic coding",
+      "writing tests",
+      "coding in the terminal",
+      "web research"
+    ],
+    "what": "Combines a coding agent for the terminal, editor and web with the chat assistant formerly called Le Chat.",
+    "best_for": "Coding and chat in one plan",
+    "pricing": "Freemium",
+    "verdict": "Try the free plan on a small bug first. Its coding sessions are limited, so regular use means paying for Pro.",
+    "added": "2026-12-28",
+    "updated": "2026-12-28",
+    "source_url": "https://mistral.ai/pricing/",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free includes limited coding sessions. Pro costs $14.99 a month before tax."
+  },
+  {
     "slug": "consensus",
     "name": "Consensus",
     "url": "https://consensus.app/",
@@ -280,11 +345,11 @@
     "pricing": "Freemium",
     "verdict": "Start with a narrow question and look for differences in study populations before trusting a consensus.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "source_url": "https://help.consensus.app/en/articles/10087865-subscription-plans",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Free with a shared usage allowance"
+    "plan": "Free with a shared monthly usage allowance"
   },
   {
     "slug": "elicit",
@@ -391,11 +456,11 @@
     "pricing": "Freemium",
     "verdict": "Brush over a distracting object to remove it. Zoom in on edges and reflections before you use the edited photo.",
     "added": "2026-10-23",
-    "updated": "2026-12-22",
+    "updated": "2026-12-28",
     "source_url": "https://www.adobe.com/products/firefly/plans.html",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Free includes limited daily image and video generations on select models."
+    "plan": "Free includes limited daily image and video generations. Standard costs $9.99 a month for 2,000 credits."
   },
   {
     "slug": "canva",
@@ -862,6 +927,28 @@
     "plan": "Free plan includes two-step workflows"
   },
   {
+    "slug": "nod",
+    "name": "Nod",
+    "url": "https://nod.n8n.io/",
+    "category": "agents",
+    "use_cases": [
+      "personal ai agent",
+      "draft emails for approval",
+      "summarize reports",
+      "schedule recurring tasks"
+    ],
+    "what": "A personal agent from the n8n team that works in its own browser and workspace and asks before actions you did not request.",
+    "best_for": "Self-run personal agent",
+    "pricing": "Free",
+    "verdict": "A good fit for tinkerers who want to approve each step. It is a research preview, so start with low-stakes jobs and watch your model costs.",
+    "added": "2026-12-28",
+    "updated": "2026-12-28",
+    "source_url": "https://nod.n8n.io/",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free and open source. AI provider fees are extra."
+  },
+  {
     "slug": "chatgpt",
     "name": "ChatGPT",
     "url": "https://chatgpt.com/",
@@ -900,7 +987,7 @@
     "pricing": "Freemium",
     "verdict": "Give it a sample of your writing and ask for specific edits so the rewrite keeps your voice.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "source_url": "https://claude.com/pricing",
     "sponsored": false,
     "sponsor_until": null,
@@ -988,11 +1075,11 @@
     "pricing": "Freemium",
     "verdict": "Try a sales spreadsheet and check the totals against your original. Free includes one dashboard and one connected source. Scheduled reports require Pro or higher.",
     "added": "2026-10-23",
-    "updated": "2026-12-22",
+    "updated": "2026-12-28",
     "source_url": "https://betteranalyst.com/pricing",
     "sponsored": false,
     "sponsor_until": null,
-    "plan": "Free includes 30 welcome credits, then 6 daily from day two. That covers two messages a day on the default model."
+    "plan": "Free includes 6 credits a day, enough for two messages on the default model, plus 30 welcome credits in the first 30 days."
   },
   {
     "slug": "hex",
