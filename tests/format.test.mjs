@@ -38,6 +38,7 @@ test("In practice notes, brief links and the prompt reach the record and both em
     for (const value of wanted) for (const output of [shown, plain])
       assert.ok(output.includes(value.replace(/\s+/g, " ").trim()), "Missing: " + value.slice(0, 60));
     for (const item of doc.brief) if (item.url) assert.ok(html.includes(item.url) && text.includes(item.url));
+    for (const output of [shown, plain]) assert.ok(output.includes("Arena updated Dec 22"));
     assert.equal(plain.match(/In practice:/g).length, doc.top_news.length + doc.skills.length);
     assert.doesNotMatch(plain, /For you:|Poll of the day|Try this today/);
     assert.ok(Buffer.byteLength(html) < 85000);

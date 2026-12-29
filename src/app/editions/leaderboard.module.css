@@ -31,6 +31,11 @@
 .fine details[open] summary::after { content: " −"; }
 .fine details[open] { flex-basis: 100%; }
 .fine p { max-width: 46rem; padding-top: 10px; }
+/* Side by side, the date always sits under the title so the three charts line up. */
+@media (min-width: 931px) {
+  .category { display: block; }
+  .category time { display: block; }
+}
 @media (max-width: 930px) {
   .charts { display: block; padding: 0 0 16px; border-top: none; }
   .group { padding: 12px 0 0; border-top: 1px solid; }

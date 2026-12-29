@@ -7,12 +7,14 @@
  *
  * Add --contacts-ok when a held phone number or email address belongs to a company or public service.
  *
+ * Publishing first asks GitHub (leaderboard.yml) for that morning's Arena rankings and waits about a minute.
  * Pushing today's issue between 6 and 10 a.m. Pacific also sends the email (newsletter.yml).
  * A missed day never holds up today's issue. It is added to the website later, without an email.
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { importEdition, pacific } from "./import-archive.mjs";
 import { digest } from "./newsletter-email.mjs";
@@ -125,6 +127,35 @@ async function prepare(input, today) {
   return result;
 }
 
+// GitHub starts scheduled jobs hours late, so ask for today's rankings right before publishing.
+// They must be saved before the issue is. A failure keeps the last good rankings and never stops the issue.
+export async function refreshRankings({ saved, start, cancel, sleep = wait, tries = 12 }) {
+  try {
+    if (await saved()) return "Today's rankings were already saved.";
+    await start();
+    for (let i = 0; i < tries; i++) {
+      await sleep(5000);
+      if (await saved()) return "Saved today's rankings.";
+    }
+    // A late finish would change the page while the email job is checking it.
+    await cancel();
+    return "NOTE: today's rankings didn't arrive in time. The issue uses the last good ones.";
+  } catch (error) {
+    return "NOTE: the rankings check failed, so the issue uses the last good ones. " + error.message.split("\n")[0];
+  }
+}
+const rankingsJob = today => ({
+  saved: () => {
+    git("fetch", "origin", "main");
+    return git("ls-tree", "--name-only", "origin/main", `data/leaderboards/${today}.json`) !== "";
+  },
+  start: () => run("gh", "api", "-X", "POST", `repos/${repo}/actions/workflows/leaderboard.yml/dispatches`, "-f", "ref=main"),
+  cancel: () => {
+    const ids = api("actions/workflows/leaderboard.yml/runs?per_page=5", '.workflow_runs[] | select(.status != "completed") | .id');
+    for (const id of ids.split("\n").filter(Boolean)) run("gh", "api", "-X", "POST", `repos/${repo}/actions/runs/${id}/cancel`);
+  },
+});
+
 async function publish(input) {
   const today = pacific();
   if (git("branch", "--show-current") !== "main" || git("status", "--porcelain")) throw new Error("Publish from a clean copy of main");
@@ -135,6 +166,10 @@ async function publish(input) {
   const { today: issue, late } = await prepare(input, today);
   const queue = [...late, ...(issue ? [issue] : [])];
   if (!queue.length) return console.log("Nothing to publish.");
+  if (issue) {
+    console.log(await refreshRankings(rankingsJob(today)));
+    git("merge", "--ff-only", "origin/main");
+  }
   // Today's issue is the last commit of one push: the email job reads that commit's title.
   for (const e of queue) {
     const file = join("data/editions", e.date + ".json");

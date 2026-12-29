@@ -17,7 +17,7 @@ export function Leaderboard({ board }: { board: Board }) {
           <div className={styles.group} key={group.key}>
             <div className={styles.category}>
               <h3><a href={group.url} target="_blank" rel="noopener noreferrer">{group.title} ↗</a></h3>
-              <time dateTime={group.date}>{shortDate(group.date, group.date.slice(0, 4) !== board.checked.slice(0, 4))}</time>
+              <time dateTime={group.date}>Arena updated {shortDate(group.date, group.date.slice(0, 4) !== board.checked.slice(0, 4))}</time>
             </div>
             <ol aria-label={group.title}>
               {group.models.map(model => (
@@ -39,7 +39,7 @@ export function Leaderboard({ board }: { board: Board }) {
         <details>
           <summary>How to read the rankings</summary>
           <p>These are Arena’s overall text, text-to-image and text-to-video results. Voters compare anonymous responses to the same prompt. Compare ratings within a category. Small differences can fall within the margin of error.</p>
-          <p>Each category shows Arena’s publication date. We check every morning and keep the last complete results if a feed is unavailable. Arrows show places gained or lost since the previous check. New means a model entered the top three.</p>
+          <p>“Arena updated” is the day Arena last published that ranking, which isn’t every day. We check every morning and keep the last complete results if a feed is unavailable. Arrows show places gained or lost since the previous check. New means a model entered the top three.</p>
         </details>
       </div>
     </section>

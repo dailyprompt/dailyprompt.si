@@ -147,7 +147,7 @@ function rankings(board, url) {
   ];
   const text = [boardTitle, checked, note];
   for (const { title, date, url: source, models } of board.groups) {
-    const updated = shortDate(date, date.slice(0, 4) !== board.checked.slice(0, 4));
+    const updated = "Arena updated " + shortDate(date, date.slice(0, 4) !== board.checked.slice(0, 4));
     text.push("", title + " · " + updated + " · " + source);
     html.push('<div style="border-top:1px solid;margin-top:14px;padding:9px 0 5px"><a href="' + source +
       '" style="' + label + ';color:#161616;text-decoration:underline">' + title + ' →</a> &nbsp; <span style="' +
