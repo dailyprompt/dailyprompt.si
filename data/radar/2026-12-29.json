@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-29",
+  "releases": [
+    {
+      "company": "OpenAI",
+      "tool": "Codex",
+      "released": "2026-12-28",
+      "title": "Preview iPhone and iPad apps as you build them",
+      "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/",
+      "what": "Describe an app and try a live version beside the chat. Installing the finished app on an iPhone still takes a Mac.",
+      "who": "ChatGPT Plus, Pro and Business plans with Codex Cloud"
+    },
+    {
+      "company": "Higgsfield",
+      "released": "2026-12-28",
+      "title": "Meta’s Muse Video 2 model",
+      "url": "https://www.prnewswire.com/news-releases/higgsfield-launches-meta-muse-video-2-ai-video-with-native-audio-directed-by-image-video-and-audio-references-302975416.html",
+      "what": "Makes short videos with sound from a written description, or from your own images, clips and audio.",
+      "who": "Higgsfield users"
+    },
+    {
+      "company": "Higgsfield",
+      "released": "2026-12-26",
+      "title": "Genkai, which turns a regular video into anime",
+      "url": "https://higgsfield.ai/creator-hub/changelog/2026-12"
+    },
+    {
+      "company": "Higgsfield",
+      "released": "2026-12-26",
+      "title": "Video editing and 3D models inside Claude and ChatGPT",
+      "url": "https://higgsfield.ai/creator-hub/changelog/2026-12"
+    },
+    {
+      "company": "Hermes Agent",
+      "released": "2026-12-27",
+      "title": "Version 1.1.2: file history and group chats across computers",
+      "url": "https://freedom.tech/posts/2026-12-28-hermes-agent-1-1-2/"
+    }
+  ]
+}
