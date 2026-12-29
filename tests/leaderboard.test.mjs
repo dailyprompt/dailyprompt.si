@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { categories, selectBoard, validateBoard } from "../scripts/leaderboard.mjs";
+import { boardFor, categories, rankings, selectBoard, validateBoard } from "../scripts/leaderboard.mjs";
 import { collect } from "../scripts/refresh-leaderboard.mjs";
 import { digest } from "../scripts/newsletter-email.mjs";
 
@@ -88,4 +88,21 @@ test("both email formats preserve the approved order, all nine results and the F
     }
     assert.ok(Buffer.byteLength(msg.html) < 85000);
   }
+});
+
+test("the new sources start with their first snapshot and never compare with Arena", () => {
+  const current = load("rankings/2026-12-29.json");
+  const board = selectBoard("2026-12-29", ["2026-12-29.json"], () => current, rankings);
+  assert.equal(board.moved, "");
+  assert.ok(board.groups.every(g => g.models.every(m => m.movement === "")));
+  assert.equal(boardFor("2026-12-28").groups[0].title, "Language models");
+  assert.equal(boardFor("2026-12-29").groups[0].title, "Overall");
+  const issue = load("editions/2026-12-28.json");
+  const message = digest(issue, "2026-12-28", "Preview", board);
+  for (const output of [message.html, message.text]) {
+    for (const { url, title, source } of board.groups)
+      for (const value of [url, title, source]) assert.ok(output.includes(value), value);
+    assert.ok(!output.includes("CC BY 4.0") && !output.includes("arena.ai"));
+  }
+  assert.throws(() => validateBoard({ ...current, overall: { ...current.overall, version: "" } }, rankings));
 });

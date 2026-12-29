@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
-import { boardFor, categories, validateBoard } from "./leaderboard.mjs";
+import { arenaBoard, categories, validateBoard } from "./leaderboard.mjs";
 import { pacific } from "./import-archive.mjs";
 
 const makers = { openai: "OpenAI", google: "Google", meta: "Meta", anthropic: "Anthropic",
@@ -55,7 +55,7 @@ async function main() {
   const date = pacific();
   const folder = join(process.cwd(), "data/leaderboards");
   const file = join(folder, date + ".json");
-  const previous = boardFor();
+  const previous = arenaBoard();
   if (previous?.checked === date) return console.log("Already checked", date);
   const late = previous !== null && existsSync(join(process.cwd(), "data/editions", date + ".json"));
   const board = await collect(date, late, previous);

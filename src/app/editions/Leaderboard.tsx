@@ -1,4 +1,4 @@
-import { arena, boardFor, license, shortDate } from "../../../scripts/leaderboard.mjs";
+import { boardFor, shortDate } from "../../../scripts/leaderboard.mjs";
 import { boardTitle } from "../../../scripts/edition-layout.mjs";
 import styles from "./leaderboard.module.css";
 
@@ -11,13 +11,13 @@ export function Leaderboard({ board }: { board: Board }) {
         <h2 id="ranking-title">{boardTitle}</h2>
         <time dateTime={board.checked}>Checked {shortDate(board.checked, true)}</time>
       </div>
-      <p className={styles.line}>Ranked by people’s votes on Arena. Top three in each category.</p>
+      <p className={styles.line}>{board.line}</p>
       <div className={styles.charts}>
         {board.groups.map(group => (
           <div className={styles.group} key={group.key}>
             <div className={styles.category}>
               <h3><a href={group.url} target="_blank" rel="noopener noreferrer">{group.title} ↗</a></h3>
-              <time dateTime={group.date}>Arena updated {shortDate(group.date, group.date.slice(0, 4) !== board.checked.slice(0, 4))}</time>
+              <time dateTime={group.date}>{group.source}</time>
             </div>
             <ol aria-label={group.title}>
               {group.models.map(model => (
@@ -26,7 +26,7 @@ export function Leaderboard({ board }: { board: Board }) {
                   <span className={styles.model}>{model.name}<small>{model.maker}
                     {model.movement && <b> · {model.movement}</b>}
                   </small></span>
-                  <span className={styles.score} aria-label={"Arena rating " + model.score}>{model.score}</span>
+                  <span className={styles.score} aria-label={"Score " + model.score}>{model.score}</span>
                 </li>
               ))}
             </ol>
@@ -35,11 +35,12 @@ export function Leaderboard({ board }: { board: Board }) {
       </div>
       {board.moved && <p className={styles.moved}><b>What moved:</b> {board.moved}</p>}
       <div className={styles.fine}>
-        <div>Source: <a href={arena}>Arena</a> · <a href={license}>CC BY 4.0</a> · Ratings rounded</div>
+        <div>{board.sources.map((source, i) => (
+          <span key={source.url}>{i ? " · " : "Source: "}<a href={source.url}>{source.name}</a></span>
+        ))}{board.rounded && " · Ratings rounded"}</div>
         <details>
           <summary>How to read the rankings</summary>
-          <p>These are Arena’s overall text, text-to-image and text-to-video results. Voters compare anonymous responses to the same prompt. Compare ratings within a category. Small differences can fall within the margin of error.</p>
-          <p>“Arena updated” is the day Arena last published that ranking, which isn’t every day. We check every morning and keep the last complete results if a feed is unavailable. Arrows show places gained or lost since the previous check. New means a model entered the top three.</p>
+          {board.how.map(text => <p key={text}>{text}</p>)}
         </details>
       </div>
     </section>

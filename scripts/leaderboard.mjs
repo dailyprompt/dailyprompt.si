@@ -9,6 +9,38 @@ export const categories = [
   { key: "text_to_video", chart: "video", title: "Video generation", url: "https://arena.ai/leaderboard/video/text-to-video" },
 ];
 
+// Issues from the first data/rankings snapshot on use these sources. Earlier issues keep Arena.
+const index = "https://artificialanalysis.ai/leaderboards/models";
+const higgsfield = "https://higgsfield.ai/arena";
+export const rankings = [
+  { key: "overall", chart: "overall", title: "Overall", url: index },
+  { key: "image", chart: "image", title: "Image generation", url: higgsfield + "?board=image" },
+  { key: "video", chart: "video", title: "Video generation", url: higgsfield + "?board=video" },
+];
+
+const arenaText = {
+  rounded: true,
+  line: "Ranked by people’s votes on Arena. Top three in each category.",
+  sources: [{ name: "Arena", url: arena }, { name: "CC BY 4.0", url: license }],
+  how: [
+    "These are Arena’s overall text, text-to-image and text-to-video results. Voters compare anonymous responses to the same prompt. Compare ratings within a category. Small differences can fall within the margin of error.",
+    "“Arena updated” is the day Arena last published that ranking, which isn’t every day. We check every morning and keep the last complete results if a feed is unavailable. Arrows show places gained or lost since the previous check. New means a model entered the top three.",
+  ],
+};
+const rankingsText = {
+  rounded: false,
+  line: "Overall is ranked by test scores, image and video by people’s votes. Top three in each.",
+  sources: [
+    { name: "Artificial Analysis (Overall)", url: index },
+    { name: "Higgsfield Arena (Image and Video)", url: higgsfield },
+  ],
+  how: [
+    "Overall is the Artificial Analysis Intelligence Index, a weighted average of nine tests covering knowledge work, coding, science and general knowledge. Each model is listed once, at its highest-scoring setting, shown beside the maker.",
+    "Image and video are the overall boards on Higgsfield Arena, where people pick the better of two anonymous results. Models Higgsfield lists without a rank are left out. Small differences can fall within the margin of error.",
+    "Compare scores only within a chart. “Checked” is the day we last read the rankings. Arrows show places gained or lost since the previous check. New means a model entered the top three.",
+  ],
+};
+
 function validDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value))
     && new Date(value).toISOString().slice(0, 10) === value;
@@ -19,12 +51,14 @@ function validName(value) {
     && !/[<>{}\p{C}]/u.test(value) && !value.includes("://");
 }
 
-export function validateBoard(board) {
+export function validateBoard(board, groups = categories) {
   if (!validDate(board?.checked) || typeof board.afterPublication !== "boolean")
     throw new Error("Invalid leaderboard check date");
-  for (const { key } of categories) {
+  for (const { key } of groups) {
     const group = board[key];
     const rows = group?.models;
+    if (key === "overall" && !/^v\d+(\.\d+)*$/.test(group?.version))
+      throw new Error("Invalid index version");
     if (!validDate(group?.date) || group.date > board.checked || !Array.isArray(rows)
       || rows.length !== 3 || rows.some((row, i) => row.rank !== i + 1
         || !validName(row.name) || !validName(row.maker)
@@ -38,18 +72,26 @@ export function validateBoard(board) {
 
 // A late refresh can update the homepage but cannot rewrite a dated issue or its email.
 export function boardFor(date) {
-  const folder = join(process.cwd(), "data/leaderboards");
-  if (!existsSync(folder)) return null;
-  return selectBoard(date, readdirSync(folder), file => JSON.parse(readFileSync(join(folder, file), "utf8")));
+  return readBoard(date, "data/rankings", rankings) ?? arenaBoard(date);
 }
 
-export function selectBoard(date, names, read) {
+export function arenaBoard(date) {
+  return readBoard(date, "data/leaderboards", categories);
+}
+
+function readBoard(date, path, wanted) {
+  const folder = join(process.cwd(), path);
+  if (!existsSync(folder)) return null;
+  return selectBoard(date, readdirSync(folder), file => JSON.parse(readFileSync(join(folder, file), "utf8")), wanted);
+}
+
+export function selectBoard(date, names, read, wanted = categories) {
   const files = names.filter(name => /^\d{4}-\d\d-\d\d\.json$/.test(name)
     && (!date || name.slice(0, 10) <= date)).sort().reverse();
   const selected = [];
   for (const file of files) {
     try {
-      const board = validateBoard(read(file));
+      const board = validateBoard(read(file), wanted);
       if (file !== board.checked + ".json" || (date === board.checked && board.afterPublication)) continue;
       selected.push(board);
       if (selected.length === 2) break;
@@ -59,7 +101,7 @@ export function selectBoard(date, names, read) {
   }
   const [latest, previous] = selected;
   if (!latest) return null;
-  const groups = categories.map(category => {
+  const groups = wanted.map(category => {
     const { key } = category;
     /** @type {{ name: string, maker: string, rank: number, score: string, movement: string }[]} */
     const models = latest[key].models.map(row => {
@@ -70,9 +112,14 @@ export function selectBoard(date, names, read) {
       return { name: match?.[1] || row.name, maker: row.maker + (match ? " · " + match[2] : ""),
         score: row.score.toLocaleString("en-US"), rank: row.rank, movement };
     });
-    return { ...category, date: latest[key].date, models };
+    const { date: day, version } = latest[key];
+    const updated = shortDate(day, day.slice(0, 4) !== latest.checked.slice(0, 4));
+    const source = wanted === categories ? "Arena updated " + updated
+      : version ? "Artificial Analysis Intelligence Index " + version
+        : "Higgsfield Arena, updated " + updated;
+    return { ...category, date: day, source, models };
   });
-  return { checked: latest.checked, groups, moved: whatMoved(groups) };
+  return { checked: latest.checked, ...(wanted === categories ? arenaText : rankingsText), groups, moved: whatMoved(groups) };
 }
 
 // One or two sentences on new entries and climbs. Empty when the order held.

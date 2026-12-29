@@ -11,8 +11,9 @@ const read = async name => JSON.parse(await readFile(new URL("fixtures/" + name 
 const weekday = await read("weekday"), friday = await read("friday");
 const names = record => orderedSections(record.sections, record.format).map(p => p.name);
 const board = {
+  line: "Ranked by people’s votes on Arena.", sources: [{ name: "Arena", url: "https://arena.ai/leaderboard" }], how: [],
   checked: "2026-12-23", moved: "Example (Maker) entered the video chart at No. 2.",
-  groups: [{ title: "Video generation", date: "2026-12-22", url: "https://arena.ai/leaderboard/video/text-to-video",
+  groups: [{ title: "Video generation", date: "2026-12-22", source: "Arena updated Dec 22", url: "https://arena.ai/leaderboard/video/text-to-video",
     models: [{ name: "Example", maker: "Maker", rank: 1, score: "1,400", movement: "" }] }],
 };
 const mail = record => digest(record, record.date, "Example sender address", board);

@@ -138,7 +138,7 @@ async function verifiedDraft(resend, message, segment, from, issue) {
   requireOk(requiredSections(issue).every(title => body.includes(title)),
     "Draft is missing full issue sections.");
   if (message.html.includes("#leaderboard")) {
-    requireOk(["The AI Leaderboard", "Language models", "Image generation", "Video generation", "#leaderboard"]
+    requireOk(["The AI Leaderboard", ...boardFor(date).groups.map(group => group.title), "#leaderboard"]
       .every(label => saved.html.includes(label)), "Draft is missing the AI Leaderboard.");
   }
   requireOk(saved.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"), "Draft unsubscribe link missing.");

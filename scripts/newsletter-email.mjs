@@ -1,7 +1,7 @@
 // Generate both MIME alternatives from the same public record used by the reader.
 // The renderer emits its own email-safe markup, never source HTML or attributes.
 import { boardTitle, orderedSections, requiredSections } from "./edition-layout.mjs";
-import { arena, boardFor, license, shortDate } from "./leaderboard.mjs";
+import { boardFor, shortDate } from "./leaderboard.mjs";
 import { convert } from "./import-archive.mjs";
 import { radarLine } from "./radar.mjs";
 
@@ -138,7 +138,7 @@ function render(node, section, parent = "", index = 0) {
 }
 
 function rankings(board, url) {
-  const note = "Ranked by people’s votes on Arena. Top three in each category.";
+  const note = board.line;
   const checked = "Checked " + shortDate(board.checked, true);
   const html = [
     '<h2 style="' + heading + ';margin:30px 0 6px;border-top:3px solid #171717;padding-top:10px;font-size:26px;line-height:1.2">' + boardTitle + '</h2>',
@@ -146,8 +146,7 @@ function rankings(board, url) {
     '<p style="font-size:14px;font-style:italic;margin:6px 0 15px">' + note + '</p>',
   ];
   const text = [boardTitle, checked, note];
-  for (const { title, date, url: source, models } of board.groups) {
-    const updated = "Arena updated " + shortDate(date, date.slice(0, 4) !== board.checked.slice(0, 4));
+  for (const { title, source: updated, url: source, models } of board.groups) {
     text.push("", title + " · " + updated + " · " + source);
     html.push('<div style="border-top:1px solid;margin-top:14px;padding:9px 0 5px"><a href="' + source +
       '" style="' + label + ';color:#161616;text-decoration:underline">' + title + ' →</a> &nbsp; <span style="' +
@@ -171,10 +170,10 @@ function rankings(board, url) {
     text.push("", "What moved: " + moved);
     html.push('<p style="margin:14px 0;padding:12px;background:#f5f4ef;font-size:15px"><strong>What moved:</strong> ' + escape(moved) + '</p>');
   }
-  text.push("", "Source: Arena " + arena, "CC BY 4.0 · Ratings rounded " + license, url + "#leaderboard");
+  text.push("", ...board.sources.map(s => "Source: " + s.name + " " + s.url), ...(board.rounded ? ["Ratings rounded"] : []), url + "#leaderboard");
   html.push('<div style="font:13px/1.6 Arial,sans-serif;border-top:1px solid;padding-top:10px;color:#505050">' +
-    'Source: <a style="' + linkStyle + '" href="' + arena + '">Arena</a> · <a style="' +
-    linkStyle + '" href="' + license + '">CC BY 4.0</a> · Ratings rounded &nbsp; ' +
+    'Source: ' + board.sources.map(s => '<a style="' + linkStyle + '" href="' + s.url + '">' + s.name + '</a>').join(" · ") +
+    (board.rounded ? ' · Ratings rounded' : '') + ' &nbsp; ' +
     '<a style="' + linkStyle + '" href="' + url + '#leaderboard">View on the website →</a></div>');
   return { html: html.join(""), text: text.join("\n") };
 }
