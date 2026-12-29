@@ -1,47 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { boardFor, categories, rankings, selectBoard, validateBoard } from "../scripts/leaderboard.mjs";
-import { collect } from "../scripts/refresh-leaderboard.mjs";
+import { boardFor, categories, mergeRankings, rankings, selectBoard, validateBoard } from "../scripts/leaderboard.mjs";
 import { digest } from "../scripts/newsletter-email.mjs";
 
 const load = path => JSON.parse(readFileSync(new URL("../data/" + path, import.meta.url)));
 const seed = load("leaderboards/2026-12-21.json");
 const today = "2026-12-22";
 const saved = selectBoard(today, ["2026-12-21.json"], () => seed);
-
-function feed(change = () => {}) {
-  return async url => {
-    assert.equal(new URL(url).hostname, "datasets-server.huggingface.co");
-    const key = new URL(url).searchParams.get("config");
-    const rows = seed[key].models.map(m => ({
-      category: "overall", name: "ignored", model_name: m.name, organization: m.maker.toLowerCase(),
-      rank: m.rank, rating: m.score + 0.12, leaderboard_publish_date: seed[key].date,
-    }));
-    change(rows, key);
-    return Response.json({ rows: rows.reverse().map(row => ({ row })) });
-  };
-}
-
-test("the refresh stores only public top-three fields, in rank order", async () => {
-  const data = await collect(today, false, saved, feed(), 1);
-  assert.deepEqual(data, { ...seed, checked: today });
-});
-
-test("missing, unsafe, stale, future or duplicate results hold the entire update", async () => {
-  for (const mutation of [
-    rows => rows.pop(), rows => { rows[0].model_name = "{{bad}}"; },
-    rows => { rows[0].rating = null; }, rows => { rows[0].rank = 2; },
-    rows => { rows[1].model_name = rows[0].model_name; },
-    rows => rows.forEach(r => { r.leaderboard_publish_date = "2026-01-01"; }),
-    rows => rows.forEach(r => { r.leaderboard_publish_date = "2027-01-01"; }),
-  ]) {
-    await assert.rejects(collect(today, false, saved, feed((rows, k) => {
-      if (k === "text_to_image") mutation(rows);
-    }), 1));
-  }
-  await assert.rejects(collect(today, false, saved, async () => new Response("", {status: 503}), 1));
-});
 
 test("late checks update the home page without changing a sent issue, weekends included", () => {
   const late = structuredClone(seed);
@@ -105,4 +71,30 @@ test("the new sources start with their first snapshot and never compare with Are
     assert.ok(!output.includes("CC BY 4.0") && !output.includes("arena.ai"));
   }
   assert.throws(() => validateBoard({ ...current, overall: { ...current.overall, version: "" } }, rankings));
+});
+
+test("a morning reading replaces good charts and keeps the last good list for bad ones", () => {
+  const old = load("rankings/2026-12-29.json"), day = "2026-12-30";
+  const read = structuredClone(old);
+  for (const { key } of rankings) read[key].date = day;
+  read.overall.models[0].name = "Claude Opus 5.6 (High)";
+  const good = mergeRankings(read, old, day);
+  assert.deepEqual(good.notes, []);
+  assert.equal(good.board.video.date, day);
+  const files = { "2026-12-29.json": old, "2026-12-30.json": good.board };
+  assert.equal(selectBoard(day, Object.keys(files), f => files[f], rankings).moved, "");
+  for (const change of [
+    r => { delete r.image; }, r => { r.image.models.pop(); }, r => { r.image.models[0].score = 90000; },
+    r => { r.image.models[0].score = 5; }, r => { r.image.date = "2026-12-20"; }, r => { r.image.date = "2027-01-02"; },
+    r => { r.image.models[1].name = r.image.models[0].name + " (Pro)"; },
+    r => { r.image.models.forEach((m, i) => { m.name = "Unknown " + i; }); },
+  ]) {
+    const bad = structuredClone(read);
+    change(bad);
+    const { board, notes } = mergeRankings(bad, old, day);
+    assert.deepEqual(board.image, old.image);
+    assert.equal(board.video.date, day);
+    assert.equal(notes.length, 1);
+  }
+  for (const nothing of [null, {}, []]) assert.equal(mergeRankings(nothing, old, day).board, null);
 });

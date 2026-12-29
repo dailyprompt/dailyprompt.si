@@ -7,16 +7,16 @@
  *
  * Add --contacts-ok when a held phone number or email address belongs to a company or public service.
  *
- * Publishing first asks GitHub (leaderboard.yml) for that morning's Arena rankings and waits about a minute.
+ * --publish <folder> <rankings.json> also saves that morning's leaderboard reading. Without it, the last lists stay.
  * Pushing today's issue between 6 and 10 a.m. Pacific also sends the email (newsletter.yml).
  * A missed day never holds up today's issue. It is added to the website later, without an email.
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
-import { setTimeout as wait } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { importEdition, pacific } from "./import-archive.mjs";
+import { mergeRankings } from "./leaderboard.mjs";
 import { digest } from "./newsletter-email.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -127,36 +127,25 @@ async function prepare(input, today) {
   return result;
 }
 
-// GitHub starts scheduled jobs hours late, so ask for today's rankings right before publishing.
-// They must be saved before the issue is. A failure keeps the last good rankings and never stops the issue.
-export async function refreshRankings({ saved, start, cancel, sleep = wait, tries = 12 }) {
+// Saves this morning's leaderboard reading. A bad reading keeps the last good lists and never stops the issue.
+async function saveRankings(file, today) {
   try {
-    if (await saved()) return "Today's rankings were already saved.";
-    await start();
-    for (let i = 0; i < tries; i++) {
-      await sleep(5000);
-      if (await saved()) return "Saved today's rankings.";
-    }
-    // A late finish would change the page while the email job is checking it.
-    await cancel();
-    return "NOTE: today's rankings didn't arrive in time. The issue uses the last good ones.";
+    const folder = join(root, "data/rankings");
+    const latest = (await readdir(folder)).filter(isIssue).sort().at(-1);
+    const { board, notes } = mergeRankings(await json(file), await json(join(folder, latest)), today);
+    notes.forEach(note => console.log(note));
+    if (!board) return;
+    const path = join("data/rankings", today + ".json");
+    await writeFile(join(root, path), JSON.stringify(board, null, 2) + "\n");
+    git("add", "--", path);
+    if (git("diff", "--cached", "--name-only")) git("commit", "-m", "Update the leaderboard for " + today);
+    console.log("Saved today's leaderboard.");
   } catch (error) {
-    return "NOTE: the rankings check failed, so the issue uses the last good ones. " + error.message.split("\n")[0];
+    console.log("NOTE: the leaderboard keeps its last good lists. " + error.message.split("\n")[0]);
   }
 }
-const rankingsJob = today => ({
-  saved: () => {
-    git("fetch", "origin", "main");
-    return git("ls-tree", "--name-only", "origin/main", `data/leaderboards/${today}.json`) !== "";
-  },
-  start: () => run("gh", "api", "-X", "POST", `repos/${repo}/actions/workflows/leaderboard.yml/dispatches`, "-f", "ref=main"),
-  cancel: () => {
-    const ids = api("actions/workflows/leaderboard.yml/runs?per_page=5", '.workflow_runs[] | select(.status != "completed") | .id');
-    for (const id of ids.split("\n").filter(Boolean)) run("gh", "api", "-X", "POST", `repos/${repo}/actions/runs/${id}/cancel`);
-  },
-});
 
-async function publish(input) {
+async function publish(input, rankingsFile) {
   const today = pacific();
   if (git("branch", "--show-current") !== "main" || git("status", "--porcelain")) throw new Error("Publish from a clean copy of main");
   git("fetch", "origin", "main");
@@ -166,10 +155,7 @@ async function publish(input) {
   const { today: issue, late } = await prepare(input, today);
   const queue = [...late, ...(issue ? [issue] : [])];
   if (!queue.length) return console.log("Nothing to publish.");
-  if (issue) {
-    console.log(await refreshRankings(rankingsJob(today)));
-    git("merge", "--ff-only", "origin/main");
-  }
+  if (issue && rankingsFile) await saveRankings(rankingsFile, today);
   // Today's issue is the last commit of one push: the email job reads that commit's title.
   for (const e of queue) {
     const file = join("data/editions", e.date + ".json");
@@ -181,7 +167,7 @@ async function publish(input) {
     try { git("push", "origin", "HEAD:main"); break; }
     catch (error) {
       if (attempt === 3) throw error;
-      // The leaderboard job may have pushed first. If another publisher added the same issue, this stops with a conflict.
+      // Another job may have pushed first. If another publisher added the same issue, this stops with a conflict.
       git("fetch", "origin", "main");
       try { git("rebase", "origin/main"); }
       catch { git("rebase", "--abort"); throw new Error("Someone else changed these issues. Nothing was published"); }
@@ -219,7 +205,7 @@ async function main() {
     const { today, done } = await prepare(input, date ?? pacific());
     if (!today && !done) process.exitCode = 1;
   }
-  else if (command === "--publish" && input) await publish(input);
+  else if (command === "--publish" && input) await publish(input, date);
   else if (command === "--status") status(input ?? pacific());
   else throw new Error("Use --needed, --check <folder>, --publish <folder> or --status");
 }

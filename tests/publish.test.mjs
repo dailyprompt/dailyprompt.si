@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { neededDates, plan, privacyProblems, refreshRankings, verdict } from "../scripts/publish-issue.mjs";
+import { neededDates, plan, privacyProblems, verdict } from "../scripts/publish-issue.mjs";
 
 const doc = JSON.parse(await readFile(new URL("fixtures/weekday.json", import.meta.url), "utf8"));
 const issue = (date, edition, extra) => ({ ...structuredClone(doc), date, edition, ...extra });
@@ -68,21 +68,4 @@ test("the morning verdict needs a live page and a sent email", () => {
   assert.equal(verdict(good).ok, true);
   for (const change of [{ onMain: false, tag: false, job: "missing" }, { deploy: "failure", tag: false },
     { tag: false }, { job: "failure" }, { tag: false, job: "in_progress" }]) assert.equal(verdict({ ...good, ...change }).ok, false);
-});
-
-test("rankings are refreshed once before publishing, and a failure never stops the issue", async () => {
-  const attempt = async (arrivesAt, extra = {}) => {
-    let looks = 0;
-    const done = [];
-    const message = await refreshRankings({ saved: () => looks++ >= arrivesAt, start: () => done.push("start"),
-      cancel: () => done.push("cancel"), sleep: async () => {}, tries: 3, ...extra });
-    return [message, done];
-  };
-  assert.deepEqual(await attempt(0), ["Today's rankings were already saved.", []]);
-  assert.deepEqual(await attempt(2), ["Saved today's rankings.", ["start"]]);
-  const late = await attempt(99);
-  assert.match(late[0], /last good/);
-  assert.deepEqual(late[1], ["start", "cancel"]);
-  assert.match((await attempt(99, { start: () => { throw new Error("Refused"); } }))[0], /last good ones. Refused/);
-  assert.match((await attempt(99, { cancel: () => { throw new Error("Refused"); } }))[0], /last good/);
 });

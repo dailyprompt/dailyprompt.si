@@ -37,7 +37,7 @@ const rankingsText = {
   how: [
     "Overall is the Artificial Analysis Intelligence Index, a weighted average of nine tests covering knowledge work, coding, science and general knowledge. Each model is listed once, at its highest-scoring setting, shown beside the maker.",
     "Image and video are the overall boards on Higgsfield Arena, where people pick the better of two anonymous results. Models Higgsfield lists without a rank are left out. Small differences can fall within the margin of error.",
-    "Compare scores only within a chart. “Checked” is the day we last read the rankings. Arrows show places gained or lost since the previous check. New means a model entered the top three.",
+    "Compare scores only within a chart. The date in a chart is when Higgsfield updated it, or when we last read Artificial Analysis. Arrows show places gained or lost since the previous check. New means a model entered the top three.",
   ],
 };
 
@@ -68,6 +68,36 @@ export function validateBoard(board, groups = categories) {
       throw new Error("Invalid leaderboard for " + key);
   }
   return board;
+}
+
+const baseName = name => name.replace(/ \([^()]+\)$/, "").toLowerCase();
+
+// Turns one morning's reading into a snapshot. A chart that is missing or looks wrong keeps its last good
+// list and date. Returns no board when nothing new could be used.
+export function mergeRankings(read, previous, today) {
+  const notes = [], board = { checked: today, afterPublication: false };
+  let used = 0;
+  for (const group of rankings) {
+    const { key, title } = group, next = read?.[key], old = previous[key];
+    try {
+      if (!next) throw new Error("not read");
+      validateBoard({ checked: today, afterPublication: false, [key]: next }, [group]);
+      const [low, high] = key === "overall" ? [1, 100] : [500, 3000];
+      if (next.models.some(m => m.score < low || m.score > high)) throw new Error("a score is out of range");
+      if (new Set(next.models.map(m => baseName(m.name))).size !== 3) throw new Error("a model is listed twice");
+      if (next.date < old.date) throw new Error("older than the saved list");
+      const known = old.models.map(m => baseName(m.name));
+      if (Date.parse(today) - Date.parse(old.date) < 14 * 864e5 && !next.models.some(m => known.includes(baseName(m.name))))
+        throw new Error("all three models changed at once");
+      board[key] = { date: next.date, ...(next.version && { version: next.version }),
+        models: next.models.map(({ rank, name, maker, score }) => ({ rank, name, maker, score })) };
+      used++;
+    } catch (error) {
+      board[key] = old;
+      notes.push(`NOTE: ${title} keeps its list from ${old.date} (${error.message}).`);
+    }
+  }
+  return { board: used ? validateBoard(board, rankings) : null, notes };
 }
 
 // A late refresh can update the homepage but cannot rewrite a dated issue or its email.
@@ -101,11 +131,13 @@ export function selectBoard(date, names, read, wanted = categories) {
   }
   const [latest, previous] = selected;
   if (!latest) return null;
+  // A new setting of the same model is not a new model.
+  const same = name => wanted === categories ? name : baseName(name);
   const groups = wanted.map(category => {
     const { key } = category;
     /** @type {{ name: string, maker: string, rank: number, score: string, movement: string }[]} */
     const models = latest[key].models.map(row => {
-      const old = previous?.[key].models.find(m => m.name === row.name && m.maker === row.maker);
+      const old = previous?.[key].models.find(m => same(m.name) === same(row.name) && m.maker === row.maker);
       const change = old ? old.rank - row.rank : 0;
       const movement = !old && previous ? "New" : change > 0 ? "↑ " + change : change < 0 ? "↓ " + -change : "";
       const match = row.name.match(/^(.+) \(([^()]+)\)$/);
@@ -115,7 +147,7 @@ export function selectBoard(date, names, read, wanted = categories) {
     const { date: day, version } = latest[key];
     const updated = shortDate(day, day.slice(0, 4) !== latest.checked.slice(0, 4));
     const source = wanted === categories ? "Arena updated " + updated
-      : version ? "Artificial Analysis Intelligence Index " + version
+      : version ? `Artificial Analysis Intelligence Index ${version}, ${updated}`
         : "Higgsfield Arena, updated " + updated;
     return { ...category, date: day, source, models };
   });
