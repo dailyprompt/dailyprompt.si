@@ -330,6 +330,50 @@
     "plan": "Free includes limited coding sessions. Pro costs $14.99 a month before tax."
   },
   {
+    "slug": "google-antigravity",
+    "name": "Google Antigravity",
+    "url": "https://antigravity.google/",
+    "category": "coding",
+    "use_cases": [
+      "run coding agents in parallel",
+      "steer coding agents from a phone",
+      "review code changes",
+      "schedule coding tasks"
+    ],
+    "what": "Runs Google's coding agents side by side from a desktop app, phone, terminal or code editor.",
+    "best_for": "Running agents in parallel",
+    "pricing": "Freemium",
+    "verdict": "An easy way to try agent coding without a subscription. The pricing page gives no number for the free weekly quota, and the phone app is not offered in the EU, UK or Switzerland.",
+    "added": "2026-12-29",
+    "updated": "2026-12-29",
+    "source_url": "https://antigravity.google/pricing",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free with a basic quota that resets weekly"
+  },
+  {
+    "slug": "devin",
+    "name": "Devin",
+    "url": "https://devin.ai/",
+    "category": "coding",
+    "use_cases": [
+      "hand off coding tasks",
+      "open pull requests",
+      "review pull requests",
+      "fix bugs"
+    ],
+    "what": "Takes a coding task, works on it in the cloud or on your machine, tests the result and opens a pull request.",
+    "best_for": "Handing off coding tasks",
+    "pricing": "Freemium",
+    "verdict": "Best for well-defined tasks you can review afterward. The Free plan leaves out the cloud agent, so the main feature starts with Pro.",
+    "added": "2026-12-29",
+    "updated": "2026-12-29",
+    "source_url": "https://devin.ai/pricing",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free has a light quota without cloud agents. Pro is $20/mo."
+  },
+  {
     "slug": "consensus",
     "name": "Consensus",
     "url": "https://consensus.app/",
@@ -368,7 +412,7 @@
     "pricing": "Freemium",
     "verdict": "Useful for comparing methods across papers, provided you check extracted figures against the originals.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-29",
     "source_url": "https://elicit.com/pricing",
     "sponsored": false,
     "sponsor_until": null,
@@ -501,7 +545,7 @@
     "pricing": "Freemium",
     "verdict": "Try it to test the steps in a checkout before spending engineering time on production code.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-29",
     "source_url": "https://www.figma.com/pricing/",
     "sponsored": false,
     "sponsor_until": null,
@@ -610,7 +654,7 @@
     "pricing": "Freemium",
     "verdict": "A natural first editor for interviews, though you’ll still want to listen for awkward cuts.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-29",
     "source_url": "https://www.descript.com/tools/video-editor",
     "sponsored": false,
     "sponsor_until": null,
@@ -949,6 +993,28 @@
     "plan": "Free and open source. AI provider fees are extra."
   },
   {
+    "slug": "kalino",
+    "name": "Kalino",
+    "url": "https://heykalino.com/",
+    "category": "agents",
+    "use_cases": [
+      "control your computer by voice",
+      "fill in forms by voice",
+      "organize files",
+      "hands-free computer use"
+    ],
+    "what": "Listens while you talk and clicks, types and opens things on your computer for you.",
+    "best_for": "Hands-free computer tasks",
+    "pricing": "Free",
+    "verdict": "Interesting for tinkerers, but it first came out on December 21, 2026 and installs from a terminal. Start with low-stakes tasks and set a spending cap if you use an API key.",
+    "added": "2026-12-29",
+    "updated": "2026-12-29",
+    "source_url": "https://github.com/anycua/kalino",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free and open source. Model costs are extra."
+  },
+  {
     "slug": "chatgpt",
     "name": "ChatGPT",
     "url": "https://chatgpt.com/",
@@ -1058,6 +1124,28 @@
     "sponsored": false,
     "sponsor_until": null,
     "plan": "Trial on Free and Plus, AI included with Business"
+  },
+  {
+    "slug": "lm-studio",
+    "name": "LM Studio",
+    "url": "https://lmstudio.ai/",
+    "category": "productivity",
+    "use_cases": [
+      "run ai models offline",
+      "chat privately on your computer",
+      "ask questions about documents",
+      "serve local models to other apps"
+    ],
+    "what": "Downloads open AI models and runs them on your own computer, with a chat window that also works offline.",
+    "best_for": "Private, offline chats",
+    "pricing": "Freemium",
+    "verdict": "A solid choice for drafts and files you want to keep on your own machine. Plan on 16GB of memory, and note that Intel Macs are not supported.",
+    "added": "2026-12-29",
+    "updated": "2026-12-29",
+    "source_url": "https://lmstudio.ai/pricing",
+    "sponsored": false,
+    "sponsor_until": null,
+    "plan": "Free for local models. Hosted models from $20/mo."
   },
   {
     "slug": "better-analyst",
@@ -1185,7 +1273,7 @@
     "pricing": "Freemium",
     "verdict": "A good free choice for a full calendar if basic summaries are enough for most calls.",
     "added": "2026-10-23",
-    "updated": "2026-12-21",
+    "updated": "2026-12-29",
     "source_url": "https://help.fathom.video/en/articles/5290881",
     "sponsored": false,
     "sponsor_until": null,
