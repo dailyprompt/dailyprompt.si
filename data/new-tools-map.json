@@ -11,5 +11,6 @@
   "T3 Code": { "slug": "t3-code" },
   "Google Antigravity mobile": { "slug": "google-antigravity", "update": "Antigravity mobile" },
   "Devin for iPhone and iPad (Cognition)": { "slug": "devin", "update": "Devin for iPhone and iPad" },
-  "Kalino": { "slug": "kalino" }
+  "Kalino": { "slug": "kalino" },
+  "Codex Cloud": { "slug": "openai-codex", "update": "Codex Cloud" }
 }

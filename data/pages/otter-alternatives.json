@@ -41,7 +41,7 @@
           "fireflies-ai": {
             "text": "400 storage minutes per team and limited AI summaries",
             "source": "https://fireflies.ai/pricing",
-            "checked": "2026-12-21",
+            "checked": "2026-12-30",
             "confirmed": true
           },
           "tldv": {
@@ -226,7 +226,7 @@
         {
           "text": "400 storage minutes per team and limited AI summaries",
           "source": "https://fireflies.ai/pricing",
-          "checked": "2026-12-21",
+          "checked": "2026-12-30",
           "confirmed": true
         },
         {
