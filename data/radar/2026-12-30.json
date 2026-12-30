@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-30",
+  "releases": [
+    {
+      "company": "Meta",
+      "tool": "Stem Fission",
+      "released": "2026-12-28",
+      "title": "A free model that splits a song into separate tracks",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "what": "Separates vocals, drums, bass and everything else in a recording. A companion model removes echo from vocals.",
+      "who": "Free and open source; runs on a PC with a 4 to 7 GB graphics card"
+    },
+    {
+      "company": "xAI",
+      "tool": "Grok Build",
+      "released": "2026-12-23",
+      "title": "Computer control on Windows, and five new languages",
+      "url": "https://grok.com/product/build/changelog",
+      "what": "Agents can see and use Windows apps from a chat. The desktop app adds Italian, Dutch, Russian, Turkish and Traditional Chinese.",
+      "who": "People using the Grok Build desktop app"
+    },
+    {
+      "company": "Ant Group",
+      "released": "2026-12-28",
+      "title": "LLaDA3.0-Live, an open voice model you can interrupt",
+      "url": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"
+    },
+    {
+      "company": "Sand AI",
+      "released": "2026-12-28",
+      "title": "MAGI-2, a downloadable model that makes video with sound",
+      "url": "https://ai.info/news/sand-ai-magi-2-open-weights-release"
+    },
+    {
+      "company": "Firecrawl",
+      "released": "2026-12-28",
+      "title": "People search inside ChatGPT and Claude",
+      "url": "https://www.firecrawl.dev/changelog.md"
+    },
+    {
+      "company": "OpenCode",
+      "released": "2026-12-29",
+      "title": "Version 2.7 of the open-source coding agent",
+      "url": "https://tesseract.dev/reports/coding-agents/opencode/2.7.0/"
+    }
+  ]
+}
