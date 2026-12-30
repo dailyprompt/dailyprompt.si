@@ -1,0 +1,1380 @@
+{
+  "date": "2026-12-30",
+  "edition": 68,
+  "format": 2,
+  "headline": "Google says a hacker copied code from two Gemini models over Christmas",
+  "dek": "An attacker used an employee credential to copy Gemini model code from a Google test system, five AI chiefs were called to testify in February, Wyoming declared a cyber emergency and Codex can now preview iPhone apps in a browser.",
+  "top_news": [
+    {
+      "title": "Google says a hacker copied code from two Gemini models",
+      "summary": "Google says an attacker broke into a standalone cloud testing environment on Dec. 24 and 25 and took copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, using a weakness involving an employee credential. Google says it found no sign of model tampering, insider help, or access to customer, user or training data, and no sign that unreleased models were reached. It has shut off the access and is working with law enforcement; its post does not say whether model weights were among the code taken.",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "published": "2026-12-29"
+    },
+    {
+      "title": "Five AI chiefs called to testify before the House on Feb. 9",
+      "summary": "Frank Pallone, who takes over the House Energy and Commerce Committee in January, announced a hearing with Dario Amodei (Anthropic), Sundar Pichai (Google), Mark Zuckerberg (Meta), Sam Altman (OpenAI) and Elon Musk (SpaceX). It is tied to a House Democratic proposal that would require government review before frontier models launch, independent audits, incident reporting and the power to pause risky models. Whether any of it becomes law depends on the new Congress.",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/pallone-schedules-house-hearing-with-five-frontier-ai-ceos/",
+      "published": "2026-12-29"
+    },
+    {
+      "title": "Wyoming declares an emergency after AI-assisted cyberattacks",
+      "summary": "Wyoming's governor signed an emergency order after a run of attacks on state government systems, letting the state call up National Guard members for cybersecurity work. Personal information about state employees and members of the public was taken, and officials do not yet know how much. The state's chief information officer said AI helped the attackers in the Dec. 20 and Dec. 25 attacks, citing their speed.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/wyoming-cyberattacks-state-of-emergency-national-guard",
+      "published": "2026-12-29"
+    },
+    {
+      "title": "Codex can now show a live preview of an iPhone app in your browser",
+      "summary": "OpenAI added live iPhone and iPad app previews to Codex Cloud for ChatGPT Plus, Pro and Business users who have Codex Cloud access. You describe an app, try it in a preview next to the chat, and ask for changes, all without setting up Xcode. The preview supports only part of Apple's SwiftUI, and you still need a Mac with Xcode to build, sign and install the real app.",
+      "source": "9to5Mac",
+      "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+      "published": "2026-12-28"
+    },
+    {
+      "title": "Sand AI publishes weights for MAGI-2, a video model that makes sound too",
+      "summary": "Sand AI released the weights and inference code for MAGI-2, which generates video and matching stereo audio in one pass from text, a first frame or reference clips. It is a very large model (482 billion parameters, about 27 billion used at a time) and needs eight high-memory data center GPUs to run at full size. The license is free for non-commercial use only; any commercial use, even testing inside a company, needs a separate agreement.",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "published": "2026-12-28"
+    }
+  ],
+  "new_tools": [
+    {
+      "name": "Codex Cloud",
+      "category": "Coding",
+      "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+      "slug": null
+    },
+    {
+      "name": "MAGI-2",
+      "category": "Video",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "slug": null
+    }
+  ],
+  "brief": [
+    "Google says an attacker used a weakness involving an employee credential to copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon out of a cloud test system on Dec. 24 and 25; it found no sign that customer, user or training data was touched.",
+    "Incoming House Energy and Commerce chair Frank Pallone says the heads of Anthropic, Google, Meta, OpenAI and SpaceX will testify on AI safety at a hearing on Feb. 9, 2027.",
+    "Seven current and former OpenAI and Anthropic researchers said in sworn statements, gathered for a lawsuit by four US states, that their companies lowered safety standards to ship products; both companies dispute the claims.",
+    "Investors expect AI to get cheaper to use but costlier to build in 2027; one data point: token use rose 89% since summer while spending on tokens stayed flat.",
+    "Chinese AI lab MiniMax says AI-run attack drills got deep into its own network, so it rebuilt its systems and now suggests decoy systems loaded with time-wasting programs to slow AI attackers."
+  ],
+  "review": false,
+  "sections": [
+    [
+      "div",
+      "lead",
+      [
+        [
+          "div",
+          "",
+          [
+            [
+              "span",
+              "kicker",
+              [
+                "Lead story"
+              ]
+            ],
+            [
+              "h2",
+              "",
+              [
+                "Google says a hacker copied code from two Gemini models over Christmas"
+              ]
+            ],
+            [
+              "p",
+              "dek",
+              [
+                "An attacker used an employee credential to copy Gemini model code from a Google test system, five AI chiefs were called to testify in February, Wyoming declared a cyber emergency and Codex can now preview iPhone apps in a browser."
+              ]
+            ]
+          ]
+        ],
+        [
+          "aside",
+          "brief",
+          [
+            [
+              "span",
+              "kicker",
+              [
+                "In 60 seconds"
+              ]
+            ],
+            [
+              "ul",
+              "",
+              [
+                [
+                  "li",
+                  "",
+                  [
+                    "Google says an attacker used a weakness involving an employee credential to copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon out of a cloud test system on Dec. 24 and 25; it found no sign that customer, user or training data was touched."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Incoming House Energy and Commerce chair Frank Pallone says the heads of Anthropic, Google, Meta, OpenAI and SpaceX will testify on AI safety at a hearing on Feb. 9, 2027."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Seven current and former OpenAI and Anthropic researchers said in sworn statements, gathered for a lawsuit by four US states, that their companies lowered safety standards to ship products; both companies dispute the claims.",
+                    [
+                      "a",
+                      "",
+                      [
+                        "PYMNTS"
+                      ],
+                      "https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/"
+                    ]
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Investors expect AI to get cheaper to use but costlier to build in 2027; one data point: token use rose 89% since summer while spending on tokens stayed flat.",
+                    [
+                      "a",
+                      "",
+                      [
+                        "TechCrunch"
+                      ],
+                      "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+                    ]
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Chinese AI lab MiniMax says AI-run attack drills got deep into its own network, so it rebuilt its systems and now suggests decoy systems loaded with time-wasting programs to slow AI attackers.",
+                    [
+                      "a",
+                      "",
+                      [
+                        "The Next Web"
+                      ],
+                      "https://thenextweb.com/news/minimax-cybersecurity-ai-attacks-tests-tetris-honeypot"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Top news"
+          ]
+        ],
+        [
+          "div",
+          "cols news",
+          [
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Google says a hacker copied code from two Gemini models"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Google says an attacker broke into a standalone cloud testing environment on Dec. 24 and 25 and took copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, using a weakness involving an employee credential. Google says it found no sign of model tampering, insider help, or access to customer, user or training data, and no sign that unreleased models were reached. It has shut off the access and is working with law enforcement; its post does not say whether model weights were among the code taken."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Nothing changes for everyday Gemini users, but if you build on AI services, treat staff logins to test systems as seriously as production ones."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Google"
+                      ],
+                      "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-29"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Five AI chiefs called to testify before the House on Feb. 9"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Frank Pallone, who takes over the House Energy and Commerce Committee in January, announced a hearing with Dario Amodei (Anthropic), Sundar Pichai (Google), Mark Zuckerberg (Meta), Sam Altman (OpenAI) and Elon Musk (SpaceX). It is tied to a House Democratic proposal that would require government review before frontier models launch, independent audits, incident reporting and the power to pause risky models. Whether any of it becomes law depends on the new Congress."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Expect a month of debate about testing and disclosure rules; nothing changes for users until a bill actually passes."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Unite.AI"
+                      ],
+                      "https://www.unite.ai/pallone-schedules-house-hearing-with-five-frontier-ai-ceos/"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-29"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Wyoming declares an emergency after AI-assisted cyberattacks"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Wyoming's governor signed an emergency order after a run of attacks on state government systems, letting the state call up National Guard members for cybersecurity work. Personal information about state employees and members of the public was taken, and officials do not yet know how much. The state's chief information officer said AI helped the attackers in the Dec. 20 and Dec. 25 attacks, citing their speed."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " If you have dealt with Wyoming state agencies, watch for official breach notices and be wary of messages that claim to come from the state."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "The Next Web"
+                      ],
+                      "https://thenextweb.com/news/wyoming-cyberattacks-state-of-emergency-national-guard"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-29"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Codex can now show a live preview of an iPhone app in your browser"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "OpenAI added live iPhone and iPad app previews to Codex Cloud for ChatGPT Plus, Pro and Business users who have Codex Cloud access. You describe an app, try it in a preview next to the chat, and ask for changes, all without setting up Xcode. The preview supports only part of Apple's SwiftUI, and you still need a Mac with Xcode to build, sign and install the real app."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " You can test an app idea from your phone before deciding whether it is worth building properly on a Mac."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "9to5Mac"
+                      ],
+                      "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-28"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Sand AI publishes weights for MAGI-2, a video model that makes sound too"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Sand AI released the weights and inference code for MAGI-2, which generates video and matching stereo audio in one pass from text, a first frame or reference clips. It is a very large model (482 billion parameters, about 27 billion used at a time) and needs eight high-memory data center GPUs to run at full size. The license is free for non-commercial use only; any commercial use, even testing inside a company, needs a separate agreement."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Hobbyists and researchers can study or run it on rented hardware, but businesses should read the license before trying it."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Hugging Face"
+                      ],
+                      "https://huggingface.co/sand-ai/MAGI-2"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-28"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Tools worth trying ",
+            [
+              "small",
+              "",
+              [
+                "Apps, agents and launches, each listed once"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Codex Cloud"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "new",
+                      [
+                        "New Dec 28"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Coding"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "OpenAI's coding agent running on OpenAI's own computers, so you can start and check tasks from desktop, web or the ChatGPT phone app. Since Dec. 28 it can show a working preview of an iPhone or iPad app in the browser as it builds."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Trying out app ideas from a phone without setting up developer tools"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Included with ChatGPT Plus, Pro and Business plans"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "help.openai.com"
+                      ],
+                      "https://help.openai.com/en/articles/20001545-using-codex-cloud"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "MAGI-2"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "new",
+                      [
+                        "New Dec 28"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Video"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "An open-weight model from Sand AI that creates short videos with matching sound from a text prompt, a first frame or reference clips. Weights were posted on Dec. 28; running it at full size needs serious data center hardware."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Researchers and hobbyists experimenting with open video generation"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free for non-commercial use; commercial use needs a separate license"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "huggingface.co"
+                      ],
+                      "https://huggingface.co/sand-ai/MAGI-2"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Otter.ai"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Writing"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "A meeting assistant that records and transcribes calls and writes summaries you can search and ask questions about. Worth a look with care this week: its CEO told Fortune assistants like it will eventually record most of the workday, and a privacy lawsuit over recording without consent is still going."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "People who need searchable notes from frequent meetings"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free plan (300 minutes/mo); Pro from $8.33/mo billed yearly"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "otter.ai"
+                      ],
+                      "https://otter.ai/pricing"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Top 3 skills ",
+            [
+              "small",
+              "",
+              [
+                "Claude and agent skills to know"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "1"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "decision-mapping"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "mattpocock/skills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Turns a loose idea that will take several agent sessions into a short decision map: one section per open question, which you work through one at a time by prototyping, research or questioning, with links to whatever each step produced."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Use it for a January project, like planning a move or a side app, so each chat picks up where the last one ended instead of starting over."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/mattpocock/skills/decision-mapping"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "2"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "onboarding-cro"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "coreyhaines31/marketingskills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Helps an agent improve what happens right after someone signs up: it defines the moment a user first gets value, finds where people drop off, and drafts checklists, empty-screen text and follow-up emails."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Point it at your newsletter or small app's sign-up flow to find the step where new users give up."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/coreyhaines31/marketingskills/onboarding-cro"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "3"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "zoom-out"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "mattpocock/skills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Tells a coding agent to step back one level when you are lost in unfamiliar code and map the relevant parts, what they depend on and what calls them, in the project's own terms."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Ask for it before changing an inherited or vibe-coded project so you understand what a fix might break."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/mattpocock/skills/zoom-out"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Prompt codes ",
+            [
+              "small",
+              "",
+              [
+                "Three image shorthands to try. Community conventions, not official features"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/lifecycle"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Draws a subject as a loop of stages with arrows from one phase to the next, from start to finish and back again. Handy for school projects, product explainers or showing how something gets made and reused."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/lifecycle of a glass bottle from sand to recycling bin"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/splitlight"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Lights a portrait from one side so exactly half the face is bright and half falls into shadow, giving a moody, dramatic look. Good for book covers, band photos or a bold profile picture."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/splitlight portrait of a jazz musician holding a trumpet"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/solarpunk"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Reimagines a scene as a hopeful, green future with plants on buildings, solar panels and bright natural light. Useful for community project posters, climate talks or imagining how your street could look."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/solarpunk version of a busy downtown bus stop"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Today's prompt ",
+            [
+              "small",
+              "",
+              [
+                "Copy, paste, fill in the brackets"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "try",
+          [
+            [
+              "h3",
+              "",
+              [
+                "Split household chores fairly for the new year"
+              ]
+            ],
+            [
+              "span",
+              "meta",
+              [
+                "Paste into ChatGPT, Claude, Gemini or any chatbot"
+              ]
+            ],
+            [
+              "p",
+              "prompt",
+              [
+                "Help my household share chores more fairly starting in January. Who lives here: [names, ages and rough weekly schedules]. Chores that need doing: [list, with how often]. Things people dislike or can't do: [notes]. First, estimate the weekly minutes for each chore and show the current split if I describe it: [who does what now]. Then propose a weekly rotation that balances time, not just the number of tasks, and gives younger people age-appropriate jobs. Put it in a simple table we can print, and suggest one rule for swapping chores when someone is busy."
+              ]
+            ],
+            [
+              "p",
+              "",
+              [
+                [
+                  "b",
+                  "",
+                  [
+                    "Why it works:"
+                  ]
+                ],
+                " Counting minutes instead of tasks makes the split visibly fair, which makes it easier for everyone to agree to."
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "What everyday people are doing"
+          ]
+        ],
+        [
+          "div",
+          "cols",
+          [
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Bakers say customers now bring impossible AI cake designs"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Cake makers in Australia, the US and the UK say many of the photos customers bring are now AI images showing cakes that glow from inside, defy gravity or have moving parts. One Ohio baker was asked for a 12-part lit music box cake on a $75 budget, and a New York baker now shows 'AI versus actual' comparisons so clients know what is possible."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "archyde.com"
+                      ],
+                      "https://www.archyde.com/bakers-worldwide-report-cake-design-stress-impossible-briefs/"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "A UK jobs site says graduate listings have fallen nearly 80% in four years"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Recruiter Reed advertised 40,000 graduate jobs in 2026, down from 180,000 four years earlier, and its chairman blames AI for hitting entry-level work first, along with higher employer taxes. Other data is mixed: an employers' group found graduate hiring rose 4% this year and pointed to economic uncertainty rather than AI."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "thenextweb.com"
+                      ],
+                      "https://thenextweb.com/news/ai-uk-jobs-reed-graduate-ads-fall-40000"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "An AI companion app pulled by Apple is reportedly now worth over $1 billion"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Tipsy Chat, where users chat with AI characters in romance storylines, raised about $30 million at a valuation above $1 billion, Bloomberg reported. Apple removed it from the App Store in October over sexually suggestive content, but it still runs on Google Play and the web and had about 2.6 million monthly mobile users in September, by Sensor Tower estimates."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "thenextweb.com"
+                      ],
+                      "https://thenextweb.com/news/tipsy-chat-valuation-1b-ai-companion-app-apple-removed"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}
