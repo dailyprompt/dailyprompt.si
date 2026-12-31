@@ -1,0 +1,1364 @@
+{
+  "date": "2026-12-31",
+  "edition": 69,
+  "format": 2,
+  "headline": "Anthropic says it fended off hackers around the time of Google's Gemini code theft",
+  "dek": "Anthropic says it blocked break-in attempts as Google confirmed stolen Gemini code, South Korea lets call centers hang up on pushy AI callers, India steers officials to home-grown models and 1X ships its first home robots.",
+  "top_news": [
+    {
+      "title": "Anthropic fended off break-in attempts as Google lost Gemini code",
+      "summary": "Reuters reported on Dec. 30 that Anthropic detected and stopped attempts to break into its systems around the time an attacker copied code from two Gemini models out of a Google test system on Dec. 24 and 25. A source said nothing was stolen and there was no impact on Anthropic's code, customer or staff data, models or model weights; Reuters could not tell whether the same attacker was behind both. CEO Dario Amodei wrote on X that Anthropic avoided being compromised partly by luck and called for much bigger security spending across the industry, even if it slows model development.",
+      "source": "Reuters",
+      "url": "https://www.newsbreak.com/reuters-555486/5099373693908-exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says",
+      "published": "2026-12-30"
+    },
+    {
+      "title": "South Korea lets public call centers hang up on pushy AI callers",
+      "summary": "South Korea's interior, labor and science ministries issued emergency guidelines on Dec. 30 for calls placed by AI assistants on people's behalf. Public call-center staff may end a call if the AI does not identify itself, calls three or more times on the same topic, runs too long or uses abusive language. Developers are asked to make their agents say they are AI and hang up when declined, and users are asked to state their purpose and speak directly when identity checks are needed.",
+      "source": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/southkorea/others/20261230/korea-crafts-guidelines-to-protect-public-call-center-workers-from-disruptive-ai-callers",
+      "published": "2026-12-30"
+    },
+    {
+      "title": "India tells officials to keep sensitive files off unapproved AI tools",
+      "summary": "In a written reply to parliament on Dec. 30, India's IT ministry said officials using AI tools are bound by the Official Secrets Act and must not upload confidential government material to unapproved external platforms, warning that foreign models such as ChatGPT and Claude could expose data beyond government control. It did not announce a blanket ban. Instead it pointed departments to open-weight models from Soket AI, Sarvam AI, BharatGen, Chariot, ZenteiQ and Gnani AI that can run on secure government networks for drafting, summaries and translation.",
+      "source": "Business Standard",
+      "url": "https://www.business-standard.com/amp/india-news/govt-warns-officials-against-sharing-sensitive-data-with-foreign-ai-models-126123100125_1.html",
+      "published": "2026-12-31"
+    },
+    {
+      "title": "Alibaba releases Qwen-Audio-4 models for live talk and speech",
+      "summary": "Alibaba launched three Qwen-Audio-4 voice models on Dec. 30: Live, which can listen and speak at the same time and start or change coding tasks by voice; TTS, which reads text aloud and clones voices in 138 languages and 24 dialects; and ASR, which transcribes 153 languages and separates speakers. All three are offered through Alibaba's Qwen API platform, with Live priced from 0.18 yuan a minute. The benchmark wins are Alibaba's own claims, and part of the training ran on Alibaba's in-house Zhenwu chip.",
+      "source": "IT Home",
+      "url": "https://www.ithome.com/1/049/674.htm",
+      "published": "2026-12-30"
+    },
+    {
+      "title": "1X ships its first NEO home robots, only to friends and family",
+      "summary": "In a Dec. 29 letter, 1X founder Bernt Børnich said the first NEO humanoid robots have shipped to pre-order holders who are friends and family of the team, starting in the San Francisco Bay Area; the company did not say how many. Developers who also pass an application get units from 2027, starting in the Bay Area and then Los Angeles, and there is no timeline yet for everyone else. Deposits stay fully refundable until a buyer's unit is ready.",
+      "source": "1X",
+      "url": "https://www.1x.tech/discover/1x-2026-update",
+      "published": "2026-12-29"
+    }
+  ],
+  "new_tools": [
+    {
+      "name": "MiniCPM-o 5.5",
+      "category": "Assistant",
+      "url": "https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5",
+      "slug": null
+    },
+    {
+      "name": "Pixelcut Background Remover v4",
+      "category": "Design",
+      "url": "https://www.prnewswire.com/news-releases/pixelcut-launches-background-remover-v4-and-cuts-api-pricing-by-60-302976635.html",
+      "slug": null
+    }
+  ],
+  "brief": [
+    "Anthropic detected and blocked break-in attempts around the time an attacker copied Gemini model code from Google, and its CEO urged the whole industry to spend far more on security.",
+    "South Korea issued emergency rules letting public call-center staff end calls from AI assistants that hide what they are, keep calling back or turn abusive.",
+    "India told officials that confidential files must stay off unapproved AI platforms and pointed them to Indian open-weight models they can run on government networks.",
+    "1X delivered its first NEO home robots, but only to friends and family of staff in the San Francisco Bay Area; other buyers have no delivery date yet.",
+    "Anthropic removed a fraud-prevention test from Claude Desktop that checked device details such as hardware IDs, VPN use and antivirus status on fewer than 10% of personal accounts from Dec. 15 to 27. It says the test never read chats, it is deleting the data, and users should update the app to remove the code."
+  ],
+  "review": false,
+  "sections": [
+    [
+      "div",
+      "lead",
+      [
+        [
+          "div",
+          "",
+          [
+            [
+              "span",
+              "kicker",
+              [
+                "Lead story"
+              ]
+            ],
+            [
+              "h2",
+              "",
+              [
+                "Anthropic says it fended off hackers around the time of Google's Gemini code theft"
+              ]
+            ],
+            [
+              "p",
+              "dek",
+              [
+                "Anthropic says it blocked break-in attempts as Google confirmed stolen Gemini code, South Korea lets call centers hang up on pushy AI callers, India steers officials to home-grown models and 1X ships its first home robots."
+              ]
+            ]
+          ]
+        ],
+        [
+          "aside",
+          "brief",
+          [
+            [
+              "span",
+              "kicker",
+              [
+                "In 60 seconds"
+              ]
+            ],
+            [
+              "ul",
+              "",
+              [
+                [
+                  "li",
+                  "",
+                  [
+                    "Anthropic detected and blocked break-in attempts around the time an attacker copied Gemini model code from Google, and its CEO urged the whole industry to spend far more on security."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "South Korea issued emergency rules letting public call-center staff end calls from AI assistants that hide what they are, keep calling back or turn abusive."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "India told officials that confidential files must stay off unapproved AI platforms and pointed them to Indian open-weight models they can run on government networks."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "1X delivered its first NEO home robots, but only to friends and family of staff in the San Francisco Bay Area; other buyers have no delivery date yet."
+                  ]
+                ],
+                [
+                  "li",
+                  "",
+                  [
+                    "Anthropic removed a fraud-prevention test from Claude Desktop that checked device details such as hardware IDs, VPN use and antivirus status on fewer than 10% of personal accounts from Dec. 15 to 27. It says the test never read chats, it is deleting the data, and users should update the app to remove the code.",
+                    [
+                      "a",
+                      "",
+                      [
+                        "Claude Help Center"
+                      ],
+                      "https://support.claude.com/en/articles/19289096"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Top news"
+          ]
+        ],
+        [
+          "div",
+          "cols news",
+          [
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Anthropic fended off break-in attempts as Google lost Gemini code"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Reuters reported on Dec. 30 that Anthropic detected and stopped attempts to break into its systems around the time an attacker copied code from two Gemini models out of a Google test system on Dec. 24 and 25. A source said nothing was stolen and there was no impact on Anthropic's code, customer or staff data, models or model weights; Reuters could not tell whether the same attacker was behind both. CEO Dario Amodei wrote on X that Anthropic avoided being compromised partly by luck and called for much bigger security spending across the industry, even if it slows model development."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Expect AI companies to tighten security in the new year; on your side, use a unique password and two-step sign-in for every AI account you rely on."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Reuters"
+                      ],
+                      "https://www.newsbreak.com/reuters-555486/5099373693908-exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-30"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "South Korea lets public call centers hang up on pushy AI callers"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "South Korea's interior, labor and science ministries issued emergency guidelines on Dec. 30 for calls placed by AI assistants on people's behalf. Public call-center staff may end a call if the AI does not identify itself, calls three or more times on the same topic, runs too long or uses abusive language. Developers are asked to make their agents say they are AI and hang up when declined, and users are asked to state their purpose and speak directly when identity checks are needed."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " If you let an AI agent make calls for you, set it to say up front that it is an AI and who it calls for, and plan to step in yourself for anything that needs ID."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "The Korea Times"
+                      ],
+                      "https://www.koreatimes.co.kr/southkorea/others/20261230/korea-crafts-guidelines-to-protect-public-call-center-workers-from-disruptive-ai-callers"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-30"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "India tells officials to keep sensitive files off unapproved AI tools"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "In a written reply to parliament on Dec. 30, India's IT ministry said officials using AI tools are bound by the Official Secrets Act and must not upload confidential government material to unapproved external platforms, warning that foreign models such as ChatGPT and Claude could expose data beyond government control. It did not announce a blanket ban. Instead it pointed departments to open-weight models from Soket AI, Sarvam AI, BharatGen, Chariot, ZenteiQ and Gnani AI that can run on secure government networks for drafting, summaries and translation."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Before pasting anything confidential into a chatbot at work, check which AI tools your employer has approved; a company-hosted model may be the only safe option."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Business Standard"
+                      ],
+                      "https://www.business-standard.com/amp/india-news/govt-warns-officials-against-sharing-sensitive-data-with-foreign-ai-models-126123100125_1.html"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-31"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Alibaba releases Qwen-Audio-4 models for live talk and speech"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Alibaba launched three Qwen-Audio-4 voice models on Dec. 30: Live, which can listen and speak at the same time and start or change coding tasks by voice; TTS, which reads text aloud and clones voices in 138 languages and 24 dialects; and ASR, which transcribes 153 languages and separates speakers. All three are offered through Alibaba's Qwen API platform, with Live priced from 0.18 yuan a minute. The benchmark wins are Alibaba's own claims, and part of the training ran on Alibaba's in-house Zhenwu chip."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Voice assistants and read-aloud tools keep getting cheaper and more multilingual; builders should check regional availability and test accuracy themselves before switching."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "IT Home"
+                      ],
+                      "https://www.ithome.com/1/049/674.htm"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-30"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "1X ships its first NEO home robots, only to friends and family"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "In a Dec. 29 letter, 1X founder Bernt Børnich said the first NEO humanoid robots have shipped to pre-order holders who are friends and family of the team, starting in the San Francisco Bay Area; the company did not say how many. Developers who also pass an application get units from 2027, starting in the Bay Area and then Los Angeles, and there is no timeline yet for everyone else. Deposits stay fully refundable until a buyer's unit is ready."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " If you pre-ordered the $20,000 robot, don't plan around a 2027 delivery yet; you can still cancel for a refund until your unit is ready."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "1X"
+                      ],
+                      "https://www.1x.tech/discover/1x-2026-update"
+                    ],
+                    [
+                      "span",
+                      "",
+                      [
+                        "2026-12-29"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Tools worth trying ",
+            [
+              "small",
+              "",
+              [
+                "Apps, agents and launches, each listed once"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "MiniCPM-o 5.5"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "new",
+                      [
+                        "New Dec 29"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Assistant"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "An open-weight model from OpenBMB that can watch, listen and talk at the same time, call tools and hand background jobs to coding agents. Weights were posted on Dec. 29 under the Apache-2.0 license, and OpenBMB says it runs in real time on an M4 iPad."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Tinkerers who want a private voice-and-video assistant on their own hardware"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free (open weights)"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "openbmb.cn"
+                      ],
+                      "https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Pixelcut Background Remover v4"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "new",
+                      [
+                        "New Dec 30"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Design"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Removes photo backgrounds with cleaner edges on hair, fur and fine details like necklace chains, on web, iOS and Android. Released Dec. 30 with web batches of up to 10,000 photos and an API price cut from $0.05 to $0.02 per image."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Online sellers cleaning up product photos in bulk"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free to try; API $0.02 per image"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "prnewswire.com"
+                      ],
+                      "https://www.prnewswire.com/news-releases/pixelcut-launches-background-remover-v4-and-cuts-api-pricing-by-60-302976635.html"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "ChatGPT desktop app"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Assistant"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "OpenAI's desktop app for Mac and Windows puts Chat, Work and Codex in one place. Worth switching now: the old app, now called ChatGPT Classic, retires on Jan. 30, 2027, and your chat history comes with you."
+                  ]
+                ],
+                [
+                  "dl",
+                  "dl",
+                  [
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Best for"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Anyone still using the old ChatGPT desktop app"
+                      ]
+                    ],
+                    [
+                      "dt",
+                      "",
+                      [
+                        "Price"
+                      ]
+                    ],
+                    [
+                      "dd",
+                      "",
+                      [
+                        "Free plan; paid plans add more usage"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "help-lb.openai.com"
+                      ],
+                      "https://help-lb.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Top 3 skills ",
+            [
+              "small",
+              "",
+              [
+                "Claude and agent skills to know"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "1"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "writing-beats"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "mattpocock/skills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Turns a file of rough notes into an article one short section at a time: it asks what readers already know, offers two or three ways to continue, writes only the one you pick, then repeats."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Use it to turn scattered notes from a project or trip into a blog post without the agent writing the whole thing in one bland pass."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://www.skills.sh/mattpocock/skills/writing-beats"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "2"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "git-guardrails-claude-code"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "mattpocock/skills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Installs a Claude Code hook that blocks risky git commands, such as push, reset --hard, clean -f and branch -D, before the agent can run them, for one project or all of them."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Add it before letting an agent work on a side project so it can't wipe uncommitted work or push code without you."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://www.skills.sh/mattpocock/skills/git-guardrails-claude-code"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "span",
+                  "num",
+                  [
+                    "3"
+                  ]
+                ],
+                [
+                  "h3",
+                  "",
+                  [
+                    "form-cro"
+                  ]
+                ],
+                [
+                  "div",
+                  "",
+                  [
+                    [
+                      "span",
+                      "chip",
+                      [
+                        "Established"
+                      ]
+                    ],
+                    [
+                      "span",
+                      "src",
+                      [
+                        "coreyhaines31/marketingskills"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Helps an agent improve contact, quote, demo-request and checkout forms: cutting needless fields, writing clearer labels and error messages, fixing mobile problems and suggesting A/B tests."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "In practice:"
+                      ]
+                    ],
+                    " Point it at the contact or order form on your small business site to find the fields you can drop."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "skills.sh"
+                      ],
+                      "https://skills.sh/coreyhaines31/marketingskills/form-cro"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Prompt codes ",
+            [
+              "small",
+              "",
+              [
+                "Three image shorthands to try. Community conventions, not official features"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "card3",
+          [
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/systemmap"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Draws how the parts of a system connect, as a labeled map with arrows showing what flows between them. Handy for explaining a home network, a water supply or how a small business runs."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/systemmap of a home solar panel setup"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/panningshot"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "A photo style where the moving subject stays sharp while the background streaks sideways, as if the camera followed it. Useful for sports, cycling or car photos that need a sense of speed."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/panningshot of a kid riding a bike down a park path"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "div",
+              "card",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "/artdeco"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Redraws a subject in 1920s Art Deco style, with bold geometric shapes, symmetry, gold accents and elegant lettering. Good for invitations, posters or menus with a vintage-glamour feel."
+                  ]
+                ],
+                [
+                  "p",
+                  "you",
+                  [
+                    [
+                      "b",
+                      "",
+                      [
+                        "Try"
+                      ]
+                    ],
+                    "/artdeco poster for a New Year's Eve dinner party"
+                  ]
+                ],
+                [
+                  "span",
+                  "src",
+                  [
+                    "Works in: Most image generators"
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "Source"
+                      ],
+                      "https://www.kymanai.com/resources/chatgpt-image-codes"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "Today's prompt ",
+            [
+              "small",
+              "",
+              [
+                "Copy, paste, fill in the brackets"
+              ]
+            ]
+          ]
+        ],
+        [
+          "div",
+          "try",
+          [
+            [
+              "h3",
+              "",
+              [
+                "Write a clear complaint that gets a company to fix a problem"
+              ]
+            ],
+            [
+              "span",
+              "meta",
+              [
+                "Paste into ChatGPT, Claude, Gemini or any chatbot"
+              ]
+            ],
+            [
+              "p",
+              "prompt",
+              [
+                "Help me write a short, firm message to [company name] about a problem. What happened: [brief description, with dates and order or account numbers]. What I've already tried: [calls, chats or emails so far]. What I want: [refund, replacement, repair or credit]. Write a version under 150 words for email or chat that states the facts in order, names the exact fix I want with a reasonable deadline, and stays polite. Then give me a two-sentence version I can read aloud on a phone call, and list any documents I should attach. Point out anything in my account of events that sounds unclear or that I should double-check."
+              ]
+            ],
+            [
+              "p",
+              "",
+              [
+                [
+                  "b",
+                  "",
+                  [
+                    "Why it works:"
+                  ]
+                ],
+                " Laying out the facts, the exact fix and a deadline makes it easy for a support agent to say yes."
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "section",
+      "sec",
+      [
+        [
+          "h2",
+          "",
+          [
+            "What everyday people are doing"
+          ]
+        ],
+        [
+          "div",
+          "cols",
+          [
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Spotify's biggest AI music acts lost two-thirds of their listeners"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "Music site Soulless Music says the 18 biggest AI acts it tracks fell from 14.3 million combined monthly listeners on June 29 to 4.9 million on Dec. 30, a 66% drop; adding the largest act, whose numbers held up better, makes the fall about 42%. Similar-sized human acts it tracks fell a typical 19%, against 47% for AI acts. The site calls the figures rough and links the timing to autumn crackdowns on AI spam by streaming services."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "soullessmusic.com"
+                      ],
+                      "https://soullessmusic.com/articles/biggest-ai-artists-december-2026"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "One in eight UK adults would let an AI agent invest for them"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "A survey of 667 UK adults for the Financial Conduct Authority found 12% would let a personal AI agent invest £100 without approving each trade, while about half would not let one move money between their accounts. Young adults lead: 30% of 18- to 24-year-olds have used a personal AI agent, against 16% of all adults. The regulator says never share bank passwords with an agent, start small and set clear limits on what it can do."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "fca.org.uk"
+                      ],
+                      "https://fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "article",
+              "story",
+              [
+                [
+                  "h3",
+                  "",
+                  [
+                    "Most resolutions survive the year, and researchers will now test an AI coach"
+                  ]
+                ],
+                [
+                  "p",
+                  "",
+                  [
+                    "A Stockholm University-led study in PLOS One found about 60% of people were still largely keeping their New Year's resolution after a year, and goals to start something beat goals to stop something, 61% to 56%. Extra goal-setting advice made little difference. The team's next study will give participants an AI coach that helps set goals and checks in through 2027, to see whether it improves the odds."
+                  ]
+                ],
+                [
+                  "div",
+                  "src",
+                  [
+                    [
+                      "a",
+                      "",
+                      [
+                        "thebrighterside.news"
+                      ],
+                      "https://www.thebrighterside.news/post/new-years-resolutions-are-not-doomed-after-all-study-finds/"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}
