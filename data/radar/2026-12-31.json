@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-31",
+  "releases": [
+    {
+      "company": "Qwen",
+      "released": "2026-12-30",
+      "title": "Qwen-Audio-4, three models for live talk, transcription and speech",
+      "url": "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/",
+      "what": "One holds a live conversation, listening while it speaks. The others turn speech into text in 153 languages and text into speech in 138.",
+      "who": "Developers, through Alibaba’s paid cloud service",
+      "top": true
+    },
+    {
+      "company": "Qwen",
+      "released": "2026-12-30",
+      "title": "Qwen-Image-3.5, for making and editing pictures",
+      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+      "what": "Works from a description or up to 10 reference images, and can make transparent backgrounds. Alibaba says details hold up over long series of edits.",
+      "who": "Developers, through Alibaba’s paid cloud service; from $0.012 per image"
+    },
+    {
+      "company": "Kimi",
+      "released": "2026-12-30",
+      "title": "Kimi Life Sciences, a set of tools for biology research",
+      "url": "https://aimatter.in/2026/12/30/moonshot-ai-launches-a-kimi-tool-set-for-life/"
+    },
+    {
+      "company": "OpenBMB",
+      "released": "2026-12-29",
+      "title": "MiniCPM-o 5.5, a downloadable model for live voice and video",
+      "url": "https://ts2.tech/en/openbmb-releases-minicpm-o-5-5-model-weights-for-self-hosted-voice-and-video/",
+      "what": "Can talk while it takes in live sound and video, and use other tools during the same conversation.",
+      "who": "Free and open source; the full download is about 72 GB"
+    },
+    {
+      "company": "Exa",
+      "released": "2026-12-30",
+      "title": "Manage keys, usage and costs from code (beta)",
+      "url": "https://exa.ai/docs/changelog#december-30-2026"
+    }
+  ]
+}
