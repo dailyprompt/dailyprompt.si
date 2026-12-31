@@ -12,5 +12,6 @@
   "Google Antigravity mobile": { "slug": "google-antigravity", "update": "Antigravity mobile" },
   "Devin for iPhone and iPad (Cognition)": { "slug": "devin", "update": "Devin for iPhone and iPad" },
   "Kalino": { "slug": "kalino" },
-  "Codex Cloud": { "slug": "openai-codex", "update": "Codex Cloud" }
+  "Codex Cloud": { "slug": "openai-codex", "update": "Codex Cloud" },
+  "Pixelcut Background Remover v4": { "slug": "pixelcut", "update": "Background Remover v4" }
 }
