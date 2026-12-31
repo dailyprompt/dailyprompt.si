@@ -1,0 +1,74 @@
+{
+  "checked": "2026-12-31",
+  "afterPublication": false,
+  "overall": {
+    "date": "2026-12-31",
+    "version": "v5.1.1",
+    "models": [
+      {
+        "rank": 1,
+        "name": "Claude Opus 5.6 (Max)",
+        "maker": "Anthropic",
+        "score": 65
+      },
+      {
+        "rank": 2,
+        "name": "Claude Fable 5.2 (Max)",
+        "maker": "Anthropic",
+        "score": 62
+      },
+      {
+        "rank": 3,
+        "name": "GPT-6.3 Astra (Max)",
+        "maker": "OpenAI",
+        "score": 61
+      }
+    ]
+  },
+  "image": {
+    "date": "2026-12-31",
+    "models": [
+      {
+        "rank": 1,
+        "name": "Muse Image 2",
+        "maker": "Meta",
+        "score": 1073
+      },
+      {
+        "rank": 2,
+        "name": "Seedream 5.5",
+        "maker": "ByteDance",
+        "score": 1048
+      },
+      {
+        "rank": 3,
+        "name": "Nano Banana 3",
+        "maker": "Google",
+        "score": 1044
+      }
+    ]
+  },
+  "video": {
+    "date": "2026-12-31",
+    "models": [
+      {
+        "rank": 1,
+        "name": "Happy Wan",
+        "maker": "Alibaba",
+        "score": 1140
+      },
+      {
+        "rank": 2,
+        "name": "Muse Video 2",
+        "maker": "Meta",
+        "score": 1104
+      },
+      {
+        "rank": 3,
+        "name": "Seedance 2.5",
+        "maker": "ByteDance",
+        "score": 1067
+      }
+    ]
+  }
+}
