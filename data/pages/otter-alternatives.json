@@ -35,7 +35,7 @@
           "granola": {
             "text": "30 days of meeting history",
             "source": "https://www.granola.ai/pricing",
-            "checked": "2026-12-21",
+            "checked": "2026-12-31",
             "confirmed": true
           },
           "fireflies-ai": {
@@ -70,7 +70,7 @@
           "granola": {
             "text": "Device audio on all plans",
             "source": "https://www.granola.ai/pricing",
-            "checked": "2026-12-21",
+            "checked": "2026-12-31",
             "confirmed": true
           },
           "fireflies-ai": {
@@ -105,7 +105,7 @@
           "granola": {
             "text": "Business costs $14/month",
             "source": "https://www.granola.ai/pricing",
-            "checked": "2026-12-21",
+            "checked": "2026-12-31",
             "confirmed": true
           },
           "fireflies-ai": {
@@ -138,9 +138,9 @@
             "confirmed": true
           },
           "granola": {
-            "text": "31 desktop languages and 17 mobile",
+            "text": "32 desktop languages and 17 mobile",
             "source": "https://docs.granola.ai/help-center/customising-granola/multi-language",
-            "checked": "2026-12-21",
+            "checked": "2026-12-31",
             "confirmed": true
           },
           "fireflies-ai": {
@@ -205,13 +205,13 @@
         {
           "text": "30 days of meeting history",
           "source": "https://www.granola.ai/pricing",
-          "checked": "2026-12-21",
+          "checked": "2026-12-31",
           "confirmed": true
         },
         {
           "text": "Device audio on all plans",
           "source": "https://www.granola.ai/pricing",
-          "checked": "2026-12-21",
+          "checked": "2026-12-31",
           "confirmed": true
         }
       ]
