@@ -68,7 +68,7 @@ function ToolDirectory() {
       <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-0">
         <article className="lg:border-r lg:border-rule lg:pr-8">
           <div className="rule-thick" />
-          <p className="label mt-3">Tool guide &middot; {lead.name}</p>
+          <p className="label mt-3">This week&rsquo;s tool guide &middot; {lead.name}</p>
           <h2 className="mt-2 font-display text-4xl font-bold leading-[1.1] sm:text-5xl">
             <Link href={`/categories/${lead.slug}`} className="hover:text-hover">
               {lead.headline}
