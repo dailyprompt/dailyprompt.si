@@ -1,0 +1,59 @@
+{
+  "date": "2027-01-01",
+  "releases": [
+    {
+      "company": "xAI",
+      "tool": "Grok",
+      "released": "2026-12-31",
+      "title": "Grok 5 (beta)",
+      "url": "https://spacexsi.com/news/grok-5",
+      "what": "A new main model for coding, engineering and office work. The company, now called SpaceX Super Intelligence, is asking testers for feedback.",
+      "who": "By application; business customers can ask their account team",
+      "top": true
+    },
+    {
+      "company": "ByteDance",
+      "tool": "SeedWorld",
+      "released": "2026-12-29",
+      "title": "SeedWorld 1.0 Preview, which builds interactive worlds",
+      "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+      "what": "Turns a description or picture into a scene with sound. You can steer the camera, move objects and set off events.",
+      "who": "Invited business partners only; others can join a waitlist"
+    },
+    {
+      "company": "Kimi",
+      "tool": "Kimi Code",
+      "released": "2026-12-30",
+      "title": "Desktop app 1.9: one page for plugins and skills",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "what": "A new Extensions page lets you browse, install and manage add-ons in one place.",
+      "who": "People using the Kimi Code desktop app"
+    },
+    {
+      "company": "Firecrawl",
+      "released": "2026-12-30",
+      "title": "A faster, experimental version of Firecrawl Local",
+      "url": "https://releasebot.io/updates/firecrawl"
+    }
+  ],
+  "ahead": [
+    {
+      "company": "ChatGPT",
+      "date": "2027-01-05",
+      "text": "the older Read Aloud voice is retired, and anyone still using it moves to the new one.",
+      "url": "https://releasebot.io/updates/openai/chatgpt"
+    },
+    {
+      "company": "OpenAI",
+      "date": "2027-01-14",
+      "text": "the GPT-4o and GPT-4.1 models stop working in apps built on OpenAI’s developer service.",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "company": "Anthropic",
+      "date": "2027-01-22",
+      "text": "the Claude Opus 4.5 model is due to be retired for developers.",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    }
+  ]
+}
