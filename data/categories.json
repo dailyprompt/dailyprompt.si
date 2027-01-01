@@ -22,9 +22,9 @@
     },
     "noteworthy": {
       "tool": "sudowrite",
-      "date": "2026-12-08",
-      "detail": "Save prose samples and style rules once, then reuse them across projects with Style Guide.",
-      "source": "https://feedback.sudowrite.com/changelog/improved-style-control-with-style-guide"
+      "date": "2026-12-17",
+      "detail": "Chat threads now sync between the web and the phone apps. Sudowrite says chat also uses 15% fewer credits.",
+      "source": "https://feedback.sudowrite.com/changelog/your-chat-threads-now-on-mobile-plus-efficiency-improvements"
     }
   },
   {
@@ -50,9 +50,9 @@
     },
     "noteworthy": {
       "tool": "github-copilot",
-      "date": "2026-12-16",
-      "detail": "GitHub Copilot now works inside Xcode 27.3 without a beta version. Every Copilot plan is supported.",
-      "source": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+      "date": "2026-12-24",
+      "detail": "In JetBrains editors, you can now move an inline chat into Copilot Chat. Edits you haven't accepted yet move with it.",
+      "source": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
     }
   },
   {
@@ -77,10 +77,10 @@
       }
     },
     "noteworthy": {
-      "tool": "gemini-notebook",
-      "date": "2026-12-16",
-      "detail": "Immersive Audio Overviews now let you add multiple speakers, music and sound effects to a study session in beta.",
-      "source": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+      "tool": "perplexity",
+      "date": "2026-12-22",
+      "detail": "Open a document made by Perplexity Computer in Google Docs or Word, edit it yourself, then save it back as a new version.",
+      "source": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office"
     }
   },
   {
@@ -97,7 +97,7 @@
       },
       "free": {
         "tool": "recraft",
-        "reason": "Explore matching icon styles with free credits for public images."
+        "reason": "Explore matching icon styles with a few free generations a day. Images are public."
       },
       "beginner": {
         "tool": "adobe-firefly",
@@ -106,7 +106,7 @@
     },
     "noteworthy": {
       "tool": "canva",
-      "date": "2026-12-16",
+      "date": "2026-12-15",
       "detail": "Look for “Edit in Canva” on eligible YouTube Shorts to open the template behind the video.",
       "source": "https://www.canva.com/newsroom/news/youtube-shorts-canva-integration/"
     }
@@ -133,10 +133,10 @@
       }
     },
     "noteworthy": {
-      "tool": "heygen",
-      "date": "2026-12-16",
-      "detail": "Avatar 6 uses cues in the script to change a presenter’s gestures and facial expressions.",
-      "source": "https://www.heygen.com/blog/heygen-november-2026-release"
+      "tool": "descript",
+      "date": "2026-12-22",
+      "detail": "Open a Descript project inside ChatGPT to cut video by editing the transcript, add captions and publish.",
+      "source": "https://descript.canny.io/announcements/edit-descript-projects-inside-chatgpt"
     }
   },
   {
@@ -190,9 +190,9 @@
     },
     "noteworthy": {
       "tool": "lindy",
-      "date": "2026-12-11",
-      "detail": "New integrations include Word and PowerPoint, so a research task can end in a document or a slide deck.",
-      "source": "https://www.lindy.ai/changelog"
+      "date": "2026-12-22",
+      "detail": "Mention Lindy in a Microsoft Teams channel or chat to hand it work. An admin has to add it to Teams first.",
+      "source": "https://www.lindy.ai/changelog#2026-12-22-microsoft-teams"
     }
   },
   {
@@ -217,10 +217,10 @@
       }
     },
     "noteworthy": {
-      "tool": "claude",
-      "date": "2026-12-21",
-      "detail": "Free accounts now start with Sonnet 5.6. Paid plans also include Opus 5.6. Try the same document in both and compare which errors they catch.",
-      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      "tool": "chatgpt",
+      "date": "2026-12-23",
+      "detail": "ChatGPT can now create sound effects, instrumental music and speech from a text prompt. It is rolling out to paid plans on web and desktop.",
+      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     }
   },
   {

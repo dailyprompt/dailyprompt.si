@@ -14,14 +14,14 @@
         "cells": {
           "otter-ai": {
             "text": "300 minutes per month, up to 30 per conversation",
-            "source": "https://help.otter.ai/hc/en-us/articles/360047538094-Conversation-import-and-app-limits-on-the-Basic-free-plan",
-            "checked": "2026-12-21",
+            "source": "https://otter.ai/pricing",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "fathom": {
             "text": "Unlimited recordings with premium templates on five calls each month",
             "source": "https://help.fathom.video/en/articles/5290881",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "granola": {
@@ -33,13 +33,13 @@
           "fireflies-ai": {
             "text": "400 storage minutes per team and limited AI summaries",
             "source": "https://fireflies.ai/pricing",
-            "checked": "2026-12-30",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "tldv": {
             "text": "Unlimited video recordings and AI notes for ten meetings",
             "source": "https://tldv.io/app/pricing/",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           }
         }
@@ -50,13 +50,13 @@
           "otter-ai": {
             "text": "Mac and Windows desktop app",
             "source": "https://help.otter.ai/hc/en-us/articles/35973988280215-Otter-Desktop-App-Mac-Windows",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "fathom": {
             "text": "Mac and Windows with Fathom 3.0 on eligible setups",
             "source": "https://help.fathom.video/en/articles/296576",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "granola": {
@@ -68,13 +68,13 @@
           "fireflies-ai": {
             "text": "Desktop app saves a transcript and summary only",
             "source": "https://guide.fireflies.ai/articles/6666374717-how-to-record-meetings-without-a-bot-on-the-fireflies-desktop-app",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "tldv": {
             "text": "Desktop app for Mac and Windows",
             "source": "https://support.tldv.io/en/articles/14433922-record-on-any-platform-desktop-app",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           }
         }
@@ -85,13 +85,13 @@
           "otter-ai": {
             "text": "Pro costs $16.99 monthly",
             "source": "https://otter.ai/pricing",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "fathom": {
             "text": "Team starts at $15/month with two seats minimum",
             "source": "https://www.fathom.ai/pricing",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           },
           "granola": {
@@ -109,7 +109,7 @@
           "tldv": {
             "text": "Pro costs $18/month billed yearly",
             "source": "https://tldv.io/app/pricing/",
-            "checked": "2026-12-21",
+            "checked": "2027-01-01",
             "confirmed": true
           }
         }
